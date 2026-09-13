@@ -1,0 +1,29 @@
+
+INFO: No databases mentioned using -cov_db_name option. This may lead to restoring and merging of all databases mentioned in -cov_db_dir option. Please pass database names using -cov_db_name option to use only intended databases for merging.
+
+ Options Set are : 
+
+   Command Line               : xcrg -report_format html -dir xsim.covdb -report_dir coverage_report
+   Report Format              : html
+   Log File                   : xcrg.log
+   Functional Coverage Dir[s] : xsim.covdb
+
+
+
+********************************************************
+                  Functional Coverage Report 
+********************************************************
+
+ Restoring Functional Coverage DB[s] from : 
+  1	xsim.covdb\tb_top_behav\xsim.covinfo
+
+ Created Coverage Report Directory    : coverage_report/functionalCoverageReport
+
+ Functional Coverage HTML Report directory        : coverage_report/functionalCoverageReport
+
+ Creating dashboard.html 
+
+ Creating groups.html 
+
+ Creating grp0.html 
+
