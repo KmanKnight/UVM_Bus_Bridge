@@ -1,0 +1,7 @@
+Time resolution is 1 ps
+
+Time: 45 ns Started: 35 ns Scope: /tb_top_sva/checker_inst File: C:/Users/stega/OneDrive/Documents/GitHubRepo/UVM_Bus_Bridge/smoke_tests/test/sva_test/sva_smoke.sv Line:46
+unexpected failures: 0
+deliberate failures: 1
+Smoke Test Passed
+$finish called at time : 70 ns : File "C:/Users/stega/OneDrive/Documents/GitHubRepo/UVM_Bus_Bridge/smoke_tests/test/sva_test/tb_top_sva.sv" Line 61
