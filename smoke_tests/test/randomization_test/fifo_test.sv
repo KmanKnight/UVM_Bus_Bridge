@@ -11,6 +11,7 @@ class fifo_test extends uvm_test;
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
         env = fifo_env::type_id::create("env",this);
+//        uvm_factory::get().print();
     endfunction
 
     task run_phase(uvm_phase phase);
@@ -20,6 +21,8 @@ class fifo_test extends uvm_test;
         
         seq = fifo_sequence::type_id::create("seq");
         seq.start(env.agent.sequencer);
+        
+        phase.phase_done.set_drain_time(this, 50);
         
         phase.drop_objection(this);
     endtask

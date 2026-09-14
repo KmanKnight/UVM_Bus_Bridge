@@ -8,6 +8,9 @@ class fifo_scoreboard extends uvm_scoreboard;
     
     int wr_count;
     int rd_count;
+    int total_wr;
+    int total_rd;
+    int total_items;
     int err_count;
     
     function new(string name = "fifo_scoreboard", uvm_component parent = null);
@@ -19,12 +22,17 @@ class fifo_scoreboard extends uvm_scoreboard;
     function void write(fifo_seq_item item);
         bit[7:0] expected_data;
         
+        total_items++;
         if (item.wr_en && !item.full) begin
             ref_mem.push_back(item.wr_data);
+            total_wr++;
             wr_count++;
+        end else if (item.wr_en) begin
+            total_wr++;
         end
         
         if (item.rd_en) begin
+            total_rd++;
             if (ref_mem.size() > 0) begin
                 expected_data = ref_mem.pop_front();
                 rd_count++;
@@ -40,7 +48,7 @@ class fifo_scoreboard extends uvm_scoreboard;
     
     
     function void report_phase(uvm_phase phase);
-        `uvm_info("SCOREBOARD", $sformatf("Writes=%0d Reads=%0d Errors=%0d", wr_count, rd_count, err_count), UVM_LOW)
+        `uvm_info("SCOREBOARD", $sformatf("\n\*\*\*\*REPORT\*\*\*\*\n\n Seed=%0d\n Items=%0d\n Writes=%0d\n Reads=%0d\n Total_Writes=%0d\n Total_Reads=%0d\n Errors=%0d\n\n", $get_initial_random_seed(), total_items, wr_count, rd_count, total_wr, total_rd, err_count), UVM_LOW)
     endfunction
       
 endclass
