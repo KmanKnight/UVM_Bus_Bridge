@@ -1,0 +1,36 @@
+UVM_INFO ../../../../../../../Projects/uvm-bus-bridge/smoke_tests/test/randomization_test/fifo_sequence.sv(25) @ 10015000: uvm_test_top.env.agent.sequencer@@seq [SEQ] 
+
+wr = 705 
+rd = 295 
+ldc = 678 
+hdc = 322
+
+
+UVM_INFO C:/Xilinx/2025.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 10065000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../../../../../../../Projects/uvm-bus-bridge/smoke_tests/test/randomization_test/fifo_scoreboard.sv(51) @ 10065000: uvm_test_top.env.scoreboard [SCOREBOARD] 
+****REPORT****
+
+ Items=1000
+ Writes=303
+ Reads=295
+ Total_Writes=705
+ Total_Reads=295
+ Errors=0
+
+
+UVM_INFO C:/Xilinx/2025.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 10065000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    7
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[SCOREBOARD]     1
+[SEQ]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/FACTORY/PRINT]     1
+[UVM/RELNOTES]     1
