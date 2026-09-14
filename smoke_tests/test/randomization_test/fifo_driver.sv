@@ -16,10 +16,24 @@ class fifo_driver extends uvm_driver #(fifo_seq_item);
     
     task run_phase(uvm_phase phase);
         reset_dut();
+        
+        vif.cb.wr_en   <= 0;
+        vif.cb.rd_en   <= 0;
+        vif.cb.wr_data <= '0;
+        
         forever begin
-            seq_item_port.get_next_item(req);
-            drive_transfer(req);
-            seq_item_port.item_done();
+            @(vif.cb);
+            seq_item_port.try_next_item(req);
+            if (req != null) begin
+                vif.cb.wr_en   <= req.wr_en;
+                vif.cb.rd_en   <= req.rd_en;
+                vif.cb.wr_data <= req.wr_data;
+                
+                seq_item_port.item_done();
+            end else begin
+                vif.cb.wr_en   <= 0;
+                vif.cb.rd_en   <= 0;
+            end
         end
     endtask
     
@@ -31,9 +45,7 @@ class fifo_driver extends uvm_driver #(fifo_seq_item);
     
     task drive_transfer(fifo_seq_item item);
         @(vif.cb);
-        vif.cb.wr_en <= item.wr_en;
-        vif.cb.rd_en <= item.rd_en;
-        vif.cb.wr_data <= item.wr_data;
+        
     endtask
     
 endclass
