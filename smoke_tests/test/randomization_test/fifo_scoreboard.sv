@@ -48,7 +48,7 @@ class fifo_scoreboard extends uvm_scoreboard;
     
     
     function void report_phase(uvm_phase phase);
-        `uvm_info("SCOREBOARD", $sformatf("\n\*\*\*\*REPORT\*\*\*\*\n\n Seed=%0d\n Items=%0d\n Writes=%0d\n Reads=%0d\n Total_Writes=%0d\n Total_Reads=%0d\n Errors=%0d\n\n", $get_initial_random_seed(), total_items, wr_count, rd_count, total_wr, total_rd, err_count), UVM_LOW)
+        `uvm_info("SCOREBOARD", $sformatf("\n\*\*\*\*REPORT\*\*\*\*\n\n Items=%0d\n Writes=%0d\n Reads=%0d\n Total_Writes=%0d\n Total_Reads=%0d\n Errors=%0d\n\n", total_items, wr_count, rd_count, total_wr, total_rd, err_count), UVM_LOW)
     endfunction
       
 endclass
