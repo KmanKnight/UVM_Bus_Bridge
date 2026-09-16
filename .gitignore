@@ -1,0 +1,7 @@
+logs/
+xsim.dir/
+
+*.log
+*.jou
+*.pb
+*.wdb
