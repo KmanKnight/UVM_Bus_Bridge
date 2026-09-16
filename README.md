@@ -1,4 +1,4 @@
-#GUI INSTRUCTIONS
+# GUI INSTRUCTIONS
 1. Double Click `uvm_menu.cmd` to run
 2. Press S to set random seed
 3. G to open config
@@ -9,5 +9,5 @@
 8. W to run and open waveform GUI
 
 
-#Notes
+# Notes
 - Select Test is pointless right now, set your test in the config menu
