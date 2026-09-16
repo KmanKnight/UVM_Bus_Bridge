@@ -1,6 +1,7 @@
 class fifo_seq_item extends uvm_sequence_item;
 
-    rand bit wr_en, rd_en;
+    rand bit wr_en;
+    bit rd_en;
     rand bit [7:0] wr_data;
     
     bit full, empty;
@@ -19,15 +20,16 @@ class fifo_seq_item extends uvm_sequence_item;
         super.new(name);
     endfunction
     
-//    constraint c_no_idle {
-//        !(wr_en == 0 && rd_en == 0);
-//    }
+    
     constraint more_write {
-        soft wr_en dist {1 := 90, 0 := 10};
-        rd_en == !wr_en;
+        wr_en dist {1 := 70, 0 := 30};
     }
-//    constraint more_read {
-//        rd_en dist {1 := 7, 0 := 3};
-//        wr_en dist {1 := 3, 0 := 7};
-//    }
+    constraint data_dist {
+        wr_data dist {['h00:'h10] :/ 70, ['h11:'hff] :/ 30};
+    }
+
+    function void post_randomize();
+        rd_en = !wr_en;
+    endfunction
+
 endclass
