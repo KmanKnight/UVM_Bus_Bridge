@@ -1,0 +1,24 @@
+interface ahb_if (input logic HCLK);
+	//INPUTS
+	logic 		 HRESETn, HWRITE, HSEL, HREADY_IN;
+	logic [1:0]  HTRANS;
+	logic [2:0]  HSIZE, HBURST;
+	logic [31:0] HADDR, HWDATA;
+	//OUTPUTS
+	logic		 HREADY_OUT, HRESP;
+	logic [31:0] HRDATA;
+
+
+
+	// Clocking block sits between DUT and classes, anything going into the DUT is output, anything coming out is input.
+	clocking cb @(posedge HCLK);
+		default input #1step output #2ns //Sample all inputs before clock edge, drive outputs 2ns after clock edge
+		output HWRITE, HSEL, HREADY_IN, HTRANS, HSIZE, HBURST, HADDR, HWDATA;
+		input HREADY_OUT, HRESP, HRDATA;
+	endclocking
+	
+	//Defines pin directions for later modules/classes
+	modport DRIVER (clocking cb, output HRESETn);
+	modport MONITOR (input HCLK, HRESETn, HWRITE, HSEL, HREADY_IN, HTRANS, HSIZE, HBURST, HADDR, HWDATA, HREADY_OUT, HRESP, HRDATA;
+
+endinterface
