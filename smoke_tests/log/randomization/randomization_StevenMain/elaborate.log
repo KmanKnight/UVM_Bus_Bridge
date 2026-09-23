@@ -1,0 +1,26 @@
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/VivadoStuff/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot top_behav xil_defaultlib.top xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4099] "/proj/primebuilds/9999.0_PRIME_0428_0031/installs/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 4356. Module uvm_pkg doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/stega/OneDrive/Documents/GitHubRepo/UVM_Bus_Bridge/smoke_tests/test/randomization_test/fifo_pkg.sv" Line 3. Module fifo_pkg doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/stega/OneDrive/Documents/GitHubRepo/UVM_Bus_Bridge/smoke_tests/test/randomization_test/fifo_if.sv" Line 1. Module fifo_if_default doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/stega/OneDrive/Documents/GitHubRepo/UVM_Bus_Bridge/smoke_tests/test/randomization_test/fifo_if.sv" Line 7. Module cb doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/stega/OneDrive/Documents/GitHubRepo/UVM_Bus_Bridge/smoke_tests/test/randomization_test/fifo_if.sv" Line 7. Module cb doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/stega/OneDrive/Documents/GitHubRepo/UVM_Bus_Bridge/smoke_tests/FIFO_DUT.sv" Line 1. Module sync_fifo_default doesn't have a timescale but at least one module in design has a timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package xil_defaultlib.fifo_pkg
+Compiling module xil_defaultlib.cb
+Compiling module xil_defaultlib.fifo_if_default
+Compiling module xil_defaultlib.sync_fifo_default
+Compiling module xil_defaultlib.top
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot top_behav
