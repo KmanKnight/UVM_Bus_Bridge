@@ -1,0 +1,37 @@
+ID,Object,Type,Description,Expected
+XTP-1,paddr_psel_cp,Coverpoint,PADDR is valid when PSEL is active,PASS
+XTP-2,pwrite_psel_cp,Coverpoint,PWRITE is valid when PSEL is active,PASS
+XTP-3,penable_psel_cp,Coverpoint,PENABLE is valid when PSEL is active,PASS
+XTP-4,pwdata_pwrite_cp,Coverpoint,PWDATA is valid when PWRITE is active,PASS
+XTP-5,pready_penable_cp,Coverpoint,PREADY is valid when PENABLE is active,PASS
+XTP-6,pslverr_penable_cp,Coverpoint,PSLVERR is valid when PENABLE is active,PASS
+XTP-7,presetn_cp,Coverpoint,PRESETn is always is a known state,PASS
+XTP-8,psel_cp,Coverpoint,PSEL is always in a known state,PASS
+XTP-9,enable_pready_seq,Assertion,ENABLE is de-asserted once PREADY becomes active,PASS
+XTP-10,psel_to_pen_seq,Assertion,Only  a single clock delay between PSEL and PENABLE,PASS
+XTP-11,stalled_target_seq,Assertion,Completion held while PREADY low,PASS
+XTP-12,single_write_seq,Assertion,"Traverse through the state machine, and complete transaction with errors flagged where appropriate",PASS
+XTP-13,multi_beat_clr_seq,Assertion,Clearing ENABLE in between a multi-beat transfer,PASS
+XTP-14,timeout_seq,Assertion,"Given a set TIMEOUT_VAL and CTRL.TIMEOUT is active, a timeout occurs after 4*(x+1) ACTIVE cycles",PASS
+XTP-15,set_error_seq,Assertion,Every error sets ERR_INT if  CTRL.ERR_INT_EN is set,PASS
+XTP-16,soft_reset_seq,Assertion,"Writing 1 to CTRL.SOFT_RST clears STATUS, ERROR_ADDR and ERROR_INFO and returns the FSM to IDLE",PASS
+XTP-17,hreadyout_low_seq,Assertion,"HTRANS, HADDR and HWDATA are all stable when HREADY_OUT is low",PASS
+XTP-18,error_info_idle_seq,Assertion,"When ERROR_INFO is timeout or target and flagged, sequence ends (to IDLE) and returns HRESP =1",PASS
+XTP-19,reset_mid_transfer,Assertion,A CTRL.SOFT_RST during a transfer,PASS
+XTP-20,back_to_back_seq,Assertion,"Traverse through the state machine, and start another traversal within a clock cycle",PASS
+XTP-21,error_addr_seq,Assertion,Injecting an address error iniatizes a ERROR_INFO[1:0] =01 and stays until CTRL.SOFT_RST,PASS
+XTP-22,error_target_seq,Assertion,Injecting an address error iniatizes a ERROR_INFO[1:0] =11 and stays until CTRL.SOFT_RST,PASS
+XTP-23,error_timeout_seq,Assertion,Injecting an address error iniatizes a ERROR_INFO[1:0] =10 and stays until CTRL.SOFT_RST,PASS
+XTP-24,error_info_cp,Coverpoint,ERROR_INFO[7:4] 0-15 beats,PASS
+XTP-25,ctrlenable_fsm_cp,Crosspoint,Combinations of CTRL.ENABLE and FSM states,100%
+XTP-26,hwrite_htrans_cross,Crosspoint,Combinations of HWRITE and HTRANS,100%
+XTP-27,hsize_cp,Coverpoint,HSIZE is always 3'b010,PASS
+XTP-28,hburst_cp,Coverpoint,"HBURST single transfer, 4beat, 8beat, 16beat",100%
+XTP-29,hresp_errorinfo_cross,Crosspoint,"HRESP and target, address, and timeout errors 1 if HRESP is set",PASS
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
