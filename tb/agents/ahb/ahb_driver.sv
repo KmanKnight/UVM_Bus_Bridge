@@ -1,9 +1,8 @@
-class ahb_driver extends uvm_driver #(ahb_seq_item);
+class ahb_driver extends uvm_driver #(bridge_seq_item);
 
 	`uvm_component_utils(ahb_driver) //Factory
 	
 	virtual ahb_if vif;
-	uvm_event T_DONE;
 	
 	function new(string name = "ahb_driver", uvm_component parent = null);
 		super.new(name,parent);
@@ -11,40 +10,33 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 	
 	function void build_phase(uvm_phase phase);
 		super.build_phase(phase);
-		if (!uvm_config_db#(virtual ahb_if)::get(this, "", "ahb_vif", vif))
+		if (!uvm_config_db#(virtual ahb_if)::get(this, "", "vif", vif))
 			`uvm_fatal("AHB_DRIVER", "Failed to get vif from config_db")
 	endfunction
 	
 	task run_phase(uvm_phase phase);
-	    T_DONE = uvm_event_pool::get_global("T_DONE");
 		reset_dut();
 		forever begin
-		  @(posedge vif.HCLK);
-		  if (vif.HREADY_OUT) begin
-		  seq_item_port.try_next_item(req);
-		  	if (req) begin
-				drive_transfer(req);
-				wait_for_hready();
-				req.HRDATA = vif.HRDATA;
-				seq_item_port.item_done();
-				T_DONE.trigger();
-			end
-	      end else drive_idle();
-	   end
+			seq_item_port.get_next_item(req);
+			drive_transfer(req);
+			wait_for_hready();
+			req.rdata = vif.HRDATA;
+			seq_item_port.item_done();
+		end
 	endtask
 	
 	//Resets the DUT
 	task reset_dut();
 		vif.HRESETn <= 0;
-		repeat(3) @(posedge vif.HCLK);
+		repeat(3) @(posedge vif.HCLK)
 		vif.HRESETn <= 1;
 	endtask
 	
 	//Puts the generated pins from req to the interface
-	task drive_transfer(ahb_seq_item req);
+	task drive_transfer(bridge_seq_item item)
 		vif.HWRITE 		<= req.HWRITE;
-		vif.HSEL 		<= 1;
-		vif.HREADY_IN 	<= 1;
+		vif.HSEL 		<= req.HSEL;
+		vif.HREADY_IN 	<= req.HREADY_IN;
 		vif.HTRANS 		<= req.HTRANS;
 		vif.HSIZE 		<= req.HSIZE;
 		vif.HBURST 		<= req.HBURST;
@@ -52,23 +44,9 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 		vif.HWDATA 		<= req.HWDATA;
 	endtask
 	
-	task drive_idle();
-		vif.HWRITE 		<= 1;
-		vif.HSEL 		<= 1;
-		vif.HREADY_IN 	<= 1;
-		vif.HTRANS 		<= 2'b00; //IDLE
-		vif.HSIZE 		<= 3'b010;
-		vif.HBURST 		<= 3'b000;
-		vif.HADDR 		<= 8'h00000000;
-		vif.HWDATA 		<= 8'h00000000;
-	endtask
-	
 	//Waits for HREADY to continue testing
-	task wait_for_hready();
-		forever begin
-		  @(posedge vif.HCLK)
-		  if (vif.HREADY_OUT) break;
-		end
-	endtask
+	function wait_for_hready()
+		while (!vif.HREADY_OUT);
+	endfunction
 
 endclass
