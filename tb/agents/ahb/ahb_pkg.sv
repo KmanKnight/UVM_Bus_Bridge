@@ -1,11 +1,7 @@
-`include "uvm_macros.svh"
+`include "uvm_macros.sv"
 
 package ahb_pkg;
 	import uvm_pkg::*;
-	import seq_pkg::*;
 	
-	`include "ahb_monitor.sv"
-	`include "ahb_driver.sv"
-	`include "ahb_agent.sv"
-
+	`include "bridge_seq_item.sv"
 endpackage
