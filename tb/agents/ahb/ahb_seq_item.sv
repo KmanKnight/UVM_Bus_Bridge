@@ -1,4 +1,4 @@
-class bridge_seq_item extends uvm_sequence_item;
+class ahb_seq_item extends uvm_sequence_item;
 
 	rand bit [31:0] addr; 		// HADDR
 	rand bit 		write;		// HWRITE

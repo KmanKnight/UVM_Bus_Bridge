@@ -3,5 +3,5 @@
 package ahb_pkg;
 	import uvm_pkg::*;
 	
-	`include "bridge_seq_item.sv"
+	`include "ahb_seq_item.sv"
 endpackage
