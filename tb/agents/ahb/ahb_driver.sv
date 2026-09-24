@@ -1,4 +1,4 @@
-class ahb_driver extends uvm_driver #(bridge_seq_item);
+class ahb_driver extends uvm_driver #(ahb_seq_item);
 
 	`uvm_component_utils(ahb_driver) //Factory
 	
@@ -22,6 +22,7 @@ class ahb_driver extends uvm_driver #(bridge_seq_item);
 			wait_for_hready();
 			req.rdata = vif.HRDATA;
 			seq_item_port.item_done();
+			vif.transfer_done.trigger;
 		end
 	endtask
 	
@@ -33,7 +34,7 @@ class ahb_driver extends uvm_driver #(bridge_seq_item);
 	endtask
 	
 	//Puts the generated pins from req to the interface
-	task drive_transfer(bridge_seq_item item)
+	task drive_transfer(ahb_seq_item item)
 		vif.HWRITE 		<= req.HWRITE;
 		vif.HSEL 		<= req.HSEL;
 		vif.HREADY_IN 	<= req.HREADY_IN;

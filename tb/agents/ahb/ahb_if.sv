@@ -7,6 +7,8 @@ interface ahb_if (input logic HCLK);
 	//OUTPUTS
 	logic		 HREADY_OUT, HRESP;
 	logic [31:0] HRDATA;
+	
+	uvm_event transfer_done; //Event for when drive transfer is finished
 
 
 

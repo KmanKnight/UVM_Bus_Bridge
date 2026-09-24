@@ -1,4 +1,4 @@
-class ahb_sequencer extends uvm_sequencer #(bridge_sequence_item);
+class ahb_sequencer extends uvm_sequencer #(ahb_sequence_item);
 
 	`uvm_component_utils(ahb_sequencer)
 	
