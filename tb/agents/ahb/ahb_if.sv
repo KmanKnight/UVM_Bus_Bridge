@@ -8,19 +8,19 @@ interface ahb_if (input logic HCLK);
 	logic		 HREADY_OUT, HRESP;
 	logic [31:0] HRDATA;
 	
-	uvm_event transfer_done; //Event for when drive transfer is finished
+//	uvm_event transfer_done; //Event for when drive transfer is finished
 
 
 
 	// Clocking block sits between DUT and classes, anything going into the DUT is output, anything coming out is input.
 	clocking cb @(posedge HCLK);
-		default input #1step output #2ns //Sample all inputs before clock edge, drive outputs 2ns after clock edge
+		default input #1step output #2ns; //Sample all inputs before clock edge, drive outputs 2ns after clock edge
 		output HWRITE, HSEL, HREADY_IN, HTRANS, HSIZE, HBURST, HADDR, HWDATA;
 		input HREADY_OUT, HRESP, HRDATA;
 	endclocking
 	
 	//Defines pin directions for later modules/classes
 	modport DRIVER (clocking cb, output HRESETn);
-	modport MONITOR (input HCLK, HRESETn, HWRITE, HSEL, HREADY_IN, HTRANS, HSIZE, HBURST, HADDR, HWDATA, HREADY_OUT, HRESP, HRDATA;
+	modport MONITOR (input HCLK, HRESETn, HWRITE, HSEL, HREADY_IN, HTRANS, HSIZE, HBURST, HADDR, HWDATA, HREADY_OUT, HRESP, HRDATA);
 
 endinterface

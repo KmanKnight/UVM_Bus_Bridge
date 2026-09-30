@@ -1,26 +1,28 @@
 class ahb_seq_item extends uvm_sequence_item;
 
-	rand bit [31:0] addr; 		// HADDR
-	rand bit 		write;		// HWRITE
-	rand bit [2:0]	size, burst;// HSIZE, HBURST
-	rand bit [31:0]	wdata;		// HWDATA
-		 bit [31:0] rdata;		// HRDATA
-		 bit 		resp;		// HRESP
+	rand bit [31:0] HADDR; 		// HADDR
+	rand bit 		HWRITE;		// HWRITE
+	rand bit [31:0]	HWDATA;		// HWDATA
+		 bit [31:0] HRDATA;		// HRDATA
+		 bit [2:0]	HSIZE, HBURST;// HSIZE, HBURST
+		 bit 		HRESP;		// HRESP
+		 bit [1:0]  HTRANS;
 	
-	`uvm_object_utils_begin(bridge_seq_item) // Factory
-		`uvm_field_int(addr, 	UVM_ALL_ON)
-		`uvm_field_int(write,	UVM_ALL_ON)
-		`uvm_field_int(size, 	UVM_ALL_ON)
-		`uvm_field_int(burst, 	UVM_ALL_ON)
-		`uvm_field_int(wdata, 	UVM_ALL_ON)
-		`uvm_field_int(rdata, 	UVM_ALL_ON)
-		`uvm_field_int(resp,  	UVM_ALL_ON)
+	`uvm_object_utils_begin(ahb_seq_item) // Factory
+		`uvm_field_int(HADDR, 	UVM_ALL_ON)
+		`uvm_field_int(HWRITE,	UVM_ALL_ON)
+		`uvm_field_int(HSIZE, 	UVM_ALL_ON)
+		`uvm_field_int(HBURST, 	UVM_ALL_ON)
+		`uvm_field_int(HWDATA, 	UVM_ALL_ON)
+		`uvm_field_int(HRDATA, 	UVM_ALL_ON)
+		`uvm_field_int(HRESP,  	UVM_ALL_ON)
+		`uvm_field_int(HTRANS,  UVM_ALL_ON)
 	`uvm_object_utils_end
 	
 	function new(string name = "bridge_seq_item");
-		super.new(name)
+		super.new(name);
 	endfunction
 	
-	constraint c_align { addr[1:0] == 0; } // Forces address to be multiples of 4
+	constraint c_align { HADDR[1:0] == 0; } // Forces address to be multiples of 4
 	
 endclass

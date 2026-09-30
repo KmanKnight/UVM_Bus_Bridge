@@ -3,16 +3,23 @@ class ahb_monitor extends uvm_monitor;
 	`uvm_component_utils(ahb_monitor)
 	
 	virtual ahb_if vif;
+	uvm_event T_DONE;
 	
 	uvm_analysis_port #(ahb_seq_item) ap;
 	
 	function new(string name = "ahb_monitor", uvm_component parent = null);
-		super.build_phase(uvm_phase phase);
-		if (!uvm_config_db#(virtual ahb_if)::get(this, "", "vif", vif))
-			`uvm_fatal("AHB_MONITOR", "Failed to get vif")
+		super.new(name, parent);
+		ap = new("ap", this);
 	endfunction
 	
+	function void build_phase(uvm_phase phase);
+	   super.build_phase(phase);
+	   if (!uvm_config_db#(virtual ahb_if)::get(this, "", "vif", vif))
+			`uvm_fatal("AHB_MONITOR", "Failed to get vif")
+    endfunction
+	
 	task run_phase(uvm_phase phase);
+	ahb_seq_item tr;
 		forever begin
 			wait_for_transfer_complete();
 			tr = ahb_seq_item::type_id::create("tr");
@@ -21,19 +28,22 @@ class ahb_monitor extends uvm_monitor;
 		end
 	endtask
 	
-	task wait_for_transfer_complete()
-		vif.transfer_done.wait_trigger; //Waits for driver to call .trigger
+	task wait_for_transfer_complete();
+	    T_DONE = uvm_event_pool::get_global("T_DONE");
+		T_DONE.wait_trigger; //Waits for driver to call .trigger
 	endtask
 	
 	function capture_pins(ahb_seq_item tr);
-		tr.HWRITE		<= vif.HWDATA
-		tr.HSEL			<= vif.HADDR
-		tr.HREADY_IN	<= vif.HBURST
-		tr.HTRANS		<= vif.HSIZE
-		tr.HSIZE		<= vif.HTRANS
-		tr.HBURST		<= vif.HREADY_IN
-		tr.HADDR		<= vif.HSEL
-		tr.HWDATA		<= vif.HWRITE
+		tr.HWRITE		<= vif.HWRITE;
+//		tr.HSEL			<= vif.HSEL;
+//		tr.HREADY_IN	<= vif.HREADY_IN;
+		tr.HTRANS		<= vif.HTRANS;
+		tr.HSIZE		<= vif.HSIZE;
+		tr.HBURST		<= vif.HBURST;
+		tr.HADDR		<= vif.HADDR;
+		tr.HWDATA		<= vif.HWDATA;
+		tr.HRESP 		<= vif.HRESP;
+		tr.HRDATA		<= vif.HRDATA;
 	endfunction
 	
 endclass
