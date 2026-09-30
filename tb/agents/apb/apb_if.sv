@@ -19,8 +19,13 @@ interface apb_if (input PCLK);
         output PRDATA, PREADY, PSLVERR;
         input PADDR, PSEL, PENABLE, PWRITE, PWDATA;
     endclocking
+	
+	clocking monitor_cb @(posedge PCLK);
+		default input #1step;
+		input PRESETn, PADDR, PSEL, PENABLE, PWRITE, PWDATA, PRDATA, PREADY, PSLVERR;
+	endclocking
     
     modport RESPONDER_mp (clocking responder_cb, input PRESETn);
-    modport MONITOR_mp (input PCLK, PRESETn, PRDATA, PREADY, PSLVERR, PADDR, PSEL, PENABLE, PWRITE, PWDATA);
+    modport MONITOR_mp (clocking monitor_cb);
 
 endinterface
