@@ -19,22 +19,25 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 	    T_DONE = uvm_event_pool::get_global("T_DONE");
 		reset_dut();
 		forever begin
-		seq_item_port.try_next_item(req);
-			if (req) begin
+		  @(posedge vif.HCLK);
+		  if (vif.HREADY_OUT) begin
+		  seq_item_port.try_next_item(req);
+		  	if (req) begin
 				drive_transfer(req);
-				wait_for_hready();
+//				wait_for_hready();
 				req.HRDATA = vif.HRDATA;
 				seq_item_port.item_done();
 				T_DONE.trigger();
-			end else
-				drive_idle();
+			end 
+		  end else
+			drive_idle();
 		end
 	endtask
 	
 	//Resets the DUT
 	task reset_dut();
 		vif.HRESETn <= 0;
-		repeat(3) @(posedge vif.HCLK)
+		repeat(3) @(posedge vif.HCLK);
 		vif.HRESETn <= 1;
 	endtask
 	

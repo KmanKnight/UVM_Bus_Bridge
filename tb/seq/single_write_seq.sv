@@ -1,6 +1,6 @@
 class single_write_seq extends uvm_sequence #(ahb_seq_item);
 	
-	int NUM_TESTS = 1;
+	int NUM_TESTS = 1000;
 	`uvm_object_utils(single_write_seq)
 	
 	function new(string name = "base_seq");
@@ -19,6 +19,7 @@ class single_write_seq extends uvm_sequence #(ahb_seq_item);
 			req.HBURST		<= 3'b000; //Single Item
 			finish_item(req);
 			idle_item();
+			idle_item();
 		end
 	endtask
 	task idle_item();
@@ -30,7 +31,7 @@ class single_write_seq extends uvm_sequence #(ahb_seq_item);
 		req.HBURST 		<= 3'b000;
 		req.HADDR 		<= 8'h00000000;
 		req.HWDATA 		<= 8'h00000000;
-		finish_item();
+		finish_item(req);
 	endtask
 endclass
 

@@ -1,8 +1,26 @@
-class ahb_base_test extends uvm_test;
-	`uvm_component_utils(ahb_base_test)
+class ahb_test_base extends uvm_test;
+	`uvm_component_utils(ahb_test_base)
 	
-	function new(string name="ahb_base_test", uvm_component parent = null);
+	bridge_env env;
+	
+	function new(string name="ahb_test_base", uvm_component parent = null);
 		super.new(name, parent);
 	endfunction
 	
-	uvm_event	transfer_done;
+	function void build_phase(uvm_phase phase);
+	   super.build_phase(phase);
+	   env = bridge_env::type_id::create("env",this);
+	endfunction
+	
+	task run_phase(uvm_phase phase);
+        single_write_seq seq;
+        
+        phase.raise_objection(this);
+        
+        seq = single_write_seq::type_id::create("seq");
+        seq.start(env.m_a_agent.sequencer);
+        
+        phase.drop_objection(this);
+	endtask
+	
+endclass
