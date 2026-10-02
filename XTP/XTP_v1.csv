@@ -41,19 +41,4 @@ XTP-39,CL-03 FSM entry and exit from source-side interface,Error Handling,Stimul
 XTP-40,CL-06 Sequences Longer than 16 beats,Error Handling,Check,assert_beat_limit,fsm_status_erradd_errinf_ahb_apb_cross,Steven,"Sequences longer than 16 beats is illegal and initiates CLASS = address error, BEAT = 15, beat 16 finishes normally but subsequent beats are not forwarded to the APB","CLASS = address error, BEAT = 15, PENABLE = 0 after 16th beat",Open
 XTP-41,CL-03 FSM entry and exit from source-side interface,Cross Feature,Stimulus,mid_beat_en,ctrl_status_ahb_apb_cross.n_ctrlen,,"Clearing ENABLE in between a multi-beat transfer with normal beat completion, with the following beat ignored","first beat completes, next beat does not",Open
 XTP-42,CL-01 Multi-Transfer Timing,Cross Feature,Stimulus,write_read_read_stall,fsm_status_ahb_apb_cross.mixed_stall,,"Reads and writes in a single sequence, with a stall on a read beat; HRDATA held until completion","Normal FSM flow, HRDATA held until completion of stall",Open
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
-,,,,,,,,,
+
