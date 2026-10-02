@@ -30,7 +30,7 @@ class single_write_seq extends uvm_sequence #(ahb_seq_item);
 		req.HSIZE 		<= 3'b000;
 		req.HBURST 		<= 3'b000;
 		req.HADDR 		<= 8'h00000000;
-		req.HWDATA 		<= 8'h00000000;
+		req.HWDATA 		<= 8'h42424242;
 		finish_item(req);
 	endtask
 endclass
