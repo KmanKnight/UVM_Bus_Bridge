@@ -23,7 +23,7 @@
 module top;
     `include "uvm_macros.svh"
     import uvm_pkg::*;
-    import ahb_pkg::*;
+    import env_pkg::*;
     
     
     bit clk;
@@ -49,7 +49,7 @@ module top;
 
     initial begin
         uvm_config_db#(virtual ahb_if)::set(null, "*", "vif", vif);
-        run_test("ahb_test_base");
+        run_test("single_write_test");
     end
 
 endmodule

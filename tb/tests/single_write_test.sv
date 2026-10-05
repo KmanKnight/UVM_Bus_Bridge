@@ -1,9 +1,9 @@
-class ahb_test_base extends uvm_test;
-	`uvm_component_utils(ahb_test_base)
+class single_write_test extends uvm_test;
+	`uvm_component_utils(single_write_test)
 	
 	bridge_env env;
 	
-	function new(string name="ahb_test_base", uvm_component parent = null);
+	function new(string name="single_write_test", uvm_component parent = null);
 		super.new(name, parent);
 	endfunction
 	
