@@ -7,6 +7,5 @@ package seq_pkg;
 	`include "ahb_sequencer.sv"
 	`include "base_seq.sv"
 	`include "single_write_seq.sv"
-	`include "single_read_seq.sv"
 	
 endpackage
