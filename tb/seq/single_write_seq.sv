@@ -14,6 +14,7 @@ class single_write_seq extends base_seq;
 			start_item(req);
 			if(!req.randomize())
 				`uvm_error("BODY", "Randomization failed")
+			req.HRESETn		<= 1;
 			req.HWRITE 		<= 1;
 			req.HTRANS 		<= 2'b10; //NONSEQ
 			req.HSIZE  		<= 3'b010; //Word

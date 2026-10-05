@@ -7,6 +7,7 @@ class base_seq extends uvm_sequence #(ahb_seq_item);
 	task idle_item();
 		req = ahb_seq_item::type_id::create("req");
 		start_item(req);
+		req.HRESETn		<= 1;
 		req.HWRITE 		<= 1;
 		req.HTRANS 		<= 2'b00; //IDLE
 		req.HSIZE 		<= 3'b000;

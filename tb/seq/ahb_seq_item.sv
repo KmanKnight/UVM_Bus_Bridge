@@ -5,7 +5,7 @@ class ahb_seq_item extends uvm_sequence_item;
 	rand bit [31:0]	HWDATA;		// HWDATA
 		 bit [31:0] HRDATA;		// HRDATA
 		 bit [2:0]	HSIZE, HBURST;// HSIZE, HBURST
-		 bit 		HRESP;		// HRESP
+		 bit 		HRESP, HRESETn;		// HRESP
 		 bit [1:0]  HTRANS;
 	
 	`uvm_object_utils_begin(ahb_seq_item) // Factory
@@ -16,6 +16,7 @@ class ahb_seq_item extends uvm_sequence_item;
 		`uvm_field_int(HWDATA, 	UVM_ALL_ON)
 		`uvm_field_int(HRDATA, 	UVM_ALL_ON)
 		`uvm_field_int(HRESP,  	UVM_ALL_ON)
+		`uvm_field_int(HRESETn, UVM_ALL_ON)
 		`uvm_field_int(HTRANS,  UVM_ALL_ON)
 	`uvm_object_utils_end
 	
