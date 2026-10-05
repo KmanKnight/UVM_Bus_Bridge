@@ -1,3 +1,5 @@
+// This test covers XTP-12
+
 class single_write_test extends uvm_test;
 	`uvm_component_utils(single_write_test)
 	
