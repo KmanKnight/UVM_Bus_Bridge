@@ -57,7 +57,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 		vif.HSEL 		<= 1;
 		vif.HREADY_IN 	<= 1;
 		vif.HTRANS 		<= 2'b00; //IDLE
-		vif.HSIZE 		<= 3'b000;
+		vif.HSIZE 		<= 3'b010;
 		vif.HBURST 		<= 3'b000;
 		vif.HADDR 		<= 8'h00000000;
 		vif.HWDATA 		<= 8'h00000000;
