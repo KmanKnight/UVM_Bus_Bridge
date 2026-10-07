@@ -14,7 +14,7 @@ class ahb_monitor extends uvm_monitor;
 	
 	function void build_phase(uvm_phase phase);
 	   super.build_phase(phase);
-	   if (!uvm_config_db#(virtual ahb_if)::get(this, "", "vif", vif))
+	   if (!uvm_config_db#(virtual ahb_if)::get(this, "", "ahb_vif", vif))
 			`uvm_fatal("AHB_MONITOR", "Failed to get vif")
     endfunction
 	

@@ -23,32 +23,45 @@
 module top;
     `include "uvm_macros.svh"
     import uvm_pkg::*;
-    import env_pkg::*;
+    import test_pkg::*;
     
     
     bit clk;
     always #5 clk = ~clk;
     
-    ahb_if vif (clk);
+    ahb_if ahb_vif (clk);
+    apb_if apb_vif (clk);
     
-    dut dut (
+    ahb_apb_bridge dut (
+    // AHB PINS
         .HCLK       (clk),
-        .HRESETn    (vif.HRESETn),
-        .HWRITE     (vif.HWRITE),
-        .HSEL       (vif.HSEL),
-        .HREADY_IN  (vif.HREADY_IN),
-        .HTRANS     (vif.HTRANS),
-        .HSIZE      (vif.HSIZE),
-        .HBURST     (vif.HBURST),
-        .HADDR      (vif.HADDR),
-        .HWDATA     (vif.HWDATA),
-        .HREADY_OUT (vif.HREADY_OUT),
-        .HRESP      (vif.HRESP),
-        .HRDATA     (vif.HRDATA)
+        .HRESETn    (ahb_vif.HRESETn),
+        .HWRITE     (ahb_vif.HWRITE),
+        .HSEL       (ahb_vif.HSEL),
+        .HREADY_IN  (ahb_vif.HREADY_IN),
+        .HTRANS     (ahb_vif.HTRANS),
+        .HSIZE      (ahb_vif.HSIZE),
+        .HBURST     (ahb_vif.HBURST),
+        .HADDR      (ahb_vif.HADDR),
+        .HWDATA     (ahb_vif.HWDATA),
+        .HREADY_OUT (ahb_vif.HREADY_OUT),
+        .HRESP      (ahb_vif.HRESP),
+        .HRDATA     (ahb_vif.HRDATA),
+        
+    // APB PINS
+        .PADDR      (apb_vif.PADDR),
+        .PWDATA     (apb_vif.PWDATA),
+        .PSEL       (apb_vif.PSEL),
+        .PENABLE    (apb_vif.PENABLE),
+        .PWRITE     (apb_vif.PWRITE),
+        .PRDATA     (apb_vif.PRDATA),
+        .PREADY     (apb_vif.PREADY),
+        .PSLVERR    (apb_vif.PSLVERR)
     );
 
     initial begin
-        uvm_config_db#(virtual ahb_if)::set(null, "*", "vif", vif);
+        uvm_config_db#(virtual ahb_if)::set(null, "*", "ahb_vif", ahb_vif);
+        uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);
         run_test("single_write_test");
     end
 

@@ -11,7 +11,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 	
 	function void build_phase(uvm_phase phase);
 		super.build_phase(phase);
-		if (!uvm_config_db#(virtual ahb_if)::get(this, "", "vif", vif))
+		if (!uvm_config_db#(virtual ahb_if)::get(this, "", "ahb_vif", vif))
 			`uvm_fatal("AHB_DRIVER", "Failed to get vif from config_db")
 	endfunction
 	
@@ -28,10 +28,9 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 				req.HRDATA = vif.HRDATA;
 				seq_item_port.item_done();
 				T_DONE.trigger();
-			end 
-		  end else
-			drive_idle();
-		end
+			end
+	      end else drive_idle();
+	   end
 	endtask
 	
 	//Resets the DUT
@@ -65,8 +64,11 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 	endtask
 	
 	//Waits for HREADY to continue testing
-	function wait_for_hready();
-		while (!vif.HREADY_OUT);
-	endfunction
+	task wait_for_hready();
+		forever begin
+		  @(posedge vif.HCLK)
+		  if (vif.HREADY_OUT) break;
+		end
+	endtask
 
 endclass
