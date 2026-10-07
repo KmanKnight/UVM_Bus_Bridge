@@ -1,6 +1,6 @@
 // This test covers XTP-13
 
-class single_read_test extends uvm_test;
+class single_write_test extends uvm_test;
 	`uvm_component_utils(single_read_test)
 	
 	bridge_env env;

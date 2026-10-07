@@ -35,6 +35,7 @@ class ahb_monitor extends uvm_monitor;
 	endtask
 	
 	function capture_pins(ahb_seq_item tr);
+		tr.HRESETn		<= vif.HRESETn;
 		tr.HWRITE		<= vif.HWRITE;
 //		tr.HSEL			<= vif.HSEL;
 //		tr.HREADY_IN	<= vif.HREADY_IN;
