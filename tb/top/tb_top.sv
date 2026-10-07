@@ -49,6 +49,7 @@ module top;
         .HRDATA     (ahb_vif.HRDATA),
         
     // APB PINS
+        .PRESETn    (apb_vif.PRESETn),
         .PADDR      (apb_vif.PADDR),
         .PWDATA     (apb_vif.PWDATA),
         .PSEL       (apb_vif.PSEL),
