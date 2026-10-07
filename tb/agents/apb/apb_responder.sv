@@ -1,11 +1,15 @@
-// initial stub responder
-// no configurable wait states or error inject yet
+// zero wait state responder with error injection
+// wait state settings are not yet applied
+// reads return 0 and writes are not stored for now
 
 class apb_responder extends uvm_component;
 
     `uvm_component_utils(apb_responder)
 
     virtual apb_if vif;
+	
+	int wait_states_min = 0, wait_states_max = 0;
+	bit inject_pslverr = 0;
     
     function new(string name = "apb_responder", uvm_component parent = null);
         super.new(name, parent);
@@ -13,9 +17,19 @@ class apb_responder extends uvm_component;
     
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
+		
         if(!uvm_config_db#(virtual apb_if)::get(this, "", "vif", vif)) begin
             `uvm_fatal("APB_RESPONDER", "APB responder interface not configured")
         end
+		
+		void'(uvm_config_db#(int)::get(this,"","wait_states_min",wait_states_min));
+		void'(uvm_config_db#(int)::get(this,"","wait_states_max",wait_states_max));
+		void'(uvm_config_db#(bit)::get(this,"","inject_pslverr",inject_pslverr));
+		
+		if(wait_states_min < 0 || wait_states_max < wait_states_min) begin
+			`uvm_fatal("APB CONFIG", "wait_states_max" < "wait_states_min")
+		end
+		
     endfunction
     
     // run phase
@@ -35,7 +49,7 @@ class apb_responder extends uvm_component;
         
             else if (vif.responder_cb.PSEL && !vif.responder_cb.PENABLE) begin
                 vif.responder_cb.PREADY <= 1'b1;
-                vif.responder_cb.PSLVERR <= 1'b0;
+                vif.responder_cb.PSLVERR <= inject_pslverr;
             end
             
             else begin
