@@ -18,7 +18,7 @@ class apb_responder extends uvm_component;
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
 		
-        if(!uvm_config_db#(virtual apb_if)::get(this, "", "vif", vif)) begin
+        if(!uvm_config_db#(virtual apb_if)::get(this, "", "apb_vif", vif)) begin
             `uvm_fatal("APB_RESPONDER", "APB responder interface not configured")
         end
 		

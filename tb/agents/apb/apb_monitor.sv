@@ -16,7 +16,7 @@ class apb_monitor extends uvm_monitor;
 	function void build_phase(uvm_phase phase);
 		super.build_phase(phase);
 		
-		if(!uvm_config_db#(virtual apb_if)::get(this,"","vif",vif)) begin
+		if(!uvm_config_db#(virtual apb_if)::get(this,"","apb_vif",vif)) begin
 			`uvm_fatal("APB_MONITOR", "Failed to get APB VIF")
 		end
 	endfunction
