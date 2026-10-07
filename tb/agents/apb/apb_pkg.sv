@@ -7,6 +7,5 @@ package apb_pkg;
     `include "apb_responder.sv"
     `include "apb_monitor.sv"
     `include "apb_agent.sv"
-    `include "apb_stub_test.sv"
 
 endpackage
