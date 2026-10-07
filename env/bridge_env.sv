@@ -14,10 +14,10 @@ class bridge_env extends umv_env;
 	function void build_phase(uvm_phase phase);
 		super.build_phase(phase);
 		
-		m_a_agent = 	reg_agent::type_id::create("m_a_agent", this);
-		m_p_agent =		reg_agent::type_id::create("m_p_agent", this);
-		m_scoreboard =	reg_agent::type_id::create("m_scoreboard", this);
-		m_reference_model = reg_agent::type_id::create("m_reference_model", this);
+		m_a_agent = 	ahb_agent::type_id::create("m_a_agent", this);
+		m_p_agent =		apb_agent::type_id::create("m_p_agent", this);
+		m_scoreboard =	bridge_scoreboard::type_id::create("m_scoreboard", this);
+		m_reference_model = bridge_reference_model::type_id::create("m_reference_model", this);
 	
 	endfunction
 	
@@ -25,9 +25,12 @@ class bridge_env extends umv_env;
 		super.connect_phase(phase);
 		
 		m_a_agent.monitor.ap.connect(m_reference_model.ahb_in);
-		m_p_agent.monitor.ap.connect(m_scoreboard.apb_actual_fifo.analyis_export);
-		m_reference_model.monitor.ap.connect(m_scoreboard.expected_fifo.analyis_export);
 		
+		m_p_agent.monitor.ap.connect(m_scoreboard.apb_actual_fifo.analysis_export);
+		m_reference_model.apb_expected_out.connect(m_scoreboard.apb_expected_fifo.analysis_export);
+		
+	    m_a_agent.monitor.ap.connect(m_scoreboard.ahb_actual_fifo.analysis_export);
+		m_reference_model.ahb_expected_out.connect(m_scoreboard.ahb_expected_fifo.analysis_export);
 	
 	endfunction
 
