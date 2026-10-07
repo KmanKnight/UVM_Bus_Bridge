@@ -29,10 +29,12 @@ module ahb_apb_bridge(
 
     //peripheral side
     output logic [31:0] PADDR,PWDATA,
-    output logic PSEL,PENABLE,PWRITE,
+    output logic PSEL,PENABLE,PWRITE, PRESETn,
     input logic [31:0] PRDATA,
     input logic PREADY,PSLVERR
     );
+    
+   
     
     // AHB HTRANS Encodings
     localparam logic [1:0] HTRANS_IDLE   = 2'b00;
@@ -40,6 +42,36 @@ module ahb_apb_bridge(
     localparam logic [1:0] HTRANS_NONSEQ = 2'b10;
     localparam logic [1:0] HTRANS_SEQ    = 2'b11;
     
+	//Internal enums for waveform simplicity --Ks
+	typedef enum logic [1:0] {
+		HT_IDLE 	= 2'b00,
+		HT_BUSY 	= 2'b01,
+		HT_NONSEQ 	= 2'b10,
+		HT_SEQ 		= 2'b11
+		} HT_ENUM_T;
+	typedef enum logic [2:0] {
+	   HS_BYTE         = 3'b000,
+	   HS_HALFWORD     = 3'b001,
+	   HS_WORD         = 3'b010,
+	   HS_DOUBLEWORD   = 3'b011
+	   } HS_ENUM_T;
+	typedef enum logic [2:0] {
+	   HB_SINGLE   = 3'b000,
+	   HB_INCR     = 3'b001,
+	   HB_INCR4    = 3'b011,
+	   HB_INCR8    = 3'b101,
+	   HB_INCR16   = 3'b111
+	   } HB_ENUM_T;
+	
+	//Declaration of Internal enums --Ks
+	HT_ENUM_T ENUMED_HTRANS;
+	HS_ENUM_T ENUMED_HSIZE;
+	HB_ENUM_T ENUMED_HBURST;
+	
+	assign ENUMED_HTRANS = HT_ENUM_T'(HTRANS);
+	assign ENUMED_HSIZE  = HS_ENUM_T'(HSIZE);
+	assign ENUMED_HBURST = HB_ENUM_T'(HBURST);
+	
     //Bridge FSM State Definition 
     typedef enum logic [1:0] {
         IDLE,
@@ -95,6 +127,7 @@ module ahb_apb_bridge(
         addr_reg  <= 32'b0;
         wdata_reg <= 32'b0;
         write_reg <= 1'b0;
+        PRESETn   <= 1'b0;
     end
 
     else if (
@@ -103,10 +136,12 @@ module ahb_apb_bridge(
         HREADY_IN &&
         (HTRANS == HTRANS_NONSEQ)
     )begin
+        PRESETn   <= 1'b1;
         addr_reg  <= HADDR;
         wdata_reg <= HWDATA;
         write_reg <= HWRITE;
-     end
+     end 
+     else PRESETn   <= 1'b1;
     end
     // APB Output Logic
     always_comb begin
