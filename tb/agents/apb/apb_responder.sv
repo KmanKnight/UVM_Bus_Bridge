@@ -10,6 +10,8 @@ class apb_responder extends uvm_component;
 	
 	int wait_states_min = 0, wait_states_max = 0;
 	bit inject_pslverr = 0;
+	int temp_mem = 0;
+	int cont = 0;
     
     function new(string name = "apb_responder", uvm_component parent = null);
         super.new(name, parent);
@@ -18,7 +20,7 @@ class apb_responder extends uvm_component;
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
 		
-        if(!uvm_config_db#(virtual apb_if)::get(this, "", "vif", vif)) begin
+        if(!uvm_config_db#(virtual apb_if)::get(this, "", "apb_vif", vif)) begin
             `uvm_fatal("APB_RESPONDER", "APB responder interface not configured")
         end
 		
@@ -51,7 +53,22 @@ class apb_responder extends uvm_component;
                 vif.responder_cb.PREADY <= 1'b1;
                 vif.responder_cb.PSLVERR <= inject_pslverr;
             end
+            // --Ks
             
+            else if (vif.responder_cb.PSEL && vif.responder_cb.PENABLE) begin
+                if (cont) begin
+                    vif.responder_cb.PREADY <= 1'b1;
+                    vif.responder_cb.PSLVERR <= 0;
+                    cont = 0;
+                end else begin
+                    cont = 1;
+                    if (vif.responder_cb.PWRITE) begin
+                        temp_mem <= vif.responder_cb.PWDATA;
+                    end
+                end
+            end
+            
+            // --Ks END
             else begin
                 vif.responder_cb.PREADY <= 1'b0;
                 vif.responder_cb.PSLVERR <= 1'b0;
