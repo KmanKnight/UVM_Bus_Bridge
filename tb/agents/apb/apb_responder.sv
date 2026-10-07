@@ -27,7 +27,7 @@ class apb_responder extends uvm_component;
 		void'(uvm_config_db#(bit)::get(this,"","inject_pslverr",inject_pslverr));
 		
 		if(wait_states_min < 0 || wait_states_max < wait_states_min) begin
-			`uvm_fatal("APB CONFIG", "wait_states_max" < "wait_states_min")
+			`uvm_fatal("APB CONFIG", "wait_states_max < wait_states_min")
 		end
 		
     endfunction
