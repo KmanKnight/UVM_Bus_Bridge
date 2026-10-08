@@ -1,0 +1,31 @@
+ID,Spec rule,Description,Expected
+XTP-1,A.4 Example Register View,Addresses 0xF08-0xF0C are never written to ,PASS
+XTP-2,A.4.2 STATUS Register,Only bits 7:4 can be written to to clear error status,PASS
+XTP-3,A.5 Behavioral Model,"Traverse through capture, target setup and active FLOW 1-5",PASS
+XTP-4,A.5 Behavioral Model,"Traverse through capture, target setup and active FLOW 1-5",PASS
+XTP-5,A.5.1 Sequence Handling and Back Pressure,Completion held while PREADY low,PASS
+XTP-6,A.5.1 Sequence Handling and Back Pressure,"HTRANS, HADDR and HWDATA are all stable when HREADY_OUT is low",PASS
+XTP-7,A.5.1 Sequence Handling and Back Pressure,"Traverse through the state machine, and start another traversal within a clock cycle",PASS
+XTP-8,A.5.2 Representative transfer timing,Only  a single clock delay between PSEL and PENABLE,PASS
+XTP-9,CL-01 Multi-Transfer Timing,"When ERROR_INFO is timeout or target and flagged, sequence ends (to IDLE) and returns HRESP =1",PASS
+XTP-10,CL-01 Multi-Transfer Timing,"The first beat occurs when HTRANS = NONSEQ, every following beat HTRANS = SEQ. IDLE indicates the end",PASS
+XTP-11,CL-01 Multi-Transfer Timing,A stall on any beat delays all the remaining beats after it,PASS
+XTP-12,CL-01 Multi-Transfer Timing,N transfers of N beats must be processed in order ,PASS
+XTP-13,CL-02 Error Codes and Status Registers,Every error sets ERR_INT if  CTRL.ERR_INT_EN is set,PASS
+XTP-14,CL-02 Error Codes and Status Registers,Both ERROR_ADDR and ERROR_INFO capture on the cycle the error is detected,PASS
+XTP-15,CL-02 Error Codes and Status Registers,Injecting an address error   (outside  000 to FFF) iniatizes a ERROR_INFO[1:0] =01 and stays until CTRL.SOFT_RST or hard reset,PASS
+XTP-16,CL-02 Error Codes and Status Registers,Injecting a target error iniatizes a ERROR_INFO[1:0] =11 and stays until CTRL.SOFT_RST or hard reset,PASS
+XTP-17,CL-02 Error Codes and Status Registers,Injecting an timeout error iniatizes a ERROR_INFO[1:0] =10 and stays until CTRL.SOFT_RST or hard reset,PASS
+XTP-18,CL-03 FSM entry and exit from source-side interface,Initializing a SOFT_RST sets TIMEOUT_VAL to 3'b111,PASS
+XTP-19,CL-03 FSM entry and exit from source-side interface,Initializing multiple resets should exhibit the same behavior as a single reset,PASS
+XTP-20,CL-03 FSM entry and exit from source-side interface,"Target only enters SETUP when ENABLE, PSEL, and HSEL are all high",PASS
+XTP-21,CL-03 FSM entry and exit from source-side interface,CTRL.SOFT_RST keeps all CTRL bits stable after a set except itself as it deasserts itself the next cycle,PASS
+XTP-22,CL-03 FSM entry and exit from source-side interface,Requests are ignored when CTRL.ENABLE = 0,PASS
+XTP-23,CL-03 FSM entry and exit from source-side interface,Clearing ENABLE in between a multi-beat transfer with normal beat completion,PASS
+XTP-24,CL-03 FSM entry and exit from source-side interface,Sticky flags update with a normal active to idle FSM state change (no timeout),PASS
+XTP-25,CL-03 FSM entry and exit from source-side interface,"When IDLE and HSEL and HREADY_IN are set and within the 0xF00 to 0x0C range, HRDATA obtains the register value. HREADY_OUT is set",PASS
+XTP-26,CL-03 FSM entry and exit from source-side interface,"Given a set TIMEOUT_VAL and CTRL.TIMEOUT_EN is active, a timeout occurs after 4*(x+1) ACTIVE cycles",PASS
+XTP-27,CL-03 FSM entry and exit from source-side interface,"Writing 1 to CTRL.SOFT_RST clears STATUS, ERROR_ADDR and ERROR_INFO and returns the FSM to IDLE",PASS
+XTP-28,CL-03 FSM entry and exit from source-side interface,A CTRL.SOFT_RST or HRESETn  = 0 during a transfer returns the FSM to IDLE,PASS
+XTP-29,CL-03 FSM entry and exit from source-side interface,HRESP is asserted during the same cycle that HREADY_OUT is set on and deasserts within the same single cycle,PASS
+XTP-30,Figure CL-1 waveforms,"During a transfer, HADDR and PADDR align",PASS
