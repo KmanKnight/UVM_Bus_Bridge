@@ -8,7 +8,7 @@ class bridge_reference_model extends uvm_component;
 	uvm_analysis_port#(ahb_seq_item) ahb_expected_out;
 	uvm_analysis_port#(apb_seq_item) apb_expected_out;
 	
-	function new(string name, uvm_scoreboard parent);
+	function new(string name, uvm_component parent);
 		super.new(name, parent);
 		ahb_in = new("ahb_in", this);
 		apb_expected_out = new("apb_expected_out", this);
@@ -17,7 +17,7 @@ class bridge_reference_model extends uvm_component;
 
     apb_seq_item exp_apb_tr;
     ahb_seq_item exp_ahb_tr;
-    ral_model ralmodel;
+//    ral_model ralmodel;
 
     typedef enum logic[1:0] 
     {HTRANS_IDLE = 2'b00, 
@@ -38,29 +38,29 @@ class bridge_reference_model extends uvm_component;
 	
 			
 		// Hard reset Behavior
-		if(!tr.HRESETn)begin
+		if(!tr.HRESETn) begin
             
           exp_apb_tr = apb_seq_item::type_id::create("exp_apb_tr");
 		  exp_ahb_tr = ahb_seq_item::type_id::create("exp_ahb_tr");  
             
-		  exp_apb_tr.PSEL = 0;
-		  exp_apb_tr.PENABLE = 0;
-		  exp_apb_tr.PADDR = 0;
-		  exp_apb_tr.PWDATA = 0;
+		  exp_apb_tr.sel = 0;
+		  exp_apb_tr.enable = 0;
+		  exp_apb_tr.addr = 0;
+		  exp_apb_tr.wdata = 0;
 		  exp_ahb_tr.HREADY_OUT = 1;
 		  exp_ahb_tr.HRESP = 0;
 		  exp_ahb_tr.HRDATA = 0;
 		  exp_ahb_tr.HTRANS = HTRANS_IDLE;
 		  current_state = FSM_IDLE;
 		  
-//		  if(ralmodel.ctrl.get_mirrored_value() != 32'h71)
-//		      `uvm_error("CTRL_STATUS", "Reset behavior is invalid")
-//		  if(ralmodel.status.get_mirrored_value() != 32'h1)
-//		      `uvm_error("RESET_STATUS", "Reset behavior is invalid")
-//		  if(ralmodel.err_addr.get_mirrored_value() != 32'h0)
-//		      `uvm_error("RESET_ERR_ADDR", "Reset behavior is invalid")
-//		  if(ralmodel.err_info.get_mirrored_value() != 32'h0)
-//		      `uvm_error("RESET_ERR_INFO", "Reset behavior is invalid")
+////		  if(ralmodel.ctrl.get_mirrored_value() != 32'h71)
+////		      `uvm_error("CTRL_STATUS", "Reset behavior is invalid")
+////		  if(ralmodel.status.get_mirrored_value() != 32'h1)
+////		      `uvm_error("RESET_STATUS", "Reset behavior is invalid")
+////		  if(ralmodel.err_addr.get_mirrored_value() != 32'h0)
+////		      `uvm_error("RESET_ERR_ADDR", "Reset behavior is invalid")
+////		  if(ralmodel.err_info.get_mirrored_value() != 32'h0)
+////		      `uvm_error("RESET_ERR_INFO", "Reset behavior is invalid")
           
           apb_expected_out.write(exp_apb_tr);
 		  ahb_expected_out.write(exp_ahb_tr);
@@ -70,10 +70,10 @@ class bridge_reference_model extends uvm_component;
 		// Soft Reset
 //		else if(ralmodel.ctrl.soft_rst.get_mirrored_value())begin
 		
-//              exp_apb_tr.PSEL = 0;
-//              exp_apb_tr.PENABLE = 0;
-//              exp_apb_tr.PADDR = 0;
-//              exp_apb_tr.PWDATA = 0;
+//              exp_apb_tr.sel = 0;
+//              exp_apb_tr.enable = 0;
+//              exp_apb_tr.addr = 0;
+//              exp_apb_tr.wdata = 0;
 //              exp_ahb_tr.HREADY_OUT = 1;
 //              exp_ahb_tr.HRESP = 0;
 //              exp_ahb_tr.HRDATA = 0;
@@ -90,6 +90,7 @@ class bridge_reference_model extends uvm_component;
 //                  `uvm_error("RESET_ERR_INFO", "Reset behavior is invalid")
 //		end
 		
+//        begin
 		else begin
 		case (current_state)
 		FSM_IDLE:
@@ -103,14 +104,15 @@ class bridge_reference_model extends uvm_component;
 		      exp_apb_tr = apb_seq_item::type_id::create("exp_apb_tr");
 		      exp_ahb_tr = ahb_seq_item::type_id::create("exp_ahb_tr"); 
 		      
-              exp_apb_tr.PADDR = tr.HADDR;
-              exp_apb_tr.PSEL = 1;
+              exp_apb_tr.addr = tr.HADDR;
+              exp_apb_tr.sel = 1;
               exp_ahb_tr.HREADY_OUT =0;
-              exp_apb_tr.PWRITE = tr.HWRITE;
+              exp_apb_tr.write = tr.HWRITE;
 		      
 		      //end
 		      
 		      current_state = FSM_SETUP;
+
 		      
 		  end 
 		  // for register access
@@ -124,7 +126,7 @@ class bridge_reference_model extends uvm_component;
 		          if (!tr.HWRITE)begin
 //		              if(ralmodel.ctrl.get_mirrored_value() != tr.HRDATA)
 //		                 `uvm_error("CTRL_ACCESS", "Data read does not match the register value.") 
-                      exp_apb_tr.PRDATA = tr.HRDATA;
+                      exp_apb_tr.rdata = tr.HRDATA;
 		          end
 //		          else if (tr.HWRITE)begin
 //		              if((ralmodel.ctrl.get_mirrored_value() & 32'hFFFF_FF04) != ralmodel.ctrl.get_mirrored_value())
@@ -138,7 +140,7 @@ class bridge_reference_model extends uvm_component;
 		          if (!tr.HWRITE)begin
 //		              if(ralmodel.status.get_mirrored_value() != tr.HRDATA)
 //		                 `uvm_error("STATUS_ACCESS", "Data read does not match the register value.") 
-		                  exp_apb_tr.PRDATA = tr.HRDATA;
+		                  exp_apb_tr.rdata = tr.HRDATA;
 		          end
 //		          else if (tr.HWRITE)begin
 //		              if((ralmodel.status.get_mirrored_value() & 32'hFFFF_FF0F) != ralmodel.ctrl.get_mirrored_value())
@@ -153,7 +155,7 @@ class bridge_reference_model extends uvm_component;
 		          if (!tr.HWRITE)begin
 //		              if(ralmodel.err_addr.get_mirrored_value() != tr.HRDATA)
 //		                 `uvm_error("ERROR_ADDR_ACCESS", "Data read does not match the register value.") 
-                         exp_apb_tr.PRDATA = tr.HRDATA;
+                         exp_apb_tr.rdata = tr.HRDATA;
 		          end
 //		          else if (tr.HWRITE)begin
 //		              if(ralmodel.err_addr.get_mirrored_value() == tr.HWDATA)begin
@@ -168,7 +170,7 @@ class bridge_reference_model extends uvm_component;
 		          if (!tr.HWRITE)begin
 //		              if(ralmodel.err_info.get_mirrored_value() != tr.HRDATA)
 //		                 `uvm_error("ERROR_INFO_ACCESS", "Data read does not match the register value.") 
-                         exp_apb_tr.PRDATA = tr.HRDATA;
+                         exp_apb_tr.rdata = tr.HRDATA;
 		          end
 //		          else if (tr.HWRITE)begin
 //		              if(ralmodel.err_info.get_mirrored_value() == tr.HWDATA)begin
@@ -196,7 +198,7 @@ class bridge_reference_model extends uvm_component;
 //		      if(ralmodel.status.addr_err.get_mirrored_value() != 1)
 //		          `uvm_error("STATUS_ADDR_ERR_FLAG", "Address error was not recorded")
 		          
-		      exp_apb_tr.PSEL = 0;
+		      exp_apb_tr.sel = 0;
 		      exp_ahb_tr.HREADY_OUT = 1;
 		      exp_ahb_tr.HRESP = 1;
 		      exp_ahb_tr.HTRANS = HTRANS_IDLE;
@@ -208,33 +210,33 @@ class bridge_reference_model extends uvm_component;
 		  // any other combination (Table CL-2) to IDLE
 		  else if((tr.HTRANS == HTRANS_IDLE) || (tr.HTRANS == HTRANS_IDLE_2)) begin
 		  
-		      exp_apb_tr.PSEL = 0;
+		      exp_apb_tr.sel = 0;
 		      exp_ahb_tr.HREADY_OUT = 1;
 		      
 		      current_state = FSM_IDLE;
 		  
 		  end
-		  
+	    end
 		FSM_SETUP:
 		  // SETUP to ACTIVE
-		  if(tr.HREADY_OUT == 0 && exp_apb_tr.PSEL == 1)begin
-		      exp_apb_tr.PSEL = 1;
-		      exp_apb_tr.PENABLE = 1;
+		  if(tr.HREADY_OUT == 0 && exp_apb_tr.sel == 1)begin
+		      exp_apb_tr.sel = 1;
+		      exp_apb_tr.enable = 1;
 		      
-		      exp_apb_tr.PWDATA = tr.HWDATA;
+		      exp_apb_tr.wdata = tr.HWDATA;
 		      
 		      current_state = FSM_ACTIVE;
 		  end
 		FSM_ACTIVE: begin
 		   //regular completion cycle
 		   
-		   exp_apb_tr.PSEL = 1;
+		   exp_apb_tr.sel = 1;
 		   exp_ahb_tr.HREADY_OUT = 1;
 		   
 		   if(tr.HWRITE == 0)
-		      exp_apb_tr.PRDATA = tr.HRDATA;
+		      exp_apb_tr.rdata = tr.HRDATA;
 		   
-		   exp_ahb_tr.HRESP = exp_apb_tr.PSLVERR;
+		   exp_ahb_tr.HRESP = exp_apb_tr.slverr;
 		   
 		   apb_expected_out.write(exp_apb_tr);
 		   ahb_expected_out.write(exp_ahb_tr);
