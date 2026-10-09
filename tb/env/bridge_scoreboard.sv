@@ -1,6 +1,6 @@
-`include "uvm_macros.svh"
+import uvm_pkg::*; 
 
-class bridge_scoreboard extends uvm_scoreboard;
+class bridge_scoreboard extends uvm_component;
 	`uvm_component_utils(bridge_scoreboard)
 	
 	// FIFOs for APB side
@@ -11,7 +11,7 @@ class bridge_scoreboard extends uvm_scoreboard;
     uvm_tlm_analysis_fifo #(ahb_seq_item) ahb_actual_fifo;
     uvm_tlm_analysis_fifo #(ahb_seq_item) ahb_expected_fifo;
     
-	function new(string name, uvm_scoreboard parent);
+	function new(string name, uvm_component parent);
 	
 		super.new(name, parent);
 		apb_expected_fifo = new("apb_expected_fifo", this);
@@ -35,9 +35,10 @@ class bridge_scoreboard extends uvm_scoreboard;
 			apb_expected_fifo.get(exp_tr);
 			apb_actual_fifo.get(act_tr);
 		
-			if(!act_tr.compare(exp_tr))begin
-				`uvm_error("Scoreboard", $sformatf("MISMATCH APB side: Expected %0h, Actual %0h", exp_tr.value, act_tr.value))
-			end
+			if (!act_tr.compare(exp_tr))
+                `uvm_error("APB Scoreboard", $sformatf("MISMATCH AHB side:\nExpected:\n%s\nActual:\n%s", exp_tr.sprint(), act_tr.sprint()))
+           
+
 			
         end
         
@@ -49,10 +50,26 @@ class bridge_scoreboard extends uvm_scoreboard;
 			ahb_expected_fifo.get(exp_tr);
 			ahb_actual_fifo.get(act_tr);
 		
-			if(!act_tr.compare(exp_tr))begin
-				`uvm_error("Scoreboard", $sformatf("MISMATCH AHB side: Expected %0h, Actual %0h", exp_tr.value, act_tr.value))
-			end
-			
+//			if (!act_tr.compare(exp_tr))
+//                `uvm_error("Scoreboard", $sformatf("MISMATCH AHB side:\nExpected:\n%s\nActual:\n%s", exp_tr.sprint(), act_tr.sprint()))
+            
+             if ((act_tr.HREADY_OUT !== exp_tr.HREADY_OUT) ||
+                (act_tr.HRESP      !== exp_tr.HRESP) ||
+                (act_tr.HRDATA     !== exp_tr.HRDATA)) begin
+            
+                `uvm_error("AHB Scoreboard",
+                    $sformatf(
+                        "MISMATCH: Expected READY=%b RESP=%b DATA=%h | Actual READY=%b RESP=%b DATA=%h",
+                        exp_tr.HREADY_OUT,
+                        exp_tr.HRESP,
+                        exp_tr.HRDATA,
+                        act_tr.HREADY_OUT,
+                        act_tr.HRESP,
+                        act_tr.HRDATA
+                    ))
+               end
+            
+            
         end
         
 		join_none // combines the processes
