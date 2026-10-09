@@ -25,19 +25,6 @@ class ahb_monitor extends uvm_monitor;
 			//wait_for_transfer_complete();
 			tr = ahb_seq_item::type_id::create("tr");
 			capture_pins(tr);
-//			`uvm_info("AHB_MONITOR",
-//                $sformatf(
-//                    "Captured: ADDR=%h WRITE=%b DATA=%h TRANS=%b SEL=%b READY_IN=%b READY_OUT=%b RESETn=%b",
-//                    tr.HADDR,
-//                    tr.HWRITE,
-//                    tr.HWDATA,
-//                    tr.HTRANS,
-//                    tr.HSEL,
-//                    tr.HREADY_IN,
-//                    tr.HREADY_OUT,
-//                    tr.HRESETn
-//                ),
-//                UVM_LOW)
 			ap.write(tr);
 		end
 	endtask
@@ -48,15 +35,15 @@ class ahb_monitor extends uvm_monitor;
 	endtask
 	
 	function capture_pins(ahb_seq_item tr);
-		tr.HRESETn		= vif.HRESETn;
-		tr.HWRITE		= vif.HWRITE;
-		tr.HTRANS		= vif.HTRANS;
-		tr.HSIZE		= vif.HSIZE;
-		tr.HBURST		= vif.HBURST;
-		tr.HADDR		= vif.HADDR;
-		tr.HWDATA		= vif.HWDATA;
-		tr.HRESP 		= vif.HRESP;
-		tr.HRDATA		= vif.HRDATA;
+		tr.HRESETn		<= vif.HRESETn;
+		tr.HWRITE		<= vif.HWRITE;
+		tr.HTRANS		<= vif.HTRANS;
+		tr.HSIZE		<= vif.HSIZE;
+		tr.HBURST		<= vif.HBURST;
+		tr.HADDR		<= vif.HADDR;
+		tr.HWDATA		<= vif.HWDATA;
+		tr.HRESP 		<= vif.HRESP;
+		tr.HRDATA		<= vif.HRDATA;
 		
 		// add these signals
 		tr.HSEL       = vif.HSEL;

@@ -1,4 +1,4 @@
-class bridge_env extends umv_env;
+class bridge_env extends uvm_env;
 
 	`uvm_component_utils(bridge_env)
 	
