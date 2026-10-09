@@ -37,8 +37,6 @@ class ahb_monitor extends uvm_monitor;
 	function capture_pins(ahb_seq_item tr);
 		tr.HRESETn		<= vif.HRESETn;
 		tr.HWRITE		<= vif.HWRITE;
-//		tr.HSEL			<= vif.HSEL;
-//		tr.HREADY_IN	<= vif.HREADY_IN;
 		tr.HTRANS		<= vif.HTRANS;
 		tr.HSIZE		<= vif.HSIZE;
 		tr.HBURST		<= vif.HBURST;
@@ -46,6 +44,12 @@ class ahb_monitor extends uvm_monitor;
 		tr.HWDATA		<= vif.HWDATA;
 		tr.HRESP 		<= vif.HRESP;
 		tr.HRDATA		<= vif.HRDATA;
+		
+		// add these signals
+		tr.HSEL       = vif.HSEL;
+        tr.HREADY_IN  = vif.HREADY_IN;
+        tr.HREADY_OUT = vif.HREADY_OUT;
+		
 	endfunction
 	
 endclass

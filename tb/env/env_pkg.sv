@@ -6,7 +6,10 @@ package env_pkg;
 	import seq_pkg::*;
 	import apb_pkg::*;
 	
-
+    
+    `include "bridge_reference_model.sv"
+    `include "bridge_scoreboard.sv"
+    
 	`include "bridge_env.sv"
 	
 //	`include "../tests/ahb_test_base.sv"

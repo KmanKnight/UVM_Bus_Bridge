@@ -52,6 +52,11 @@ class apb_monitor extends uvm_monitor;
 		tr.wdata = vif.PWDATA;
 		tr.rdata = vif.PRDATA;
 		tr.slverr = vif.PSLVERR;
+		
+		// Add these signals to monitor
+		tr.sel    = vif.PSEL;
+        tr.enable = vif.PENABLE;
+		
 	endfunction
 
 endclass

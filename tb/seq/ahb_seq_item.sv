@@ -7,6 +7,11 @@ class ahb_seq_item extends uvm_sequence_item;
 		 bit [2:0]	HSIZE, HBURST;// HSIZE, HBURST
 		 bit 		HRESP, HRESETn;		// HRESP
 		 bit [1:0]  HTRANS;
+		 
+		 // Add these signals
+         bit        HSEL;
+         bit        HREADY_IN;
+         bit        HREADY_OUT;
 	
 	`uvm_object_utils_begin(ahb_seq_item) // Factory
 		`uvm_field_int(HADDR, 	UVM_ALL_ON)
@@ -18,6 +23,12 @@ class ahb_seq_item extends uvm_sequence_item;
 		`uvm_field_int(HRESP,  	UVM_ALL_ON)
 		`uvm_field_int(HRESETn, UVM_ALL_ON)
 		`uvm_field_int(HTRANS,  UVM_ALL_ON)
+		
+		// Add uvm field for new signals
+		`uvm_field_int(HSEL,       UVM_ALL_ON)
+        `uvm_field_int(HREADY_IN,  UVM_ALL_ON)
+        `uvm_field_int(HREADY_OUT, UVM_ALL_ON)
+		
 	`uvm_object_utils_end
 	
 	function new(string name = "bridge_seq_item");
