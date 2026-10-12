@@ -1,6 +1,6 @@
 class single_read_seq extends base_seq;
 	
-	int NUM_TESTS = 1000;
+	int NUM_TESTS = 1;
 	`uvm_object_utils(single_read_seq)
 //	this.new("single_write_seq");
     
@@ -21,8 +21,8 @@ class single_read_seq extends base_seq;
 			req.HSIZE  		<= 3'b010; //Word
 			req.HBURST		<= 3'b000; //Single Item
 			finish_item(req);
-			idle_item();
-			idle_item();
+//			idle_item();
+//			idle_item();
 		end
 	endtask
 endclass

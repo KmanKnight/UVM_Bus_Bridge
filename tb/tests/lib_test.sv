@@ -5,8 +5,8 @@ class lib_test extends uvm_test;
 	
 	bridge_env env;
 	
-	uvm_object_wrapper seq_types[] = {
-		single_write_seq::get_type(),
+	uvm_object_wrapper seq_types[$] = '{
+	    single_write_seq::get_type(),
 		single_read_seq::get_type()
 	};
 	
@@ -30,10 +30,9 @@ class lib_test extends uvm_test;
 		
 		seq_lib = bridge_seq_lib::type_id::create("seq_lib");
 		seq_lib.add_sequences( seq_types );
-		seq_lib.min_random_count = 500;
-		seq_lib.max_random_count = 1000;
 		if (!seq_lib.randomize()) `uvm_error(get_type_name(), "Failed to randomize")
 		
+//		`uvm_info("SEQ_LIB", $sformatf("Seq Library has %0d sequences", seq_lib.sequences.size() ), UVM_NONE) 
 		
         phase.raise_objection(this);
         

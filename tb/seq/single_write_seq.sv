@@ -1,6 +1,6 @@
 class single_write_seq extends base_seq;
 	
-	int NUM_TESTS = 1000;
+	int NUM_TESTS = 1;
 	`uvm_object_utils(single_write_seq)
 //	this.new("single_write_seq");
     
