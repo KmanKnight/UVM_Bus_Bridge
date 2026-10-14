@@ -37,7 +37,9 @@ class lib_test extends uvm_test;
         phase.raise_objection(this);
         
 		r_seq.start(env.m_a_agent.sequencer);
+		$display("Finished reset test");
         seq_lib.start(env.m_a_agent.sequencer);
+        $display("Finished lib test");
         
         phase.drop_objection(this);
 	endtask
