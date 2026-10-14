@@ -19,12 +19,12 @@
    </db_ref_list>
    <zoom_setting>
       <ZoomStartTime time="0.000 ns"></ZoomStartTime>
-      <ZoomEndTime time="1,023.001 ns"></ZoomEndTime>
+      <ZoomEndTime time="1,261.058 ns"></ZoomEndTime>
       <Cursor1Time time="25.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="139"></NameColumnWidth>
-      <ValueColumnWidth column_width="112"></ValueColumnWidth>
+      <ValueColumnWidth column_width="108"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="4" />
    <wvobject fp_name="/top/clk" type="logic">
@@ -42,6 +42,10 @@
       <wvobject fp_name="/top/dut/HCLK" type="logic">
          <obj_property name="ElementShortName">HCLK</obj_property>
          <obj_property name="ObjectShortName">HCLK</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/ahb_vif/HRESETn" type="logic">
+         <obj_property name="ElementShortName">HRESETn</obj_property>
+         <obj_property name="ObjectShortName">HRESETn</obj_property>
       </wvobject>
       <wvobject fp_name="/top/dut/HWRITE" type="logic">
          <obj_property name="ElementShortName">HWRITE</obj_property>

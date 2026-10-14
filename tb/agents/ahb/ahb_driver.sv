@@ -43,6 +43,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 	//Puts the generated pins from req to the interface
 	task drive_transfer(ahb_seq_item req);
 		vif.HWRITE 		<= req.HWRITE;
+		vif.HRESETn     <= req.HRESETn;
 		vif.HSEL 		<= 1;
 		vif.HREADY_IN 	<= 1;
 		vif.HTRANS 		<= req.HTRANS;
@@ -54,6 +55,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 	
 	task drive_idle();
 		vif.HWRITE 		<= 1;
+		vif.HRESETn     <= 1;
 		vif.HSEL 		<= 1;
 		vif.HREADY_IN 	<= 1;
 		vif.HTRANS 		<= 2'b00; //IDLE
