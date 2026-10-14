@@ -35,13 +35,9 @@ class ahb_seq_item extends uvm_sequence_item;
 		super.new(name);
 	endfunction
 	
-//	constraint c_align { HADDR[1:0] == 0; } // Forces address to be multiples of 4
-//	constraint c_valid { HADDR < 'h800; }
-    constraint c_align { HADDR[1:0] == 0; }
-    
-    constraint c_valid {
-        HADDR > 32'hF0C;
-        HADDR <= 32'hFFF;
-    }
+	constraint c_align { HADDR[1:0] == 0; } // Forces address to be multiples of 4
+	constraint c_valid { HADDR < 'h800; }
+	
+
 	
 endclass

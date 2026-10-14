@@ -1,0 +1,9 @@
+logs/
+xsim.dir/
+
+*.log
+*.jou
+*.pb
+*.wdb
+
+dfx_runtime.txt
