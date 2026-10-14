@@ -17,6 +17,10 @@ class lib_test extends uvm_test;
 	function void build_phase(uvm_phase phase);
 	   super.build_phase(phase);
 	   env = bridge_env::type_id::create("env",this);
+//	   uvm_top.set_report_verbosity_level(UVM_FULL);
+//	   // 'this' refers to the current component (e.g., the env or test)
+       this.set_report_verbosity_level_hier(UVM_DEBUG); 
+
 	endfunction
 	
 	task run_phase(uvm_phase phase);
@@ -39,7 +43,7 @@ class lib_test extends uvm_test;
 		r_seq.start(env.m_a_agent.sequencer);
 		$display("Finished reset test");
         seq_lib.start(env.m_a_agent.sequencer);
-        $display("Finished lib test");
+        //$display("Finished lib test");
         
         phase.drop_objection(this);
 	endtask

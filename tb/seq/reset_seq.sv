@@ -11,7 +11,7 @@ class reset_seq extends base_seq;
 		start_item(req);
 		if(!req.randomize())
 			`uvm_error("BODY", "Randomization failed")
-		req.HRESETn		<= 1;
+		req.HRESETn		<= 0;
 		req.HWRITE 		<= 1;
 		req.HADDR 		<= 0;
 		req.HWDATA 		<= 0;
@@ -21,4 +21,3 @@ class reset_seq extends base_seq;
 		finish_item(req);
 	endtask
 endclass
-
