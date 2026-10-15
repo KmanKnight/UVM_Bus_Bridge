@@ -43,4 +43,6 @@ class ahb_reg_adapter extends uvm_reg_adapter;
 	
 	endfunction
 	
+	endfunction
+	
 endclass
