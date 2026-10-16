@@ -65,5 +65,11 @@ module top;
         uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);
         run_test("single_write_test");
     end
+    
+        bind top assertions sva_checker
+        (
+           .ahb(ahb_vif),
+           .apb(apb_vif)
+        );
 
 endmodule
