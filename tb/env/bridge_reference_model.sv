@@ -41,20 +41,20 @@ class bridge_reference_model extends uvm_component;
 	virtual function void write(ahb_seq_item tr);
 			  
 //			`uvm_info("HRESETn value", $sformatf("HRESETn: %0d", tr.HRESETn), UVM_LOW)
-            `uvm_info("REF_MODEL_INPUT",
-                $sformatf(
-                    "Received: ADDR=%h WRITE=%b DATA=%h TRANS=%b SEL=%b READY_IN=%b READY_OUT=%b RESETn=%b STATE=%b",
-                    tr.HADDR,
-                    tr.HWRITE,
-                    tr.HWDATA,
-                    tr.HTRANS,
-                    tr.HSEL,
-                    tr.HREADY_IN,
-                    tr.HREADY_OUT,
-                    tr.HRESETn,
-                    current_state
-                ),
-             UVM_LOW)
+//            `uvm_info("REF_MODEL_INPUT",
+//                $sformatf(
+//                    "Received: ADDR=%h WRITE=%b DATA=%h TRANS=%b SEL=%b READY_IN=%b READY_OUT=%b RESETn=%b STATE=%b",
+//                    tr.HADDR,
+//                    tr.HWRITE,
+//                    tr.HWDATA,
+//                    tr.HTRANS,
+//                    tr.HSEL,
+//                    tr.HREADY_IN,
+//                    tr.HREADY_OUT,
+//                    tr.HRESETn,
+//                    current_state
+//                ),
+//             UVM_LOW)
 		// Hard reset Behavior
 		if(!tr.HRESETn) begin
           
@@ -126,7 +126,7 @@ class bridge_reference_model extends uvm_component;
 		
 		if(tr.HSEL && tr.HREADY_IN && (tr.HTRANS == HTRANS_NONSEQ || tr.HTRANS == HTRANS_SEQ))begin
             
-          `uvm_warning("IDLE", "Entered IDLE State")  
+//          `uvm_warning("IDLE", "Entered IDLE State")  
           exp_apb_tr = apb_seq_item::type_id::create("exp_apb_tr");
 		  exp_ahb_tr = ahb_seq_item::type_id::create("exp_ahb_tr"); 
 		  exp_apb_tr.addr = tr.HADDR;
@@ -257,7 +257,7 @@ class bridge_reference_model extends uvm_component;
 		  // SETUP to ACTIVE
 //		  if(tr.HREADY_OUT == 0 && exp_apb_tr.sel == 1)begin
           if(tr.HREADY_OUT == 0)begin
-		      `uvm_warning("SETUP", "Entered SETUP State") 
+//		      `uvm_warning("SETUP", "Entered SETUP State") 
 		      exp_apb_tr.sel = 1;
 		      exp_apb_tr.enable = 1;
 		      
@@ -271,7 +271,7 @@ class bridge_reference_model extends uvm_component;
 
 		FSM_ACTIVE: begin
 		   //regular completion cycle
-		   `uvm_warning("ACTIVE", "Entered ACTIVE State")
+//		   `uvm_warning("ACTIVE", "Entered ACTIVE State")
 		   exp_apb_tr.sel = 1;
 		   exp_ahb_tr.HREADY_OUT = 1;
 		   
