@@ -35,7 +35,11 @@ class ahb_reg_adapter extends uvm_reg_adapter;
 			`uvm_fatal("AHB_REG_ADAPTER", "Expected ahb_seq_item")
 		end
 		
-		
+		rw.kind = tr.HWRITE ? UVM_WRITE : UVM_READ;
+		rw.addr = tr.HADDR;
+		rw.data = tr.HWRITE ? tr.HWDATA : tr.HRDATA;
+		rw.n_bits = 32;
+		rw.status = tr.HRESP ? UVM_NOT_OK : UVM_IS_OK;	
 	
 	endfunction
 	
