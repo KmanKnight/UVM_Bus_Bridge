@@ -1,4 +1,4 @@
-class register_transfer_seq.sv extends base_seq;
+class register_transfer_seq extends base_seq;
 
 	`uvm_object_utils(register_transfer_seq)
 	
@@ -9,7 +9,7 @@ class register_transfer_seq.sv extends base_seq;
 	task body();
 		req = ahb_seq_item::type_id::create("req");
 		start_item(req);
-		if (!req.randomize() with {addr inside {[32h'F00:32h'F0C]}}
+		if (!req.randomize() with {HADDR inside {[32'hF00:32'hF0C]}; } )
 			`uvm_error("register_transfer_seq", "Randomization Failed")
 		req.HRESETn		<= 1;
 		req.HTRANS 		<= 2'b10; //NONSEQ
