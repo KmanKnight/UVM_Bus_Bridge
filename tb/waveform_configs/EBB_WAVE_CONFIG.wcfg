@@ -19,8 +19,13 @@
    </db_ref_list>
    <zoom_setting>
       <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+<<<<<<< HEAD
       <ZoomEndTime time="1,261.058 ns"></ZoomEndTime>
       <Cursor1Time time="25.000 ns"></Cursor1Time>
+=======
+      <ZoomEndTime time="87.401 ns"></ZoomEndTime>
+      <Cursor1Time time="0.000 ns"></Cursor1Time>
+>>>>>>> 5eefdc2 (Wrote register_transfer test and sequence for xtp-07)
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="139"></NameColumnWidth>

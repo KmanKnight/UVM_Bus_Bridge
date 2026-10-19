@@ -15,6 +15,8 @@ class reset_seq extends base_seq;
 		req.HWRITE 		<= 1;
 		req.HADDR 		<= 0;
 		req.HWDATA 		<= 0;
+		req.HSEL		<= 1;
+		req.HREADY_IN	<= 1;
 		req.HTRANS 		<= 2'b10; //NONSEQ
 		req.HSIZE  		<= 3'b010; //Word
 		req.HBURST		<= 3'b000; //Single Item
