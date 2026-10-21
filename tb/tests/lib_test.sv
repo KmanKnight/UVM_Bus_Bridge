@@ -20,7 +20,7 @@ class lib_test extends uvm_test;
 	   env = bridge_env::type_id::create("env",this);
 //	   uvm_top.set_report_verbosity_level(UVM_FULL);
 //	   // 'this' refers to the current component (e.g., the env or test)
-       this.set_report_verbosity_level_hier(UVM_DEBUG); 
+//       this.set_report_verbosity_level_hier(UVM_DEBUG); 
 
 	endfunction
 	
