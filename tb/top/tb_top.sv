@@ -1,0 +1,75 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 09/30/2026 02:06:31 PM
+// Design Name: 
+// Module Name: top
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+//////////////////////////////////////////////////////////////////////////////////
+
+
+module top;
+    `include "uvm_macros.svh"
+    import uvm_pkg::*;
+    import test_pkg::*;
+    
+    
+    bit clk;
+    always #5 clk = ~clk;
+    
+    ahb_if ahb_vif (clk);
+    apb_if apb_vif (clk);
+    
+    ahb_apb_bridge dut (
+    // AHB PINS
+        .HCLK       (clk),
+        .HRESETn    (ahb_vif.HRESETn),
+        .HWRITE     (ahb_vif.HWRITE),
+        .HSEL       (ahb_vif.HSEL),
+        .HREADY_IN  (ahb_vif.HREADY_IN),
+        .HTRANS     (ahb_vif.HTRANS),
+        .HSIZE      (ahb_vif.HSIZE),
+        .HBURST     (ahb_vif.HBURST),
+        .HADDR      (ahb_vif.HADDR),
+        .HWDATA     (ahb_vif.HWDATA),
+        .HREADY_OUT (ahb_vif.HREADY_OUT),
+        .HRESP      (ahb_vif.HRESP),
+        .HRDATA     (ahb_vif.HRDATA),
+        
+    // APB PINS
+        .PRESETn    (apb_vif.PRESETn),
+        .PADDR      (apb_vif.PADDR),
+        .PWDATA     (apb_vif.PWDATA),
+        .PSEL       (apb_vif.PSEL),
+        .PENABLE    (apb_vif.PENABLE),
+        .PWRITE     (apb_vif.PWRITE),
+        .PRDATA     (apb_vif.PRDATA),
+        .PREADY     (apb_vif.PREADY),
+        .PSLVERR    (apb_vif.PSLVERR)
+    );
+
+    initial begin
+        uvm_config_db#(virtual ahb_if)::set(null, "*", "ahb_vif", ahb_vif);
+        uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);
+        run_test("single_write_test");
+    end
+    
+        bind top assertions sva_checker
+        (
+           .ahb(ahb_vif),
+           .apb(apb_vif)
+        );
+
+endmodule
