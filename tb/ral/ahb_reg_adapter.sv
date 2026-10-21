@@ -17,7 +17,7 @@ class ahb_reg_adapter extends uvm_reg_adapter;
 		tr.HWDATA = rw.data;
 		
 		tr.HSIZE = 3'b010;
-		tr.HBURST = 3'b010;
+		tr.HBURST = 3'b000;
 		tr.HTRANS = 2'b10;
 		tr.HSEL = 1;
 		tr.HREADY_IN = 1;
@@ -27,7 +27,7 @@ class ahb_reg_adapter extends uvm_reg_adapter;
 	
 	endfunction
 	
-	virtual function bus2reg(uvm_sequence_item bus_item, ref uvm_reg_bus_op rw);
+	virtual function void bus2reg(uvm_sequence_item bus_item, ref uvm_reg_bus_op rw);
 	
 		ahb_seq_item tr; 
 	
@@ -39,7 +39,7 @@ class ahb_reg_adapter extends uvm_reg_adapter;
 		rw.addr = tr.HADDR;
 		rw.data = tr.HWRITE ? tr.HWDATA : tr.HRDATA;
 		rw.n_bits = 32;
-		rw.status = tr.HRESP ? UVM_NOT_OK : UVM_IS_OK;	
+		rw.status = (tr.HRESP === 1'b0) ? UVM_NOT_OK : UVM_IS_OK;	
 	
 	endfunction
 	
