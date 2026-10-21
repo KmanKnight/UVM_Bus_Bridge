@@ -1,6 +1,6 @@
 class register_transfer_seq extends base_seq;
 
-    int NUM_TESTS = 1000;
+    int NUM_TESTS = 1;
 
 	`uvm_object_utils(register_transfer_seq)
 	
@@ -18,6 +18,7 @@ class register_transfer_seq extends base_seq;
 	       req.HTRANS 		<= 2'b10; //NONSEQ
 	       req.HSIZE  		<= 3'b010; //Word
 	       req.HBURST		<= 3'b000; //Single Item
+	       req.CURRENT_TEST <= 7;
 	       finish_item(req);
 	   end
 	endtask

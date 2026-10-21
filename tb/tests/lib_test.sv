@@ -6,6 +6,7 @@ class lib_test extends uvm_test;
 	bridge_env env;
 	
 	uvm_object_wrapper seq_types[$] = '{
+	    register_transfer_seq::get_type(),
 	    single_write_seq::get_type(),
 		single_read_seq::get_type()
 	};

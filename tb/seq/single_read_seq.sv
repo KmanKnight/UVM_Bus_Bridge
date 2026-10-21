@@ -12,7 +12,7 @@ class single_read_seq extends base_seq;
 		repeat (NUM_TESTS) begin
 			req = ahb_seq_item::type_id::create("req");
 			start_item(req);
-			if(!req.randomize())
+			if(!req.randomize() with {HADDR < 32'hEFF; })
 				`uvm_error("BODY", "Randomization failed")
 			req.HRESETn		<= 1;
 			req.HWRITE 		<= 0;
@@ -20,6 +20,7 @@ class single_read_seq extends base_seq;
 			req.HTRANS 		<= 2'b10; //NONSEQ
 			req.HSIZE  		<= 3'b010; //Word
 			req.HBURST		<= 3'b000; //Single Item
+			req.CURRENT_TEST <= 13;
 			finish_item(req);
 			$display("Finish item");
 			$fflush;

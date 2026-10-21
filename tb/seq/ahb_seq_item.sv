@@ -12,6 +12,9 @@ class ahb_seq_item extends uvm_sequence_item;
          bit        HSEL;
          bit        HREADY_IN;
          bit        HREADY_OUT;
+         
+         //ENUM
+         bit [5:0]  CURRENT_TEST;
 	
 	`uvm_object_utils_begin(ahb_seq_item) // Factory
 		`uvm_field_int(HADDR, 	UVM_ALL_ON)
@@ -36,6 +39,6 @@ class ahb_seq_item extends uvm_sequence_item;
 	endfunction
 	
 	constraint c_align { HADDR[1:0] == 0; } // Forces address to be multiples of 4
-	constraint c_valid { HADDR < 'h800; }
+	//constraint c_valid { HADDR < 'h800; }
 	
 endclass

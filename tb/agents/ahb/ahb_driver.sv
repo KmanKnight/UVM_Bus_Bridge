@@ -51,6 +51,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 		vif.HBURST 		<= req.HBURST;
 		vif.HADDR 		<= req.HADDR;
 		vif.HWDATA 		<= req.HWDATA;
+		vif.CURRENT_TEST<= req.CURRENT_TEST;
 	endtask
 	
 	task drive_idle();
