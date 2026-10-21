@@ -20,21 +20,16 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 //		reset_dut();
 		forever begin
 		  @(posedge vif.HCLK);
-		  $display("Clock");
 		  if (vif.HREADY_OUT) begin
-		      $display("HREADY_OUT = 1");
-		      seq_item_port.try_next_item(req);
-		      	if (req) begin
-		      	    $display("req != null");
-//		      	    req.print();
-			    	drive_transfer(req);
-			    	wait_for_hready();
-			    	req.HRDATA = vif.HRDATA;
-			    	seq_item_port.item_done();
-			    	$display("item_done");
-			    	T_DONE.trigger();
-			    end
-	          end else drive_idle();
+		  seq_item_port.try_next_item(req);
+		  	if (req) begin
+				drive_transfer(req);
+				wait_for_hready();
+				req.HRDATA = vif.HRDATA;
+				seq_item_port.item_done();
+				T_DONE.trigger();
+			end
+	      end else drive_idle();
 	   end
 	endtask
 	
