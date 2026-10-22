@@ -58,7 +58,7 @@ class bridge_reference_model extends uvm_component;
 		// Hard reset Behavior
 		if(!tr.HRESETn) begin
           
-          `uvm_warning("HRESETn set", "Entered the reset")
+//          `uvm_warning("HRESETn set", "Entered the reset")
           
           exp_apb_tr = apb_seq_item::type_id::create("exp_apb_tr");
 		  exp_ahb_tr = ahb_seq_item::type_id::create("exp_ahb_tr");  
