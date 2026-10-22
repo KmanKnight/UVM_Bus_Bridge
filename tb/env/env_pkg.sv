@@ -5,6 +5,7 @@ package env_pkg;
 	import ahb_pkg::*;
 	import seq_pkg::*;
 	import apb_pkg::*;
+	import ral_pkg::*;
 	
     
     `include "bridge_reference_model.sv"
