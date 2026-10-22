@@ -33,8 +33,8 @@ class apb_monitor extends uvm_monitor;
 			capture_pins(tr);
 			tr.wait_states = observed_waits;
 		
-			`uvm_info("APB_MONITOR", $sformatf("write=%0b addr=%08h wdata=%08h rdata=%08h slverr=%0b waits=%0d", 
-			tr.write, tr.addr, tr.wdata, tr.rdata, tr.slverr, tr.wait_states), UVM_LOW)
+//			`uvm_info("APB_MONITOR", $sformatf("write=%0b addr=%08h wdata=%08h rdata=%08h slverr=%0b waits=%0d", 
+//			tr.write, tr.addr, tr.wdata, tr.rdata, tr.slverr, tr.wait_states), UVM_LOW)
 			
 			ap.write(tr);
 		end

@@ -47,6 +47,7 @@ class bridge_scoreboard extends uvm_component;
                 `uvm_error("APB_SCOREBOARD",
                     $sformatf("MISMATCH:\nExpected:\n%s\nActual:\n%s",
                               exp_tr.sprint(), act_tr.sprint()))
+//                  `uvm_error("APB_SCOREBOARD","mismatch")
 
 			end
         end
@@ -68,6 +69,7 @@ class bridge_scoreboard extends uvm_component;
             
                 `uvm_error("AHB Scoreboard", $sformatf("MISMATCH:\nExpected:\n%s\nActual:\n%s",
                               exp_tr.sprint(), act_tr.sprint()))
+//                  `uvm_error("AHB_SCOREBOARD","mismatch")
                end
             
             
