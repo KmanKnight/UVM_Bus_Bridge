@@ -3,10 +3,16 @@
 package seq_pkg;
     import uvm_pkg::*;
 
+
 	`include "ahb_seq_item.sv"
 	`include "ahb_sequencer.sv"
 	`include "base_seq.sv"
+	
+	`include "reset_seq.sv"
+	`include "register_transfer_seq.sv"
 	`include "single_write_seq.sv"
 	`include "single_read_seq.sv"
+	
+	`include "bridge_seq_lib.sv"
 	
 endpackage

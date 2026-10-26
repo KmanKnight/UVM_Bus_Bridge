@@ -9,5 +9,7 @@ package test_pkg;
 	
 	`include "single_write_test.sv"
 	`include "single_read_test.sv"
+	`include "lib_test.sv"
+	`include "register_transfer_test.sv"
 	
 endpackage

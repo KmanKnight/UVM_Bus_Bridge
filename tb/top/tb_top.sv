@@ -63,7 +63,8 @@ module top;
     initial begin
         uvm_config_db#(virtual ahb_if)::set(null, "*", "ahb_vif", ahb_vif);
         uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);
-        run_test("single_write_test");
+        run_test("lib_test");
+//        run_test("register_transfer_test");
     end
 
 endmodule

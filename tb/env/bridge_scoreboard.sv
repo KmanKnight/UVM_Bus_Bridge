@@ -35,11 +35,21 @@ class bridge_scoreboard extends uvm_component;
 			apb_expected_fifo.get(exp_tr);
 			apb_actual_fifo.get(act_tr);
 		
-			if (!act_tr.compare(exp_tr))
-                `uvm_error("APB Scoreboard", $sformatf("MISMATCH AHB side:\nExpected:\n%s\nActual:\n%s", exp_tr.sprint(), act_tr.sprint()))
-           
+//			if (!act_tr.compare(exp_tr))
+//                `uvm_error("APB Scoreboard", $sformatf("MISMATCH APB side:\nExpected:\n%s\nActual:\n%s", exp_tr.sprint(), act_tr.sprint()))
+           if ((act_tr.addr  !== exp_tr.addr) ||
+                (act_tr.write !== exp_tr.write) ||
+                (act_tr.sel   !== exp_tr.sel) ||
+                (act_tr.enable !== exp_tr.enable) ||
+                (exp_tr.write && (act_tr.wdata !== exp_tr.wdata)) ||
+                (!exp_tr.write && (act_tr.rdata !== exp_tr.rdata))) begin
+            
+                `uvm_error("APB_SCOREBOARD",
+                    $sformatf("MISMATCH:\nExpected:\n%s\nActual:\n%s",
+                              exp_tr.sprint(), act_tr.sprint()))
+//                  `uvm_error("APB_SCOREBOARD","mismatch")
 
-			
+			end
         end
         
         forever begin
@@ -57,16 +67,9 @@ class bridge_scoreboard extends uvm_component;
                 (act_tr.HRESP      !== exp_tr.HRESP) ||
                 (act_tr.HRDATA     !== exp_tr.HRDATA)) begin
             
-                `uvm_error("AHB Scoreboard",
-                    $sformatf(
-                        "MISMATCH: Expected READY=%b RESP=%b DATA=%h | Actual READY=%b RESP=%b DATA=%h",
-                        exp_tr.HREADY_OUT,
-                        exp_tr.HRESP,
-                        exp_tr.HRDATA,
-                        act_tr.HREADY_OUT,
-                        act_tr.HRESP,
-                        act_tr.HRDATA
-                    ))
+                `uvm_error("AHB Scoreboard", $sformatf("MISMATCH:\nExpected:\n%s\nActual:\n%s",
+                              exp_tr.sprint(), act_tr.sprint()))
+//                  `uvm_error("AHB_SCOREBOARD","mismatch")
                end
             
             

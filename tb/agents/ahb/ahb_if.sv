@@ -10,7 +10,15 @@ interface ahb_if (input logic HCLK);
 	
 //	uvm_event transfer_done; //Event for when drive transfer is finished
 
+    //ENUM FOR TEST BEING RAN
+    typedef enum logic[5:0]{
+        REGISTER_TRANSFER_TEST      = 7,
+        SINGLE_WRITE_TEST           = 12,
+        SINGLE_READ_TEST            = 13,
+        NONE                        = 6'b111111
+    } TEST_T;
 
+    TEST_T CURRENT_TEST;
 
 	// Clocking block sits between DUT and classes, anything going into the DUT is output, anything coming out is input.
 	clocking cb @(posedge HCLK);

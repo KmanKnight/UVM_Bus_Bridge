@@ -18,18 +18,22 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
-      <ZoomEndTime time="1,023.001 ns"></ZoomEndTime>
-      <Cursor1Time time="25.000 ns"></Cursor1Time>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="3.197228 us"></ZoomEndTime>
+      <Cursor1Time time="0.025000 us"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="139"></NameColumnWidth>
-      <ValueColumnWidth column_width="112"></ValueColumnWidth>
+      <ValueColumnWidth column_width="104"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="4" />
+   <WVObjectSize size="5" />
    <wvobject fp_name="/top/clk" type="logic">
       <obj_property name="ElementShortName">clk</obj_property>
       <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/ahb_vif/CURRENT_TEST" type="array">
+      <obj_property name="ElementShortName">CURRENT_TEST[5:0]</obj_property>
+      <obj_property name="ObjectShortName">CURRENT_TEST[5:0]</obj_property>
    </wvobject>
    <wvobject fp_name="group14" type="group">
       <obj_property name="label">AHB_SIGNALS</obj_property>
@@ -42,6 +46,10 @@
       <wvobject fp_name="/top/dut/HCLK" type="logic">
          <obj_property name="ElementShortName">HCLK</obj_property>
          <obj_property name="ObjectShortName">HCLK</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/ahb_vif/HRESETn" type="logic">
+         <obj_property name="ElementShortName">HRESETn</obj_property>
+         <obj_property name="ObjectShortName">HRESETn</obj_property>
       </wvobject>
       <wvobject fp_name="/top/dut/HWRITE" type="logic">
          <obj_property name="ElementShortName">HWRITE</obj_property>
