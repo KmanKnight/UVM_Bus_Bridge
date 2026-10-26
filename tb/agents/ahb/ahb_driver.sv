@@ -24,6 +24,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 		  seq_item_port.try_next_item(req);
 		  	if (req) begin
 				drive_transfer(req);
+				if (req.is_mid_reset) mid_reset();
 				wait_for_hready();
 				req.HRDATA = vif.HRDATA;
 				seq_item_port.item_done();
@@ -64,6 +65,11 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 		vif.HBURST 		<= 3'b000;
 		vif.HADDR 		<= 8'h00000000;
 		vif.HWDATA 		<= 8'h00000000;
+	endtask
+	
+	task mid_reset();
+		repeat(1) @(posedge vif.HCLK);
+		vif.HRESETn <= 0;
 	endtask
 	
 	//Waits for HREADY to continue testing

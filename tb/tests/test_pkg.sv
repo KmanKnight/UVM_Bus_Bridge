@@ -11,5 +11,9 @@ package test_pkg;
 	`include "single_read_test.sv"
 	`include "lib_test.sv"
 	`include "register_transfer_test.sv"
+	`include "multi_reset_test.sv"
+	`include "mid_reset_test.sv"
+	`include "address_error_test.sv"
+	`include "multi_transfer_test.sv"
 	
 endpackage

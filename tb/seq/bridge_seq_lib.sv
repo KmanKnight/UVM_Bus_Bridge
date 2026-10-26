@@ -82,8 +82,8 @@ class bridge_seq_lib extends uvm_sequence_library #(ahb_seq_item);
 //	           ", sequences[seq_index].get_type_name(), seqs_left, $time)
 //	           ,UVM_LOW)
 	   end
-	   `uvm_info("Seq", $sformatf("%0d", seq_index), UVM_LOW)
-	   `uvm_info("Seqs_Left", $sformatf("%0d", seqs_left), UVM_LOW)
+//	   `uvm_info("Seq", $sformatf("%0d", seq_index), UVM_LOW)
+//	   `uvm_info("Seqs_Left", $sformatf("%0d", seqs_left), UVM_LOW)
 	   return index;
 	endfunction
 	

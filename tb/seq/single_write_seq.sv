@@ -21,15 +21,9 @@ class single_write_seq extends base_seq;
 			req.HBURST		<= 3'b000; //Single Item
 			req.CURRENT_TEST <= 12;
 			finish_item(req);
-			$display("Finish item");
-			$fflush;
 //			idle_item();
 //			idle_item();
 		end
-	endtask
-	
-	virtual task post_body();
-	   $display("post_body seq");
 	endtask
 endclass
 

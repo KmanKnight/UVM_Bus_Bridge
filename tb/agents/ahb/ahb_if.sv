@@ -12,9 +12,14 @@ interface ahb_if (input logic HCLK);
 
     //ENUM FOR TEST BEING RAN
     typedef enum logic[5:0]{
+        INIT_RESET_TEST             = 0,
         REGISTER_TRANSFER_TEST      = 7,
         SINGLE_WRITE_TEST           = 12,
         SINGLE_READ_TEST            = 13,
+        MULTI_TRANS_TEST            = 15,
+        MULTI_RESET_TEST            = 27,
+        MID_RESSET_TEST             = 28,
+        ADDRESS_ERROR_TEST          = 32,
         NONE                        = 6'b111111
     } TEST_T;
 
