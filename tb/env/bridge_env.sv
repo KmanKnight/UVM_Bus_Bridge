@@ -11,6 +11,7 @@ class bridge_env extends uvm_env;
 	bridge_scoreboard			 m_scoreboard;
 	bridge_reference_model		 m_reference_model;
 	bridge_coverage              m_coverage;
+	bridge_reg_block             reg_model;
 	
 	function void build_phase(uvm_phase phase);
 		super.build_phase(phase);
@@ -20,6 +21,9 @@ class bridge_env extends uvm_env;
 		m_scoreboard =	bridge_scoreboard::type_id::create("m_scoreboard", this);
 		m_reference_model = bridge_reference_model::type_id::create("m_reference_model", this);
 		m_coverage = bridge_coverage::type_id::create("m_coverage", this);
+		reg_model = bridge_reg_block::type_id::create("reg_model", this);
+		reg_model.build();
+		reg_model.reset();
 	
 	endfunction
 	
@@ -36,7 +40,9 @@ class bridge_env extends uvm_env;
 		
 	    m_a_agent.monitor.ap.connect(m_scoreboard.ahb_actual_fifo.analysis_export);
 		m_reference_model.ahb_expected_out.connect(m_scoreboard.ahb_expected_fifo.analysis_export);
-	
+
+        m_reference_model.ral_model = reg_model;
+        	
 	endfunction
 
 endclass

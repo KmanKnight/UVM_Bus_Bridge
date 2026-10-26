@@ -1,28 +1,32 @@
 `timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
+// Engineer: Steven Main
 // 
 // Create Date: 10/14/2026 11:01:03 AM
-// Design Name: 
 // Module Name: assertions
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
+// Target Devices: ahb_if, apb_if, reg_if
+// Description: The assertions module takes signals from the DUT interfaces and checks
+//      them directly against a clocked check against the rows of the Executable Test
+//      Plan (XTP). The signals bind within the tb_top using interfaces.
 // 
 // Dependencies: 
 // 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
+// Revision: 1.1 - Added register signals
+// Revision 1.0 - Created ahb and apb signal assertions
+// Additional Comments: N/A
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
+// Rows to create checks - 13
+// 10,16,18,23,24,26,30,31,35,36,37,38,40
+// Rows completed - 13
+// 2, 3, 4, 5, 6, 14, 17, 19, 20, 21, 25, 29 
+// Completion - 50%
 
 module assertions(
     ahb_if ahb,
-    apb_if apb
+    apb_if apb,
+    bridge_reg_if ral
     );
     
     
@@ -40,7 +44,7 @@ module assertions(
     always_comb begin
         case(current_state)
         IDLE:
-        if(ahb.HSEL && ahb.HREADY_IN && (ahb.HTRANS == 2'b01 || ahb.HTRANS == 2'b11))
+        if(ahb.HSEL && ahb.HREADY_IN && (ahb.HTRANS == 2'b01 || ahb.HTRANS == 2'b11) && ral.CTRL[0] == 1'b1)
             next_state = SETUP;
         else
             next_state = IDLE;
@@ -77,13 +81,39 @@ module assertions(
     // XTP - 3 
     property write_to_error; // writing to error_info or error_addr has no affect and returns HRESP = 0;
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
-            (ahb.HADDR <= 32'hF0C && ahb.HADDR >= 32'hF08 && ahb.HWRITE) |-> (!ahb.HRESP && $stable(ahb.HWDATA));
+            ((ahb.HADDR == 32'hF0C || ahb.HADDR == 32'hF08) && ahb.HWRITE) |-> (!ahb.HRESP && $stable(ahb.HWDATA));
     endproperty
     
     assert_write_to_error: assert property(write_to_error)
         else $display("assert_write_to_error failed at time = %0t", $time);
-        
     
+    // XTP - 4 
+    property write_to_status; // writing to status clears bits [7:4] and [1:0] individually and ignores the reserved bits 
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+            (current_state == IDLE && ahb.HWRITE && ahb.HADDR == 32'hF04) |-> (ral.STATUS == (ral.STATUS & (~ahb.HWDATA)));
+    endproperty
+    
+    assert_write_to_status: assert property(write_to_status)
+        else $display("assert_write_to_status failed at time = %0t", $time);    
+        
+    // XTP - 6
+    property soft_rst_write_cycle; // writing SOFT_RST keeps all CTRL bits stable except itself in the next cycle
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+            (ral.CTRL[1] == 0) |-> (ral.CTRL == ral.CTRL & 32'hFFFF_FFFD);
+    endproperty 
+    
+    assert_soft_rst_write_cycle: assert property(soft_rst_write_cycle)
+        else $display("assert_soft_rst_write_cycle failed at time = %0t", $time);
+    
+    // XTP - 9
+    property busy_ready_behavior; // busy is 1 and ready is 0 from capture to completion 
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+            (ahb.HSEL && apb.PSEL) |-> (ral.STATUS[1:0] == 2'b10);
+    endproperty
+    
+    assert_busy_ready_behavior: assert property(busy_ready_behavior)
+        else $display("assert_busy_ready_behavior failed at time = %0t", $time);
+        
     // XTP - 14 
     property steady_capture; // after the capture PADDR and PWDATA are held stable
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn) 
