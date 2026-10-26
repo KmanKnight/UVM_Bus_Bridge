@@ -49,7 +49,7 @@ class reg_base_test extends uvm_test;
 		rg.read(status, actual, UVM_FRONTDOOR);
 		
 		if (status != UVM_IS_OK) begin
-			`uvm_error("REG_READ", $sformat("%s read failed", rg.get_name()))
+			`uvm_error("REG_READ", $sformatf("%s read failed", rg.get_name()))
 		end
 		
 		else if (actual !== expected) begin

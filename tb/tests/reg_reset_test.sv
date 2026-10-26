@@ -1,3 +1,5 @@
+// This test covers XTP 26
+
 class reg_reset_test extends uvm_base_test;
 	
 	`uvm_component_utils(reg_reset_test)
@@ -21,7 +23,7 @@ class reg_reset_test extends uvm_base_test;
 		
 		env.ral.reset();
 		
-		check_register(env.ral.CTRL 32'h00000071);
+		check_register(env.ral.CTRL, 32'h00000071);
 		check_register(env.ral.STATUS, 32'h00000001);
 		check_register(env.ral.ERROR_ADDR, 32'h00000000);
 		check_register(env.ral.ERROR_INFO, 32'h00000000);
