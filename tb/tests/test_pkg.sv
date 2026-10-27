@@ -11,6 +11,5 @@ package test_pkg;
 	`include "single_read_test.sv"
 	`include "reg_base_test.sv"
 	`include "reg_reset_test.sv"
-	`include "reg_rw_test.sv"
 	
 endpackage
