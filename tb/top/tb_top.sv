@@ -71,15 +71,15 @@ module top;
         uvm_config_db#(virtual ahb_if)::set(null, "*", "ahb_vif", ahb_vif);
         uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);
         uvm_config_db#(virtual bridge_reg_if)::set(null, "*", "reg_vif", reg_if);
-        run_test("reg_reset_test");
+        run_test("single_write_test");
     end
     
-        //bind top assertions sva_checker
-        // (
-        //   .ahb(ahb_vif),
-        //   .apb(apb_vif),
-        //   .ral(reg_if)
-        // );
+        bind top assertions sva_checker
+        (
+           .ahb(ahb_vif),
+           .apb(apb_vif),
+           .ral(reg_if)
+        );
         
 
 endmodule

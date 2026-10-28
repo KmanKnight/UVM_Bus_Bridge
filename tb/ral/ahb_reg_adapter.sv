@@ -39,9 +39,7 @@ class ahb_reg_adapter extends uvm_reg_adapter;
 		rw.addr = tr.HADDR;
 		rw.data = tr.HWRITE ? tr.HWDATA : tr.HRDATA;
 		rw.n_bits = 32;
-		rw.status = (tr.HRESP === 1'b0) ? UVM_IS_OK : UVM_NOT_OK;	
-	
-	endfunction
+		rw.status = (tr.HRESP === 1'b0) ? UVM_NOT_OK : UVM_IS_OK;	
 	
 	endfunction
 	
