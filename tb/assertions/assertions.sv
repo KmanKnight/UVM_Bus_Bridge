@@ -17,10 +17,10 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
-// Rows to create checks - 13
-// 10,16,18,23,24,26,30,31,35,36,37,38,40
-// Rows completed - 13
-// 2, 3, 4, 5, 6, 14, 17, 19, 20, 21, 25, 29 
+// Rows to create checks - 12
+// 16,18,23,24,26,30,31,35,36,37,38,40
+// Rows completed - 14
+// 2, 3, 4, 5, 6, 10, 14, 17, 19, 20, 21, 25, 29 
 // Completion - 50%
 
 module assertions(
@@ -87,7 +87,7 @@ module assertions(
     assert_write_to_error: assert property(write_to_error)
         else $display("assert_write_to_error failed at time = %0t", $time);
     
-    // XTP - 4 
+    // XTP - 4 & 5
     property write_to_status; // writing to status clears bits [7:4] and [1:0] individually and ignores the reserved bits 
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
             (current_state == IDLE && ahb.HWRITE && ahb.HADDR == 32'hF04) |-> (ral.STATUS == (ral.STATUS & (~ahb.HWDATA)));
@@ -112,7 +112,16 @@ module assertions(
     endproperty
     
     assert_busy_ready_behavior: assert property(busy_ready_behavior)
-        else $display("assert_busy_ready_behavior failed at time = %0t", $time);
+    else $display("assert_busy_ready_behavior failed at time = %0t", $time);
+    
+    // XTP - 10
+    property ctrl_ro; // any write to CTRL register are ignored
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+            (ahb.HWRITE && ahb.HADDR == 32'hF00) |-> ($stable(ral.CTRL));
+    endproperty;
+    
+    assert_ctrl_ro: assert property (ctrl_ro)
+        else $display ("assert_ctrl_ro failed at time = %0t", $time);
         
     // XTP - 14 
     property steady_capture; // after the capture PADDR and PWDATA are held stable
