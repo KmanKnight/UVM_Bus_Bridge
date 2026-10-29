@@ -1,3 +1,4 @@
+
 class reg_base_test extends uvm_test;
 
 	`uvm_component_utils(reg_base_test)

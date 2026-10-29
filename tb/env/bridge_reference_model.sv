@@ -97,13 +97,19 @@ class bridge_reference_model extends uvm_component;
         actual = reg_vif.STATUS;
         
         if (actual != expected[31:0]) begin
-        `uvm_error("STATUS_CHECK",
+         `uvm_error("STATUS_CHECK",
             $sformatf(
-                "STATUS mismatch: expected=%h actual=%h",
-                expected,
+                "STATUS mismatch: FSM=%s Expected=%08h Actual=%08h",
+                current_state.name(),
+                expected[31:0],
                 actual
-             ))
+            ))
+         
+         
          end
+         
+        
+//    )
     endfunction
     
     
@@ -273,7 +279,7 @@ class bridge_reference_model extends uvm_component;
 
 //		      ral_model.STATUS.BUSY.predict(1'b0);
 //              ral_model.STATUS.READY.predict(1'b1);
-              if(ral_model.STATUS.BUSY.predict(1'b0) && ral_model.STATUS.READY.predict(1'b1))
+              if(ral_model.STATUS.BUSY.predict(1'b0) & ral_model.STATUS.READY.predict(1'b1))
                 check_status_register();
               
 		      current_state = FSM_SETUP;
@@ -355,7 +361,7 @@ class bridge_reference_model extends uvm_component;
 		      
 //		      ral_model.STATUS.BUSY.predict(1'b1);
 //              ral_model.STATUS.READY.predict(1'b0);
-              if (ral_model.STATUS.BUSY.predict(1'b1) && ral_model.STATUS.READY.predict(1'b0))
+              if (ral_model.STATUS.BUSY.predict(1'b0) & ral_model.STATUS.READY.predict(1'b1))
                       check_status_register();
               check_ctrl_register();
               check_error_addr_register();
@@ -385,7 +391,7 @@ class bridge_reference_model extends uvm_component;
 		      
 //		      ral_model.STATUS.BUSY.predict(1'b1);
 //              ral_model.STATUS.READY.predict(1'b0);
-              if(ral_model.STATUS.BUSY.predict(1'b1) && ral_model.STATUS.READY.predict(1'b0))
+              if(ral_model.STATUS.BUSY.predict(1'b0) & ral_model.STATUS.READY.predict(1'b1))
                   check_status_register();
               check_ctrl_register();
               check_error_addr_register();
@@ -407,7 +413,7 @@ class bridge_reference_model extends uvm_component;
               
 //              ral_model.STATUS.BUSY.predict(1'b0);
 //              ral_model.STATUS.READY.predict(1'b1);
-              if (ral_model.STATUS.BUSY.predict(1'b0) && ral_model.STATUS.READY.predict(1'b1))
+              if (ral_model.STATUS.BUSY.predict(1'b0) & ral_model.STATUS.READY.predict(1'b1))
                    check_status_register();                
               check_ctrl_register();
               check_error_addr_register();
@@ -434,7 +440,7 @@ class bridge_reference_model extends uvm_component;
 		      
 //		      ral_model.STATUS.BUSY.predict(1'b1);
 //              ral_model.STATUS.READY.predict(1'b0);
-              if(ral_model.STATUS.BUSY.predict(1'b1) && ral_model.STATUS.READY.predict(1'b0))
+              if(ral_model.STATUS.BUSY.predict(1'b1) & ral_model.STATUS.READY.predict(1'b0))
                  check_status_register();
               check_ctrl_register();
               check_error_addr_register();
@@ -458,10 +464,12 @@ class bridge_reference_model extends uvm_component;
 		   
 		   current_state = FSM_IDLE;
 		   
-		   check_status_register();
+		   if(ral_model.STATUS.BUSY.predict(1'b0) & ral_model.STATUS.READY.predict(1'b1))
+                 check_status_register();
 		   check_ctrl_register();
            check_error_addr_register();
            check_error_info_register();
+		   
 		   
 		end
 		
