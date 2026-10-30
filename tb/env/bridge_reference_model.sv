@@ -369,7 +369,7 @@ class bridge_reference_model extends uvm_component;
                             
 		  end
 		  // outside of range --> address error handling
-		  else if(tr.HADDR > 32'hF0C)begin
+		  else if(tr.HADDR > 32'hFFF)begin
 		      
 //		      exp_apb_tr = apb_seq_item::type_id::create("exp_apb_tr");
 //		      exp_ahb_tr = ahb_seq_item::type_id::create("exp_ahb_tr");  

@@ -11,17 +11,18 @@
 // 
 // Dependencies: 
 // 
-// Revision: 1.1 - Added register signals
+// Revision: 1.2 Added additional assertions, only missing beat, cycle related checks
+// Revision 1.1 - Added register signals
 // Revision 1.0 - Created ahb and apb signal assertions
-// Additional Comments: N/A
+// Additional Comments: Need to implement a beat and cycle counter
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
-// Rows to create checks - 12
-// 16,18,23,24,26,30,31,35,36,37,38,40
-// Rows completed - 14
-// 2, 3, 4, 5, 6, 10, 14, 17, 19, 20, 21, 25, 29 
-// Completion - 50%
+// Rows to create checks - 4
+// 16,18,36,40
+// Rows completed - 21
+// 2, 3, 4, 5, 6, 10, 14, 17, 19, 20, 21, 23, 24, 25, 26, 29,30,31,35,37,38
+// Completion - 80.77%
 `include "uvm_macros.svh"
 import uvm_pkg::*;
 
@@ -179,6 +180,29 @@ module assertions(
     assert_pen_lags_psel: assert property(pen_lags_psel)
         else `uvm_error("SVA_PEN_LAGS_PSEL",$sformatf("assert_pen_lags_psel failed at %0t", $time));
     
+    // XTP - 23
+    property to_setup; // Target only enters SETUP when CTRL.ENABLE, HSEL, HREADY_IN are all high, and HTRANS is in SEQ/NONSEQ, with a valid, non-register address in HADDR
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+             (current_state == IDLE &&
+                 ral.CTRL[0] &&
+                 ahb.HSEL && 
+                 ahb.HREADY_IN && 
+                 ahb.HTRANS[0] &&
+                 ahb.HADDR < 32'hF00) |=> (current_state == SETUP);
+    endproperty
+    
+    assert_to_setup: assert property(to_setup)
+        else `uvm_error("SVA_TO_SETUP",$sformatf("assert_pen_lags_psel failed at %0t", $time));
+    
+    // XTP - 24
+    property n_ctrlen_behavior; // requests are ignored when CTRL.ENABLE is 0, no errors occur
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+             (!ral.CTRL[0])|-> (!apb.PSEL && ahb.HREADY_OUT && $stable(apb.PSLVERR) && $stable(ahb.HRESP));
+    endproperty
+    
+    assert_n_ctrlen_behavior: assert property(n_ctrlen_behavior)
+        else `uvm_error("SVA_N_CTRL_EN",$sformatf("assert_n_ctrlen_behavior failed at %0t", $time));
+    
     // XTP - 25 (change XTP name)
     property hresp_with_hreadyout; // hresp follows the hreadyout clock when an error occurs
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
@@ -188,6 +212,22 @@ module assertions(
     assert_hresp_with_hreadyout: assert property(hresp_with_hreadyout)
         else `uvm_error("SVA_HRESP_WITH_HREADYOUT",$sformatf("assert_hresp_with_hreadyout failed at %0t", $time));
     
+    // XTP - 26 
+    property hard_reset; // when HRESETn all Table A.7 values are displayed
+        @(posedge ahb.HCLK) disable iff(ahb.HRESETn)
+             (!ahb.HRESETn) |=>
+             (ahb.HREADY_OUT && !ahb.HRESP &&
+             ahb.HRDATA == 32'h0 && !apb.PSEL &&
+             !apb.PENABLE && !apb.PADDR &&
+             apb.PWDATA == 32'h0 && ral.CTRL == 32'h71 &&
+             ral.STATUS == 32'h1 && ral.ERROR_ADDR == 32'h0 &&
+             ral.ERROR_INFO == 32'h0
+             );
+    endproperty
+    
+    assert_hard_reset: assert property(hard_reset)
+        else `uvm_error("SVA_HARD_RESET",$sformatf("assert_hard_reset failed at %0t", $time));
+    
     // XTP - 29
     property err_source_detected; // HRESP lags PSLVERR when an error is found
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
@@ -196,5 +236,62 @@ module assertions(
     
     assert_err_source_detected: assert property(err_source_detected)
         else `uvm_error("SVA_ERR_SOURCE_DETECT",$sformatf("assert_err_source_detected failed at %0t", $time));
-    
+        
+   // XTP - 30
+   property err_int_en_behavior; // ERR_INT sets when ERR_INT_EN and any error occurs, otherwise only the individual  STATUS class flags are set
+            @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+             (ral.CTRL[3] && ahb.HRESP) |-> 
+             ((ral.STATUS[7]|ral.STATUS[6]) || 
+             (ral.STATUS[7]|ral.STATUS[5]) ||
+             (ral.STATUS[7]|ral.STATUS[4])
+             );
+   endproperty
+   
+   assert_err_int_en_behavior: assert property(err_int_en_behavior)
+        else `uvm_error("SVA_ERR_INT_EN",$sformatf("assert_err_int_en_behavior failed at %0t", $time));
+        
+  // XTP - 31
+  property err_capture_timing; // All error flags update on the same rising edge (including ERR_INT if ERR_INT_EN is set)
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+             (ahb.HRESP) |-> 
+             (!$stable(ral.ERROR_INFO) &&
+              !$stable(ral.ERROR_ADDR) && 
+              !$stable(ral.STATUS[7:4])
+              );
+  endproperty
+  
+  assert_err_capture_timing: assert property(err_capture_timing)
+        else `uvm_error("SVA_ERR_CAPTURE_TIMING",$sformatf("assert_err_capture_timing failed at %0t", $time));
+        
+  // XTP - 35
+  property n_error_behavior; // if a normal completion occurs, STATUS register should remain unchanged 
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+             (!ahb.HRESP) |-> ($stable(ral.STATUS[7:4]));
+  endproperty
+  
+  assert_n_error_behavior: assert property(n_error_behavior)
+        else `uvm_error("SVA_N_ERROR_BEHAVIOR",$sformatf("assert_n_error_behavior failed at %0t", $time));
+        
+  // XTP - 37
+  property error_overwrite; // subsequent errors overwrite ERROR_INFO and ERROR_ADDR, STATUS accumulates both flags
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+             (ahb.HRESP[->2:$]) |-> 
+             (!$stable(ral.ERROR_INFO) &&
+              !$stable(ral.ERROR_ADDR) && 
+              ral.STATUS[6:4] > 3'b1);
+  endproperty
+  
+  assert_error_overwrite: assert property(error_overwrite)
+        else `uvm_error("SVA_ERROR_OVERWRITE",$sformatf("assert_error_overwrite failed at %0t", $time));
+  
+  // XTP - 38
+  property apb_addr_err_behavior; // address errors are not forwarded to the apb, and process finishes in IDLE with HRESP == 1
+            @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+             (ahb.HADDR > 32'hFFF && current_state == IDLE) |-> 
+             ($stable(current_state) && ahb.HRESP == 1 && $stable(apb.PSLVERR));
+  endproperty
+  
+  assert_apb_addr_err_behavior: assert property(apb_addr_err_behavior)
+        else `uvm_error("SVA_APB_ADDR_ERR",$sformatf("assert_apb_addr_err_behavior failed at %0t", $time));
+  
 endmodule
