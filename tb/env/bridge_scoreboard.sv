@@ -59,8 +59,8 @@ class bridge_scoreboard extends uvm_component;
 			ahb_expected_fifo.get(exp_tr);
 			ahb_actual_fifo.get(act_tr);
 		
-//			if (!act_tr.compare(exp_tr))
-//                `uvm_error("Scoreboard", $sformatf("MISMATCH AHB side:\nExpected:\n%s\nActual:\n%s", exp_tr.sprint(), act_tr.sprint()))
+////			if (!act_tr.compare(exp_tr))
+////                `uvm_error("Scoreboard", $sformatf("MISMATCH AHB side:\nExpected:\n%s\nActual:\n%s", exp_tr.sprint(), act_tr.sprint()))
             
              if ((act_tr.HREADY_OUT !== exp_tr.HREADY_OUT) ||
                 (act_tr.HRESP      !== exp_tr.HRESP) ||
@@ -76,6 +76,21 @@ class bridge_scoreboard extends uvm_component;
                         act_tr.HRESP,
                         act_tr.HRDATA
                     ))
+
+//                   `uvm_error("AHB Scoreboard",
+//                        $sformatf({
+//                 "AHB mismatch: \n",
+//                 "[AHB]          EXPECTED   ACTUAL\n",
+//                 "--------------------------------\n",
+//                 "HRDATA           %0h        %0h\n",
+//                 "HRESP            %0b        %0b\n",
+//                 "HREADY_OUT       %0b        %0b\n",
+//                 "--------------------------------\n"
+//                 },
+//                     exp_tr.HRDATA, act_tr.HRDATA,
+//                     exp_tr.HRESP, act_tr.HRESP,
+//                     exp_tr.HREADY_OUT, act_tr.HREADY_OUT
+//                  ))
                end
             
             

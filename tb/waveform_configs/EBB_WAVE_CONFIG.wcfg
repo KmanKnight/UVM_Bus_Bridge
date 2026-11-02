@@ -9,6 +9,7 @@
             <top_module name="apb_pkg" />
             <top_module name="env_pkg" />
             <top_module name="glbl" />
+            <top_module name="ral_pkg" />
             <top_module name="seq_pkg" />
             <top_module name="std" />
             <top_module name="test_pkg" />
@@ -19,12 +20,12 @@
    </db_ref_list>
    <zoom_setting>
       <ZoomStartTime time="0.000 ns"></ZoomStartTime>
-      <ZoomEndTime time="1,023.001 ns"></ZoomEndTime>
-      <Cursor1Time time="25.000 ns"></Cursor1Time>
+      <ZoomEndTime time="7.403 ns"></ZoomEndTime>
+      <Cursor1Time time="1,000.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="139"></NameColumnWidth>
-      <ValueColumnWidth column_width="112"></ValueColumnWidth>
+      <ValueColumnWidth column_width="97"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="4" />
    <wvobject fp_name="/top/clk" type="logic">

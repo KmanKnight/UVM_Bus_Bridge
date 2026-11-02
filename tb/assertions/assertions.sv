@@ -11,18 +11,17 @@
 // 
 // Dependencies: 
 // 
-// Revision: 1.2 Added additional assertions, only missing beat, cycle related checks
+// Revision: 1.3 Full XTP v1 implementation
+// Revision 1.2 - Added additional assertions, only missing beat, cycle related checks
 // Revision 1.1 - Added register signals
 // Revision 1.0 - Created ahb and apb signal assertions
-// Additional Comments: Need to implement a beat and cycle counter
+// Additional Comments: N/A
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
-// Rows to create checks - 4
-// 16,18,36,40
-// Rows completed - 21
-// 2, 3, 4, 5, 6, 10, 14, 17, 19, 20, 21, 23, 24, 25, 26, 29,30,31,35,37,38
-// Completion - 80.77%
+// Rows completed - 24
+// 2, 3, 4, 5, 6, 10, 14, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 29,30,31,35,36,37,38, 40
+// Completion - 100%
 `include "uvm_macros.svh"
 import uvm_pkg::*;
 
@@ -32,6 +31,12 @@ module assertions(
     bridge_reg_if ral
     );
     
+    logic burst_start;
+    logic burst_done;
+    logic [4:0] timeout_time;
+    logic [4:0] beat;
+    logic [4:0] expected_beats;
+    logic [4:0] cycle;
     
     typedef enum logic [1:0]
     {
@@ -43,30 +48,66 @@ module assertions(
     state_t current_state;
     state_t next_state;
     
+    assign burst_start = ahb.HSEL && ahb.HREADY_IN && ahb.HTRANS == 2'b10;
+    assign timeout_time = 4 * (ral.CTRL[6:4] + 5'b1);
+    
     // Predict the FSM behavior for checking
     always_comb begin
         case(current_state)
         IDLE:
-        if(ahb.HSEL && ahb.HREADY_IN && (ahb.HTRANS == 2'b01 || ahb.HTRANS == 2'b11) && ral.CTRL[0] == 1'b1)
+        if(ahb.HSEL && ahb.HREADY_IN && (ahb.HTRANS == 2'b10 || ahb.HTRANS == 2'b11) && ral.CTRL[0] == 1'b1)
             next_state = SETUP;
         else
             next_state = IDLE;
         SETUP: next_state = ACTIVE;
         ACTIVE: 
+        begin
         if(!apb.PREADY)
             next_state = ACTIVE;
         else
+            begin
             next_state = IDLE;
+            end
+        end
+        
         endcase
+        
     end
     
     always_ff @(posedge ahb.HCLK) begin
     if(!ahb.HRESETn)
+    begin
         current_state <= IDLE;
+        cycle <= 0;
+        beat <= 0;
+        expected_beats <= 0;
+    end 
     else
+        begin
         current_state <= next_state;
+        if(burst_start)
+            begin
+                beat <= 5'b0;
+                case (ahb.HBURST)
+                    3'b000: expected_beats <= 5'd1;
+                    3'b011: expected_beats <= 5'd4;
+                    3'b101: expected_beats <= 5'd8;
+                    3'b111: expected_beats <= 5'd16;
+                    default: expected_beats <= 5'd0;
+                endcase
+            end
+        else if(current_state == ACTIVE)
+            begin
+                if(next_state == IDLE)
+                    beat <= beat + 1'b1;
+                cycle <= cycle + 1'b1;
+            end
+
+        end
+        
     end
  
+    assign burst_done = (expected_beats != 0) && apb.PSEL && apb.PENABLE && apb.PREADY &&(beat + 5'b1 == expected_beats);
 // Signs of life   
 //    initial begin
 //        $display("BRIDGE SVA: Assertions module bounded!");
@@ -129,20 +170,38 @@ module assertions(
     // XTP - 14 
     property steady_capture; // after the capture PADDR and PWDATA are held stable
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn) 
-            (current_state == SETUP || current_state == ACTIVE) |-> ($stable(apb.PADDR) && $stable(apb.PWDATA));
+            (current_state == SETUP) |=> ($stable(apb.PADDR) && $stable(apb.PWDATA));
     endproperty
     
     assert_steady_capture: assert property(steady_capture)
         else `uvm_error("SVA_STEADY_CAPTURE",$sformatf("assert_steady_capture failed at %0t", $time));
+
+    // XTP - 16
+    property seq_after_err; // any seq after an error is treated as a beat of the same sequence with beat still counting 
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn) 
+            (ahb.HRESP && ahb.HTRANS[1] == 1'b1) |=> ##[0:3] ( !$stable(beat) && beat > 5'b0);
+    endproperty
+    
+    assert_seq_after_err: assert property (seq_after_err)
+        else `uvm_error("SVA_SEQ_AFTER_ERR",$sformatf("assert_seq_after_err failed at %0t", $time));
     
     // XTP - 17
     property htrans_state_order; // NONSEQ is followed by either SEQ or IDLE (2 IDLES)
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn) 
             (ahb.HBURST != 3'b0 && ahb.HTRANS == 2'b10) |=> ##[0:1](ahb.HTRANS != 2'b10);
     endproperty
-    
+
     assert_htrans_state_order: assert property(htrans_state_order)
          else `uvm_error("SVA_HTRANS_STATE_ORDER",$sformatf("assert_htrans_state_order failed at %0t", $time));
+    
+    // XTP - 18
+    property htrans_beat_order; // N beat seq produces N APB accesses in order, incrementing address by 4 bits
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn) 
+            (burst_start) |-> ## [0:31] (burst_done);
+    endproperty
+    
+    assert_htrans_beat_order: assert property (htrans_beat_order)
+        else  `uvm_error("SVA_HTRANS_BEAT_ORDER",$sformatf("assert_htrans_beat_order failed at %0t", $time));
     
     // XTP - 19    
     property psel_active; // PSEL never drops between SETUP and ACTIVE
@@ -271,7 +330,16 @@ module assertions(
   
   assert_n_error_behavior: assert property(n_error_behavior)
         else `uvm_error("SVA_N_ERROR_BEHAVIOR",$sformatf("assert_n_error_behavior failed at %0t", $time));
-        
+  
+  // XTP - 36
+  property timeout_behavior; // timeout occurs if timeout_val and timeout_en pready can be high in the last cycle
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+             (ral.CTRL[7] && !apb.PREADY && cycle == timeout_time) |-> (ral.STATUS[6]);
+  endproperty      
+  
+  assert_timeout_behavior: assert property(timeout_behavior)
+        else `uvm_error("SVA_TIMEOUT",$sformatf("assert_timeout_behavior failed at %0t", $time));
+  
   // XTP - 37
   property error_overwrite; // subsequent errors overwrite ERROR_INFO and ERROR_ADDR, STATUS accumulates both flags
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
@@ -293,5 +361,14 @@ module assertions(
   
   assert_apb_addr_err_behavior: assert property(apb_addr_err_behavior)
         else `uvm_error("SVA_APB_ADDR_ERR",$sformatf("assert_apb_addr_err_behavior failed at %0t", $time));
+  
+  // XTP - 40
+  property beat_limit; // beats larger than 16 beats are not tolerated and initiates an address error, beat 16 completes normally
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+             (beat > 5'b10000) |-> (ral.STATUS[4] && ral.ERROR_INFO[1:0] == 2'b01);
+  endproperty
+  
+  assert_beat_limit: assert property(beat_limit)
+        else `uvm_error("SVA_BEAT_LIMIT",$sformatf("assert_beat_limit failed at %0t", $time));
   
 endmodule

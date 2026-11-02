@@ -99,11 +99,29 @@ class bridge_reference_model extends uvm_component;
         if (actual != expected[31:0]) begin
          `uvm_error("STATUS_CHECK",
             $sformatf(
-                "STATUS mismatch: FSM=%s Expected=%08h Actual=%08h",
-                current_state.name(),
-                expected[31:0],
-                actual
-            ))
+                {"STATUS mismatch: FSM=%s\n",
+                 "[STATUS]       EXPECTED  ACTUAL\n",
+                 "--------------------------------\n",
+                 "READY            %0b        %0b\n",
+                 "BUSY             %0b        %0b\n",
+//                 "Reserved         %0b        %0b\n",
+//                 "ADDR_ERR         %0b        %0b\n",
+//                 "PSLVERR          %0b        %0b\n",
+//                 "TIMEOUT_ERR      %0b        %0b\n",
+//                 "ERR_INT          %0b        %0b\n",
+//                 "Reserved         %0b        %0b\n",
+                 "--------------------------------\n",
+                 "FULL REGISTER    %08h  %08h"},
+                 current_state.name(),
+                 expected[0], actual[0],
+                 expected[1], actual[1],
+//                 expected[3:2], actual [3:2],
+//                 expected[4], actual[4],
+//                 expected[5], actual[5],
+//                 expected[6], actual[6],
+//                 expected[7], actual [7],
+//                 expected[31:8], actual [31:8],
+                 expected[31:0],actual ))
          
          
          end
@@ -192,7 +210,7 @@ class bridge_reference_model extends uvm_component;
 		  exp_apb_tr.addr = 0;
 		  exp_apb_tr.wdata = 0;
 		  exp_apb_tr.rdata = 0;
-		  exp_ahb_tr.HREADY_OUT = 0;
+		  exp_ahb_tr.HREADY_OUT = 1;
 		  exp_ahb_tr.HRESP = 0;
 		  exp_ahb_tr.HRDATA = 0;
 		  exp_ahb_tr.HTRANS = HTRANS_IDLE;
@@ -269,7 +287,7 @@ class bridge_reference_model extends uvm_component;
 		      if(reg_vif.CTRL[0] == 1'b1)begin // RAL MODEL
 		      
               exp_apb_tr.sel = 0;
-              exp_ahb_tr.HREADY_OUT =0;
+//              exp_ahb_tr.HREADY_OUT =0;
               exp_apb_tr.write = tr.HWRITE;
               exp_apb_tr.slverr = 0;
               exp_apb_tr.enable = 0;
@@ -426,7 +444,9 @@ class bridge_reference_model extends uvm_component;
 		FSM_SETUP:
 		  // SETUP to ACTIVE
 //		  if(tr.HREADY_OUT == 0 && exp_apb_tr.sel == 1)begin
-          if(tr.HREADY_OUT == 0)begin
+          begin
+          exp_ahb_tr.HREADY_OUT = 0;
+//          if(tr.HREADY_OUT == 0)begin
 //		      `uvm_warning("SETUP", "Entered SETUP State") 
 		      exp_apb_tr.sel = 1;
 		      exp_apb_tr.enable = 1;
