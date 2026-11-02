@@ -32,6 +32,8 @@ module top;
     ahb_if ahb_vif (clk);
     apb_if apb_vif (clk);
     
+    bridge_reg_if reg_if(clk);
+    
     ahb_apb_bridge dut (
     // AHB PINS
         .HCLK       (clk),
@@ -59,12 +61,27 @@ module top;
         .PREADY     (apb_vif.PREADY),
         .PSLVERR    (apb_vif.PSLVERR)
     );
-
+    
+    assign reg_if.CTRL = ahb_apb_bridge.ctrl_reg;
+    assign reg_if.STATUS = ahb_apb_bridge.status_value;
+    assign reg_if.ERROR_ADDR = ahb_apb_bridge.error_addr_reg;
+    assign reg_if.ERROR_INFO = ahb_apb_bridge.error_info_reg;
+    
     initial begin
         uvm_config_db#(virtual ahb_if)::set(null, "*", "ahb_vif", ahb_vif);
         uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);
+        uvm_config_db#(virtual bridge_reg_if)::set(null, "*", "reg_vif", reg_if);
+//        run_test("reg_reset_test");
         run_test("lib_test");
-//        run_test("register_transfer_test");
+        
     end
+    
+        bind top assertions sva_checker
+        (
+           .ahb(ahb_vif),
+           .apb(apb_vif),
+           .ral(reg_if)
+        );
+        
 
 endmodule
