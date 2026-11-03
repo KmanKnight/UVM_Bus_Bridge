@@ -26,6 +26,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 				drive_transfer(req);
 				wait_for_hready();
 				req.HRDATA = vif.HRDATA;
+				req.HRESP = vif.HRESP;
 				seq_item_port.item_done();
 				T_DONE.trigger();
 			end

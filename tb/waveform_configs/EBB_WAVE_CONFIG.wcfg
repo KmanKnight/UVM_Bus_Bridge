@@ -9,6 +9,7 @@
             <top_module name="apb_pkg" />
             <top_module name="env_pkg" />
             <top_module name="glbl" />
+            <top_module name="ral_pkg" />
             <top_module name="seq_pkg" />
             <top_module name="std" />
             <top_module name="test_pkg" />
@@ -18,15 +19,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
-      <ZoomEndTime time="1,023.001 ns"></ZoomEndTime>
-      <Cursor1Time time="25.000 ns"></Cursor1Time>
+      <ZoomStartTime time="30.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="111.612 ns"></ZoomEndTime>
+      <Cursor1Time time="95.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="139"></NameColumnWidth>
-      <ValueColumnWidth column_width="112"></ValueColumnWidth>
+      <NameColumnWidth column_width="382"></NameColumnWidth>
+      <ValueColumnWidth column_width="257"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="4" />
+   <WVObjectSize size="8" />
    <wvobject fp_name="/top/clk" type="logic">
       <obj_property name="ElementShortName">clk</obj_property>
       <obj_property name="ObjectShortName">clk</obj_property>
@@ -190,5 +191,21 @@
          <obj_property name="ElementShortName">write_reg</obj_property>
          <obj_property name="ObjectShortName">write_reg</obj_property>
       </wvobject>
+   </wvobject>
+   <wvobject fp_name="/top/reg_if/CTRL" type="array">
+      <obj_property name="ElementShortName">CTRL[31:0]</obj_property>
+      <obj_property name="ObjectShortName">CTRL[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/reg_if/STATUS" type="array">
+      <obj_property name="ElementShortName">STATUS[31:0]</obj_property>
+      <obj_property name="ObjectShortName">STATUS[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/reg_if/ERROR_ADDR" type="array">
+      <obj_property name="ElementShortName">ERROR_ADDR[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ERROR_ADDR[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/reg_if/ERROR_INFO" type="array">
+      <obj_property name="ElementShortName">ERROR_INFO[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ERROR_INFO[31:0]</obj_property>
    </wvobject>
 </wave_config>
