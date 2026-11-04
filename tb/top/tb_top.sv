@@ -72,7 +72,8 @@ module top;
         uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);
         uvm_config_db#(virtual bridge_reg_if)::set(null, "*", "reg_vif", reg_if);
 //        run_test("reg_reset_test");
-        run_test("single_write_test");
+//        run_test("single_write_test");
+          run_test("lib_test");
         
     end
     

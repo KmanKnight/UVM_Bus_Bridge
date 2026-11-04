@@ -37,12 +37,12 @@ class bridge_scoreboard extends uvm_component;
 		
 //			if (!act_tr.compare(exp_tr))
 //                `uvm_error("APB Scoreboard", $sformatf("MISMATCH APB side:\nExpected:\n%s\nActual:\n%s", exp_tr.sprint(), act_tr.sprint()))
-           if ((act_tr.addr  !== exp_tr.addr) ||
-                (act_tr.write !== exp_tr.write) ||
-                (act_tr.sel   !== exp_tr.sel) ||
-                (act_tr.enable !== exp_tr.enable) ||
-                (exp_tr.write && (act_tr.wdata !== exp_tr.wdata)) ||
-                (!exp_tr.write && (act_tr.rdata !== exp_tr.rdata))) begin
+           if ((act_tr.addr  != exp_tr.addr) ||
+                (act_tr.write != exp_tr.write) ||
+                (act_tr.sel   != exp_tr.sel) ||
+                (act_tr.enable != exp_tr.enable) ||
+                (exp_tr.write && (act_tr.wdata != exp_tr.wdata)) ||
+                (!exp_tr.write && (act_tr.rdata != exp_tr.rdata))) begin
             
                 `uvm_error("APB_SCOREBOARD",
                     $sformatf("MISMATCH:\nExpected:\n%s\nActual:\n%s",
@@ -62,9 +62,9 @@ class bridge_scoreboard extends uvm_component;
 ////			if (!act_tr.compare(exp_tr))
 ////                `uvm_error("Scoreboard", $sformatf("MISMATCH AHB side:\nExpected:\n%s\nActual:\n%s", exp_tr.sprint(), act_tr.sprint()))
             
-             if ((act_tr.HREADY_OUT !== exp_tr.HREADY_OUT) ||
-                (act_tr.HRESP      !== exp_tr.HRESP) ||
-                (act_tr.HRDATA     !== exp_tr.HRDATA)) begin
+             if ((act_tr.HREADY_OUT != exp_tr.HREADY_OUT) ||
+                (act_tr.HRESP      != exp_tr.HRESP) ||
+                (act_tr.HRDATA     != exp_tr.HRDATA)) begin
             
                 `uvm_error("AHB Scoreboard",
                     $sformatf(

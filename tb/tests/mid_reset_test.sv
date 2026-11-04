@@ -1,0 +1,28 @@
+// This test covers XTP-28
+
+class mid_reset_test extends uvm_test;
+	`uvm_component_utils(mid_reset_test)
+	
+	bridge_env env;
+	
+	function new(string name="mid_reset_test", uvm_component parent = null);
+		super.new(name, parent);
+	endfunction
+	
+	function void build_phase(uvm_phase phase);
+	   super.build_phase(phase);
+	   env = bridge_env::type_id::create("env",this);
+	endfunction
+	
+	task run_phase(uvm_phase phase);
+        mid_reset_seq seq;
+        
+        phase.raise_objection(this);
+        
+        seq = mid_reset_seq::type_id::create("seq");
+        seq.start(env.m_a_agent.sequencer);
+        
+        phase.drop_objection(this);
+	endtask
+	
+endclass
