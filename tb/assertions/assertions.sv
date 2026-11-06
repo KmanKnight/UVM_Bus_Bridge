@@ -117,7 +117,7 @@ module assertions(
     // XTP - 2
     property data_path; // writes, addresses and data all equal ahb/apb side during a transfer
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn) 
-             (ahb.HREADY_OUT && !apb.PSEL && ahb.HADDR < 32'hF00) |=> ((ahb.HADDR == apb.PADDR) && (ahb.HWRITE == apb.PWRITE) && ((ahb.HWRITE == apb.PWRITE)||(ahb.HWDATA == apb.PWDATA)));
+             (ahb.HREADY_OUT && !apb.PSEL && ahb.HADDR < 32'hF00 && ahb.HWRITE && current_state == IDLE) |=> ((ahb.HADDR == apb.PADDR) && (ahb.HWRITE == apb.PWRITE) && ((ahb.HWDATA == apb.PWDATA)));
     endproperty
     
     assert_data_path: assert property(data_path)

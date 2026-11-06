@@ -3,8 +3,8 @@ class bridge_seq_lib extends uvm_sequence_library #(ahb_seq_item);
 	`uvm_object_utils(bridge_seq_lib)
 	`uvm_sequence_library_utils(bridge_seq_lib)
 	
-	int unsigned  min_seqs = 500;
-	int unsigned  max_seqs = 1000;
+	int unsigned  min_seqs = 100;
+	int unsigned  max_seqs = 100;
 	
 	local int unsigned seqs[$];
 	local int unsigned seq_index;

@@ -30,8 +30,7 @@ class apb_monitor extends uvm_monitor;
 			
 			tr = apb_seq_item::type_id::create("tr");
 			capture_pins(tr);
-		
-			// `uvm_info("APB_MONITOR",)
+		    
 			ap.write(tr);
 		end
     endtask
@@ -56,6 +55,7 @@ class apb_monitor extends uvm_monitor;
 		// Add these signals to monitor
 		tr.sel    = vif.PSEL;
         tr.enable = vif.PENABLE;
+        tr.ready = vif.PREADY;
 		
 	endfunction
 
