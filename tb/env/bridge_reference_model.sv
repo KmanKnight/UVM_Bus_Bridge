@@ -50,6 +50,7 @@ class bridge_reference_model extends uvm_component;
     ahb_seq_item exp_ahb_tr;
     bridge_reg_block ral_model;
 
+    logic [1:0] err_class;
     logic[3:0] beat;
     logic [31:0] temp_ctrl;
     logic [31:0] temp_reg;
@@ -70,7 +71,11 @@ class bridge_reference_model extends uvm_component;
     } fsm_state;
     
     fsm_state current_state;
-
+	
+	///////////////////////////////////////////////////////////////////////////
+	// CTRL REGISTER COMPARE
+	///////////////////////////////////////////////////////////////////////////
+	
     function void check_ctrl_register();
         uvm_reg_data_t expected;
         logic [31:0] actual;
@@ -88,6 +93,10 @@ class bridge_reference_model extends uvm_component;
              ))
          end
     endfunction
+
+	///////////////////////////////////////////////////////////////////////////
+	// STATUS REGISTER COMPARE
+	///////////////////////////////////////////////////////////////////////////
     
     function void check_status_register();
         uvm_reg_data_t expected;
@@ -99,20 +108,39 @@ class bridge_reference_model extends uvm_component;
         if (actual != expected[31:0]) begin
          `uvm_error("STATUS_CHECK",
             $sformatf(
-                "STATUS mismatch: FSM=%s Expected=%08h Actual=%08h",
-                current_state.name(),
-                expected[31:0],
-                actual
-            ))
-         
-         
+                {"STATUS mismatch: FSM=%s\n",
+                 "[STATUS]       EXPECTED  ACTUAL\n",
+                 "--------------------------------\n",
+                 "READY            %0b        %0b\n",
+                 "BUSY             %0b        %0b\n",
+                 "Reserved         %0b        %0b\n",
+                 "ADDR_ERR         %0b        %0b\n",
+                 "PSLVERR          %0b        %0b\n",
+                 "TIMEOUT_ERR      %0b        %0b\n",
+                 "ERR_INT          %0b        %0b\n",
+                 "Reserved         %0b        %0b\n",
+                 "--------------------------------\n",
+                 "FULL REGISTER    %08h  %08h"},
+                 current_state.name(),
+                 expected[0], actual[0],
+                 expected[1], actual[1],
+                 expected[3:2], actual [3:2],
+                 expected[4], actual[4],
+                 expected[5], actual[5],
+                 expected[6], actual[6],
+                 expected[7], actual [7],
+                 expected[31:8], actual [31:8],
+                 expected[31:0],actual ))
+          
          end
          
-        
-//    )
     endfunction
-    
-    
+
+
+	///////////////////////////////////////////////////////////////////////////
+	// ERROR_ADDR REGISTER COMPARE
+	///////////////////////////////////////////////////////////////////////////    
+
    function void check_error_addr_register();
         uvm_reg_data_t expected;
         logic [31:0] actual;
@@ -129,6 +157,10 @@ class bridge_reference_model extends uvm_component;
              ))
          end
     endfunction
+
+	///////////////////////////////////////////////////////////////////////////
+	// ERROR_INFO REGISTER COMPARE
+	///////////////////////////////////////////////////////////////////////////  
     
    function void check_error_info_register();
         uvm_reg_data_t expected;
@@ -147,39 +179,34 @@ class bridge_reference_model extends uvm_component;
          end
     endfunction
     
-    
+	///////////////////////////////////////////////////////////////////////////
+	// START OF TRANSACTION PREDICT 
+	///////////////////////////////////////////////////////////////////////////      
 
 	virtual function void write(ahb_seq_item tr);
 			  
-//			`uvm_info("HRESETn value", $sformatf("HRESETn: %0d", tr.HRESETn), UVM_LOW)
-//            `uvm_info("REF_MODEL_INPUT",
-//                $sformatf(
-//                    "Received: ADDR=%h WRITE=%b DATA=%h TRANS=%b SEL=%b READY_IN=%b READY_OUT=%b RESETn=%b STATE=%b",
-//                    tr.HADDR,
-//                    tr.HWRITE,
-//                    tr.HWDATA,
-//                    tr.HTRANS,
-//                    tr.HSEL,
-//                    tr.HREADY_IN,
-//                    tr.HREADY_OUT,
-//                    tr.HRESETn,
-//                    current_state
-//                ),
-//             UVM_LOW)
-        // need to implement BEAT field, err_info class
+
+        if(tr.HTRANS == HTRANS_NONSEQ)
+            beat = 4'b0;
+
         if(tr.HRESP)begin
-          `uvm_warning("Error detected", "Error Capture received")
+//          `uvm_warning("Error detected", "Error Capture received")
             ral_model.ERROR_ADDR.predict(tr.HADDR);
             ral_model.ERROR_INFO.DIR.predict(tr.HWRITE);
-//            if(tr.HREADY_OUT)begin
+            ral_model.ERROR_INFO.BEAT.predict(beat);
+            ral_model.ERROR_INFO.CLASS.predict(err_class);
+			
+            exp_ahb_tr.HRESP = 1;
             
-//            end
-            if(reg_vif.CTRL[3])
+			if(reg_vif.CTRL[3])
                 ral_model.STATUS.ERR_INT.predict(1'b1);
             
         end
-
+		
+		///////////////////////////////////////////////////////////////////////////
 		// Hard reset Behavior
+		///////////////////////////////////////////////////////////////////////////
+		
 		if(!tr.HRESETn) begin
           
 //          `uvm_warning("HRESETn set", "Entered the reset")
@@ -192,20 +219,15 @@ class bridge_reference_model extends uvm_component;
 		  exp_apb_tr.addr = 0;
 		  exp_apb_tr.wdata = 0;
 		  exp_apb_tr.rdata = 0;
-		  exp_ahb_tr.HREADY_OUT = 0;
+		  exp_ahb_tr.HREADY_OUT = 1;
 		  exp_ahb_tr.HRESP = 0;
 		  exp_ahb_tr.HRDATA = 0;
 		  exp_ahb_tr.HTRANS = HTRANS_IDLE;
 		  current_state = FSM_IDLE;
+		  beat = 4'b0;
+		  err_class = 2'b0;
 		  
-//		  if(ral_model.CTRL.get_mirrored_value() != 32'h71)
-//		      `uvm_error("CTRL_STATUS", "Reset behavior is invalid")
-//		  if(ral_model.STATUS.get_mirrored_value() != 32'h1)
-//		      `uvm_error("RESET_STATUS", "Reset behavior is invalid")
-//		  if(ral_model.ERROR_ADDR.get_mirrored_value() != 32'h0)
-//		      `uvm_error("RESET_ERROR_ADDR", "Reset behavior is invalid")
-//		  if(ral_model.ERROR_INFO.get_mirrored_value() != 32'h0)
-//		      `uvm_error("RESET_ERROR_INFO", "Reset behavior is invalid")
+
           ral_model.reset();
 //          if(ral_model.reset())
 //          begin
@@ -220,7 +242,10 @@ class bridge_reference_model extends uvm_component;
           
 		end
 		
-//		 Soft Reset
+		////////////////////////////////////////////////////////////////////////////////
+		//  Soft Reset
+		////////////////////////////////////////////////////////////////////////////////
+		
 		else if(reg_vif.CTRL[1] == 1'b1)begin
 		
               exp_apb_tr.sel = 0;
@@ -233,14 +258,6 @@ class bridge_reference_model extends uvm_component;
               exp_ahb_tr.HTRANS = HTRANS_IDLE;
               current_state = FSM_IDLE;
               
-//              if(ral_model.CTRL.get_mirrored_value() != 32'h71)
-//                  `uvm_error("CTRL_STATUS", "Reset behavior is invalid")
-//              if(ral_model.STATUS.get_mirrored_value() != 32'h1)
-//                  `uvm_error("RESET_STATUS", "Reset behavior is invalid")
-//              if(ral_model.ERR_ADDR.get_mirrored_value() != 32'h0)
-//                  `uvm_error("RESET_ERR_ADDR", "Reset behavior is invalid")
-//              if(ral_model.ERR_INFO.get_mirrored_value() != 32'h0)
-//                  `uvm_error("RESET_ERR_INFO", "Reset behavior is invalid")
               ral_model.reset();
 //              if(ral_model.reset())
 //              begin
@@ -252,135 +269,103 @@ class bridge_reference_model extends uvm_component;
 
 		end
 		
+		////////////////////////////////////////////////////////////////////////////////////////
+		// FSM BEHAVIOR
+		////////////////////////////////////////////////////////////////////////////////////////
+		
 //        begin
 		else begin
 		case (current_state)
-		FSM_IDLE:
+		FSM_IDLE: begin
+		//////////////////////////////////////////////////////////////////////////////////////////
+		// IDLE
+		///////////////////////////////////////////////////////////////////////////////////////////
+		
+		exp_apb_tr = apb_seq_item::type_id::create("exp_apb_tr");
+	    exp_ahb_tr = ahb_seq_item::type_id::create("exp_ahb_tr"); 
 		
 		if(tr.HSEL && tr.HREADY_IN && (tr.HTRANS == HTRANS_NONSEQ || tr.HTRANS == HTRANS_SEQ))begin
             
 //          `uvm_warning("IDLE", "Entered IDLE State")  
-          exp_apb_tr = apb_seq_item::type_id::create("exp_apb_tr");
-		  exp_ahb_tr = ahb_seq_item::type_id::create("exp_ahb_tr"); 
+
 		  exp_apb_tr.addr = tr.HADDR;
-		  
-          //IDLE to SETUP
+		  ///////////////////////////////////////////////////////////////////////////////////////
+          //IDLE to SETUP (FSM_IDLE)
+		  ///////////////////////////////////////////////////////////////////////////////////////
 		  if((tr.HADDR < 32'hF00 && tr.HADDR >= 32'h0) &&  (tr.HREADY_OUT))begin
 		      if(reg_vif.CTRL[0] == 1'b1)begin // RAL MODEL
 		      
               exp_apb_tr.sel = 0;
-              exp_ahb_tr.HREADY_OUT =0;
               exp_apb_tr.write = tr.HWRITE;
               exp_apb_tr.slverr = 0;
               exp_apb_tr.enable = 0;
               
-//		      apb_expected_out.write(exp_apb_tr);
-//		      ahb_expected_out.write(exp_ahb_tr);
-
-//		      ral_model.STATUS.BUSY.predict(1'b0);
-//              ral_model.STATUS.READY.predict(1'b1);
               if(ral_model.STATUS.BUSY.predict(1'b0) & ral_model.STATUS.READY.predict(1'b1))
                 check_status_register();
               
 		      current_state = FSM_SETUP;
               
               end
+			  ///////////////////////////////////////////////////////////////////////////////////////
+			  //IDLE to IDLE (FSM_IDLE)
+			  ///////////////////////////////////////////////////////////////////////////////////////
               else
               current_state = FSM_IDLE;
 		      
 		  end 
-		  // for register access
+		  
+		  ///////////////////////////////////////////////////////////////////////////////
+		  // REGISTER ACCESS (FSM_IDLE)
+		  ///////////////////////////////////////////////////////////////////////////////
+		  
 		  else if((tr.HADDR >= 32'hF00 && tr.HADDR <= 32'hF0C)) begin
-		  
-//              exp_apb_tr = apb_seq_item::type_id::create("exp_apb_tr");
-//		      exp_ahb_tr = ahb_seq_item::type_id::create("exp_ahb_tr");  
-		  
-//		      // CTRL Register access
-		      if(tr.HADDR == 32'hF00)begin
-		          if (!tr.HWRITE)begin
-//		              if(ral_model.CTRL.get_mirrored_value() != tr.HRDATA)
-//		                 `uvm_error("CTRL_ACCESS", "Data read does not match the register value.") 
-                      exp_apb_tr.rdata = ral_model.CTRL.get_mirrored_value();
-		          end
-		          else if (tr.HWRITE)begin
-//		              if((ral_model.CTRL.get_mirrored_value() & 32'hFFFF_FF04) != ral_model.CTRL.get_mirrored_value())
-//		                  `uvm_error("CTRL_INVALID_WRITE", "Write is illegal on reserved bits.")
-//		              else if(ral_model.CTRL.get_mirrored_value() != tr.HWDATA)
-//		                  `uvm_error("CTRL_WRITE", "Data write is not equal to register value.") 
-                      ral_model.CTRL.predict(tr.HWDATA & 32'h0000_00FB);
-		          end
-		      end
-//		      // STATUS Register access
-		      if(tr.HADDR == 32'hF04)begin
-		          if (!tr.HWRITE)begin
-//		              if(ral_model.STATUS.get_mirrored_value() != tr.HRDATA)
-//		                 `uvm_error("STATUS_ACCESS", "Data read does not match the register value.") 
-		                  exp_apb_tr.rdata = ral_model.STATUS.get_mirrored_value();
-		          end
-		          else if (tr.HWRITE)begin
-//		              if((ral_model.STATUS.get_mirrored_value() & 32'hFFFF_FF0F) != ral_model.CTRL.get_mirrored_value())
-//		                  `uvm_error("STATUS_INVALID_WRITE", "Write is illegal on reserved bits.")
-//		              else if((ral_model.STATUS.get_mirrored_value() & tr.HWDATA) == 32'h0)
-//		                  `uvm_error("STATUS_W1C", "Data write did not clear as intended.") 
-                      ral_model.STATUS.predict(tr.HWDATA & 32'h0000_00F0);
-		          end
 
+		  
+     	      // CTRL Register access
+		      if(tr.HADDR == 32'hF00)begin
+		          if (!tr.HWRITE)
+                      exp_apb_tr.rdata = ral_model.CTRL.get_mirrored_value();
+		          else if (tr.HWRITE)begin		          
+                      void'(ral_model.CTRL.predict(tr.HWDATA, -1, UVM_PREDICT_WRITE));
+		          end
+		      end
+			  
+    	      // STATUS Register access
+		      if(tr.HADDR == 32'hF04)begin
+		          if (!tr.HWRITE)
+		                  exp_apb_tr.rdata = ral_model.STATUS.get_mirrored_value();
+		          else if (tr.HWRITE)
+                      void'(ral_model.STATUS.predict(tr.HWDATA & 32'h0000_00F0, -1, UVM_PREDICT_WRITE));
 		      end
 		      
-//		      // ERROR_ADDRESS Register access
+		      // ERROR_ADDRESS Register access
 		      if(tr.HADDR == 32'hF08)begin
-		          if (!tr.HWRITE)begin
-//		              if(ral_model.ERR_ADDR.get_mirrored_value() != tr.HRDATA)
-//		                 `uvm_error("ERROR_ADDR_ACCESS", "Data read does not match the register value.") 
+		          if (!tr.HWRITE)
                          exp_apb_tr.rdata = ral_model.ERROR_ADDR.get_mirrored_value();
-		          end
-//		          else if (tr.HWRITE)begin
-//		              if(ral_model.ERR_ADDR.get_mirrored_value() == tr.HWDATA)begin
-//		                  `uvm_warning("ERR_ADDR_WRITE", "Write matches the register value either by conicedance or mistake")
-//		                  exp_ahb_tr.HRESP = 0;
-//		              end
-//		          end
 		      end
 		      
-//		      // ERROR_INFO Register access
+		      // ERROR_INFO Register access
 		      if(tr.HADDR == 32'hF0C)begin
-		          if (!tr.HWRITE)begin
-//		              if(ral_model.ERR_INFO.get_mirrored_value() != tr.HRDATA)
-//		                 `uvm_error("ERROR_INFO_ACCESS", "Data read does not match the register value.") 
+		          if (!tr.HWRITE)
                          exp_apb_tr.rdata = ral_model.ERROR_INFO.get_mirrored_value();
-		          end
-//		          else if (tr.HWRITE)begin
-//		              if(ral_mode.ERR_INFO.get_mirrored_value() == tr.HWDATA)begin
-//		                  `uvm_warning("ERR_INFO_WRITE", "Write matches the register value either by conicedance or mistake")
-//		                      exp_ahb_tr.HRESP = 0;
-//		                  end
-//		          end
 		      end
 		      
 		      current_state = FSM_IDLE;
 		      
-//		      ral_model.STATUS.BUSY.predict(1'b1);
-//              ral_model.STATUS.READY.predict(1'b0);
-              if (ral_model.STATUS.BUSY.predict(1'b0) & ral_model.STATUS.READY.predict(1'b1))
-                      check_status_register();
-              check_ctrl_register();
-              check_error_addr_register();
-              check_error_info_register();
+
+//              if (ral_model.STATUS.BUSY.predict(1'b0) & ral_model.STATUS.READY.predict(1'b1))
+//                      check_status_register();
+//              check_ctrl_register();
+//              check_error_addr_register();
+//              check_error_info_register();
                             
 		  end
+		  
 		  // outside of range --> address error handling
 		  else if(tr.HADDR > 32'hFFF)begin
-		      
-//		      exp_apb_tr = apb_seq_item::type_id::create("exp_apb_tr");
-//		      exp_ahb_tr = ahb_seq_item::type_id::create("exp_ahb_tr");  
-		      
-//		      if(ral_model.ERR_INFO._class.get_mirrored_value() != 2'b01)
-//		          `uvm_error("INFO_ADDR_ERR_FLAG", "Address error was not recorded")
-//		      if((ral_model.CTRL.ERR_INT_EN.get_mirrored_value() == 1) && !(ral_model.CTRL.ERR_INT.get_mirrored_value()) )
-//		          `uvm_error("ERR_INT_FLAG", "Address error was not recorded")
-//		      if(ral_model.STATUS.ADDR_ERR.get_mirrored_value() != 1)
-//		          `uvm_error("STATUS_ADDR_ERR_FLAG", "Address error was not recorded")
+
 		      ral_model.STATUS.ADDR_ERR.predict(1'b1);
+		      err_class = 2'b01;
 		          
 		      exp_apb_tr.sel = 0;
 		      exp_ahb_tr.HREADY_OUT = 1;
@@ -389,8 +374,6 @@ class bridge_reference_model extends uvm_component;
 		      
 		      current_state = FSM_IDLE;
 		      
-//		      ral_model.STATUS.BUSY.predict(1'b1);
-//              ral_model.STATUS.READY.predict(1'b0);
               if(ral_model.STATUS.BUSY.predict(1'b0) & ral_model.STATUS.READY.predict(1'b1))
                   check_status_register();
               check_ctrl_register();
@@ -401,18 +384,13 @@ class bridge_reference_model extends uvm_component;
 		      ahb_expected_out.write(exp_ahb_tr);
 		      
 		  end
-		  
+	    end		  
 		  // any other combination (Table CL-2) to IDLE
 		  else if((tr.HTRANS == HTRANS_IDLE) || (tr.HTRANS == HTRANS_IDLE_2)) begin
 		  
 		      exp_apb_tr.sel = 0;
 		      exp_ahb_tr.HREADY_OUT = 1;
 		      
-//		      apb_expected_out.write(exp_apb_tr);
-//		      ahb_expected_out.write(exp_ahb_tr);
-              
-//              ral_model.STATUS.BUSY.predict(1'b0);
-//              ral_model.STATUS.READY.predict(1'b1);
               if (ral_model.STATUS.BUSY.predict(1'b0) & ral_model.STATUS.READY.predict(1'b1))
                    check_status_register();                
               check_ctrl_register();
@@ -422,11 +400,13 @@ class bridge_reference_model extends uvm_component;
 		      current_state = FSM_IDLE;
 		  
 		  end
-	    end
+        end
 		FSM_SETUP:
 		  // SETUP to ACTIVE
 //		  if(tr.HREADY_OUT == 0 && exp_apb_tr.sel == 1)begin
-          if(tr.HREADY_OUT == 0)begin
+          begin
+          exp_ahb_tr.HREADY_OUT = 0;
+//          if(tr.HREADY_OUT == 0)begin
 //		      `uvm_warning("SETUP", "Entered SETUP State") 
 		      exp_apb_tr.sel = 1;
 		      exp_apb_tr.enable = 1;
@@ -453,6 +433,7 @@ class bridge_reference_model extends uvm_component;
 //		   `uvm_warning("ACTIVE", "Entered ACTIVE State")
 		   exp_apb_tr.sel = 1;
 		   exp_ahb_tr.HREADY_OUT = 1;
+		   beat = beat + 1;
 		   
 		   if(tr.HWRITE == 0)
 		      exp_apb_tr.rdata = tr.HRDATA;

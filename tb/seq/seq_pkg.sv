@@ -8,5 +8,8 @@ package seq_pkg;
 	`include "base_seq.sv"
 	`include "single_write_seq.sv"
 	`include "single_read_seq.sv"
+	`include "soft_reset_seq.sv"
+	`include "timeout_stall_seq.sv"
+	`include "stall_transfer_seq.sv"
 	
 endpackage

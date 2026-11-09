@@ -13,5 +13,7 @@ package test_pkg;
 	`include "reg_reset_test.sv"
 	`include "soft_reset_seq.sv"
 	`include "soft_reset_test.sv"
+	`include "timeout_stall_test.sv"
+	`include "stall_transfer_test.sv"
 	
 endpackage
