@@ -70,13 +70,15 @@ class bridge_scoreboard extends uvm_component;
             
                 `uvm_error("AHB Scoreboard",
                     $sformatf(
-                        "MISMATCH: Expected READY=%b RESP=%b DATA=%h | Actual READY=%b RESP=%b DATA=%h",
+                        "MISMATCH: Expected READY=%b RESP=%b DATA=%h ADDR=%h | Actual READY=%b RESP=%b DATA=%h ADDR=%h",
                         exp_tr.HREADY_OUT,
                         exp_tr.HRESP,
                         exp_tr.HRDATA,
+                        exp_tr.HADDR,
                         act_tr.HREADY_OUT,
                         act_tr.HRESP,
-                        act_tr.HRDATA
+                        act_tr.HRDATA,
+                        act_tr.HADDR
                     ))
 
 //                   `uvm_error("AHB Scoreboard",

@@ -11,8 +11,8 @@ class lib_test extends uvm_test;
 		single_read_seq::get_type(),
 		multi_transfer_seq::get_type(),
 		reset_seq::get_type(),
-		mid_reset_seq::get_type()//,
-//		address_error_seq::get_type()
+		mid_reset_seq::get_type(),
+		address_error_seq::get_type()
 	};
 	
 	function new(string name="lib_test", uvm_component parent = null);
