@@ -22,6 +22,7 @@ interface ahb_if (input logic HCLK);
         MID_RESSET_TEST             = 28,
         ADDRESS_ERROR_TEST          = 32,
         TARGET_ERROR_INIT_TEST      = 33,
+        TIMEOUT_ERROR_INIT_TEST     = 34,
         TIMEOUT_STALL_TEST          = 39,
         NONE                        = 6'b111111
     } TEST_T;

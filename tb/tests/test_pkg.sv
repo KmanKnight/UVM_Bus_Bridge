@@ -16,5 +16,6 @@ package test_pkg;
 	`include "timeout_stall_test.sv"
 	`include "stall_transfer_test.sv"
 	`include "target_error_init_test.sv"
+	`include "timeout_error_init_test.sv"
 	
 endpackage
