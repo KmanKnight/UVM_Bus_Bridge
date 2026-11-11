@@ -19,12 +19,12 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="19,211.469 ns"></ZoomStartTime>
-      <ZoomEndTime time="20,223.707 ns"></ZoomEndTime>
-      <Cursor1Time time="20,055.000 ns"></Cursor1Time>
+      <ZoomStartTime time="70.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="133.701 ns"></ZoomEndTime>
+      <Cursor1Time time="95.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="134"></NameColumnWidth>
+      <NameColumnWidth column_width="119"></NameColumnWidth>
       <ValueColumnWidth column_width="72"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="4" />
@@ -33,9 +33,9 @@
       <marker time="2165000" label="" />
       <marker time="2185000" label="" />
       <marker time="2195000" label="" />
-      <marker time="145000" label="" />
       <marker time="8085000" label="" />
       <marker time="8075000" label="" />
+      <marker time="95000" label="" />
    </wave_markers>
    <wvobject fp_name="/top/clk" type="logic">
       <obj_property name="ElementShortName">clk</obj_property>
@@ -199,6 +199,10 @@
       <wvobject fp_name="/top/dut/write_reg" type="logic">
          <obj_property name="ElementShortName">write_reg</obj_property>
          <obj_property name="ObjectShortName">write_reg</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/HRESETn" type="logic">
+         <obj_property name="ElementShortName">HRESETn</obj_property>
+         <obj_property name="ObjectShortName">HRESETn</obj_property>
       </wvobject>
    </wvobject>
 </wave_config>

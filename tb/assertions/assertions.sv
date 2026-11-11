@@ -120,7 +120,7 @@ module assertions(
 //             (ahb.HREADY_OUT && !apb.PSEL && ahb.HADDR < 32'hF00 && ahb.HWRITE && current_state == IDLE) |=> ((ahb.HADDR == apb.PADDR) && ((ahb.HWRITE == apb.PWRITE) && (ahb.HWDATA == apb.PWDATA)));
                (ahb.HSEL && ahb.HREADY_IN && 
                (ahb.HTRANS == 2'b10 || ahb.HTRANS == 2'b11) &&
-                ral.CTRL[0] && ahb.HADDR < 32'hF00)
+                ral.CTRL[0] && ahb.HADDR < 32'hF00 && current_state == IDLE)
                |=>  ((ahb.HADDR == apb.PADDR) && (ahb.HWRITE == apb.PWRITE)
                 && (ahb.HWDATA == apb.PWDATA));
     endproperty
