@@ -209,4 +209,20 @@
          <obj_property name="ObjectShortName">write_reg</obj_property>
       </wvobject>
    </wvobject>
+   <wvobject fp_name="/top/reg_if/CTRL" type="array">
+      <obj_property name="ElementShortName">CTRL[31:0]</obj_property>
+      <obj_property name="ObjectShortName">CTRL[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/reg_if/STATUS" type="array">
+      <obj_property name="ElementShortName">STATUS[31:0]</obj_property>
+      <obj_property name="ObjectShortName">STATUS[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/reg_if/ERROR_ADDR" type="array">
+      <obj_property name="ElementShortName">ERROR_ADDR[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ERROR_ADDR[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/reg_if/ERROR_INFO" type="array">
+      <obj_property name="ElementShortName">ERROR_INFO[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ERROR_INFO[31:0]</obj_property>
+   </wvobject>
 </wave_config>
