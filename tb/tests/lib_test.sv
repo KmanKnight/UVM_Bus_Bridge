@@ -12,10 +12,10 @@ class lib_test extends uvm_test;
 		multi_transfer_seq::get_type(),
 		reset_seq::get_type(),
 		mid_reset_seq::get_type(),
-		address_error_seq::get_type()//,
+		address_error_seq::get_type(),
 ////		soft_reset_seq::get_type()//,
 ////		stall_transfer_seq::get_type()//,
-//		target_error_init_seq::get_type()//,
+		target_error_init_seq::get_type()//,
 //		timeout_stall_seq::get_type()//,
 //		target_error_init_seq::get_type()
 	};
