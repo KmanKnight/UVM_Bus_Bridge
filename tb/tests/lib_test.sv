@@ -16,8 +16,8 @@ class lib_test extends uvm_test;
 //		soft_reset_seq::get_type()//,
 //		stall_transfer_seq::get_type()//,
 		target_error_init_seq::get_type(),
-		timeout_stall_seq::get_type()//,
-//		target_error_init_seq::get_type()
+		timeout_stall_seq::get_type(),
+		target_error_init_seq::get_type()
 	};
 	
 	function new(string name="lib_test", uvm_component parent = null);

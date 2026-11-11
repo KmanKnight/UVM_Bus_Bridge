@@ -18,6 +18,7 @@ package seq_pkg;
 	`include "soft_reset_seq.sv"
 	`include "stall_transfer_seq.sv"
 	`include "target_error_init_seq.sv"
+	`include "timeout_error_init_seq.sv"
 	`include "timeout_stall_seq.sv"
 
 	

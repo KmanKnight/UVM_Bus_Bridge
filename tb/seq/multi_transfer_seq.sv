@@ -47,7 +47,7 @@ class multi_transfer_seq extends base_seq;
 			     default: num_items = 0;
 			endcase
 			
-			repeat(num_items) begin 
+			repeat(num_items - 1) begin 
 				req = ahb_seq_item::type_id::create("req");
 				start_item(req);
 				if(!req.randomize() with {HADDR < 32'hEFF; })
@@ -57,6 +57,7 @@ class multi_transfer_seq extends base_seq;
 				req.HTRANS		<= 2'b11;
 				req.HSIZE		<= 3'b010;
 				req.HBURST		<= hburst_num;
+				req.CURRENT_TEST 		<= 15;
 				finish_item(req);						
 			end
 		end
