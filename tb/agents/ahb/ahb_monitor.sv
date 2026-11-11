@@ -22,22 +22,10 @@ class ahb_monitor extends uvm_monitor;
 	ahb_seq_item tr;
 		forever begin
 			@(posedge vif.HCLK);
-			//wait_for_transfer_complete();
+			wait_for_transfer_complete();
 			tr = ahb_seq_item::type_id::create("tr");
 			capture_pins(tr);
-//			`uvm_info("AHB_MONITOR",
-//                $sformatf(
-//                    "Captured: ADDR=%h WRITE=%b DATA=%h TRANS=%b SEL=%b READY_IN=%b READY_OUT=%b RESETn=%b",
-//                    tr.HADDR,
-//                    tr.HWRITE,
-//                    tr.HWDATA,
-//                    tr.HTRANS,
-//                    tr.HSEL,
-//                    tr.HREADY_IN,
-//                    tr.HREADY_OUT,
-//                    tr.HRESETn
-//                ),
-//                UVM_LOW)
+          
 			ap.write(tr);
 		end
 	endtask

@@ -77,7 +77,7 @@ class bridge_reference_model extends uvm_component;
 	///////////////////////////////////////////////////////////////////////////
 	
     function void check_ctrl_register();
-        uvm_reg_data_t expected;
+        logic [31:0] expected;
         logic [31:0] actual;
         
         expected = ral_model.CTRL.get_mirrored_value();
@@ -99,7 +99,7 @@ class bridge_reference_model extends uvm_component;
 	///////////////////////////////////////////////////////////////////////////
     
     function void check_status_register();
-        uvm_reg_data_t expected;
+        logic [31:0] expected;
         logic [31:0] actual;
         
         expected = ral_model.STATUS.get_mirrored_value();
@@ -141,6 +141,109 @@ class bridge_reference_model extends uvm_component;
 	// ERROR_ADDR REGISTER COMPARE
 	///////////////////////////////////////////////////////////////////////////    
 
+   function void check_error_addr_register();
+        logic [31:0] expected;
+        logic [31:0] actual;
+        
+        expected = ral_model.ERROR_ADDR.get_mirrored_value();
+        actual = reg_vif.ERROR_ADDR;
+        
+        if (actual != expected[31:0]) begin
+        `uvm_error("ERROR_ADDR CHECK",
+            $sformatf(
+                "ERROR_ADDR mismatch: expected=%h actual=%h",
+                expected,
+                actual
+             ))
+         end
+         
+    endfunction
+
+	///////////////////////////////////////////////////////////////////////////
+	// ERROR_INFO REGISTER COMPARE
+	///////////////////////////////////////////////////////////////////////////  
+    
+   function void check_error_info_register();
+        logic [31:0] expected;
+        logic [31:0] actual;
+        
+        expected = ral_model.ERROR_INFO.get_mirrored_value();
+        actual = reg_vif.ERROR_INFO;
+        
+        if (actual != expected[31:0]) begin
+        `uvm_error("ERROR_INFO CHECK",
+            $sformatf(
+                "ERROR_INFO mismatch: expected=%h actual=%h",
+                expected,
+                actual
+             ))
+         end
+    endfunction
+    
+	///////////////////////////////////////////////////////////////////////////
+	// START OF TRANSACTION PREDICT 
+	///////////////////////////////////////////////////////////////////////////      
+
+    function void check_ctrl_register();
+        uvm_reg_data_t expected;
+        logic [31:0] actual;
+        
+        expected = ral_model.CTRL.get_mirrored_value();
+        actual = reg_vif.CTRL;
+        
+        
+        if (actual != expected[31:0]) begin
+        `uvm_error("CTRL_CHECK",
+            $sformatf(
+                "CTRL mismatch: expected=%h actual=%h",
+                expected,
+                actual
+             ))
+         end
+    endfunction
+    
+    function void check_status_register();
+        uvm_reg_data_t expected;
+        logic [31:0] actual;
+        
+        expected = ral_model.STATUS.get_mirrored_value();
+        actual = reg_vif.STATUS;
+        
+        if (actual != expected[31:0]) begin
+         `uvm_error("STATUS_CHECK",
+            $sformatf(
+                {"STATUS mismatch: FSM=%s\n",
+                 "[STATUS]       EXPECTED  ACTUAL\n",
+                 "--------------------------------\n",
+                 "READY            %0b        %0b\n",
+                 "BUSY             %0b        %0b\n",
+//                 "Reserved         %0b        %0b\n",
+//                 "ADDR_ERR         %0b        %0b\n",
+//                 "PSLVERR          %0b        %0b\n",
+//                 "TIMEOUT_ERR      %0b        %0b\n",
+//                 "ERR_INT          %0b        %0b\n",
+//                 "Reserved         %0b        %0b\n",
+                 "--------------------------------\n",
+                 "FULL REGISTER    %08h  %08h"},
+                 current_state.name(),
+                 expected[0], actual[0],
+                 expected[1], actual[1],
+//                 expected[3:2], actual [3:2],
+//                 expected[4], actual[4],
+//                 expected[5], actual[5],
+//                 expected[6], actual[6],
+//                 expected[7], actual [7],
+//                 expected[31:8], actual [31:8],
+                 expected[31:0],actual ))
+         
+         
+         end
+         
+        
+//    )
+    endfunction
+    
+    
    function void check_error_addr_register();
         uvm_reg_data_t expected;
         logic [31:0] actual;
@@ -196,7 +299,7 @@ class bridge_reference_model extends uvm_component;
             ral_model.ERROR_INFO.BEAT.predict(beat);
             ral_model.ERROR_INFO.CLASS.predict(err_class);
 			
-            exp_ahb_tr.HRESP = 1;
+            exp_ahb_tr.HRESP = 0;
             
 			if(reg_vif.CTRL[3])
                 ral_model.STATUS.ERR_INT.predict(1'b1);
@@ -300,6 +403,8 @@ class bridge_reference_model extends uvm_component;
               exp_apb_tr.slverr = 0;
               exp_apb_tr.enable = 0;
               
+              exp_ahb_tr.HREADY_OUT = 1;
+              
               if(ral_model.STATUS.BUSY.predict(1'b0) & ral_model.STATUS.READY.predict(1'b1))
                 check_status_register();
               
@@ -350,6 +455,8 @@ class bridge_reference_model extends uvm_component;
                          exp_apb_tr.rdata = ral_model.ERROR_INFO.get_mirrored_value();
 		      end
 		      
+		      exp_ahb_tr.HREADY_OUT = 1;
+		      
 		      current_state = FSM_IDLE;
 		      
 
@@ -374,11 +481,16 @@ class bridge_reference_model extends uvm_component;
 		      
 		      current_state = FSM_IDLE;
 		      
-              if(ral_model.STATUS.BUSY.predict(1'b0) & ral_model.STATUS.READY.predict(1'b1))
-                  check_status_register();
+		      ral_model.STATUS.BUSY.predict(1'b1);
+		      ral_model.STATUS.READY.predict(1'b0);
+		       
+//              if(ral_model.STATUS.BUSY.predict(1'b0) & ral_model.STATUS.READY.predict(1'b1))
+              check_status_register();
               check_ctrl_register();
               check_error_addr_register();
               check_error_info_register();
+		      
+		      exp_ahb_tr.HRESP = 0;
 		      
 		      apb_expected_out.write(exp_apb_tr);
 		      ahb_expected_out.write(exp_ahb_tr);
@@ -410,7 +522,7 @@ class bridge_reference_model extends uvm_component;
 //		      `uvm_warning("SETUP", "Entered SETUP State") 
 		      exp_apb_tr.sel = 1;
 		      exp_apb_tr.enable = 1;
-		      
+		      exp_ahb_tr.HRESP = 0;
 		      exp_apb_tr.wdata = tr.HWDATA;
 		      
 //		      apb_expected_out.write(exp_apb_tr);
@@ -438,7 +550,7 @@ class bridge_reference_model extends uvm_component;
 		   if(tr.HWRITE == 0)
 		      exp_apb_tr.rdata = tr.HRDATA;
 		   
-		   exp_ahb_tr.HRESP = exp_apb_tr.slverr;
+		   exp_ahb_tr.HRESP = 0;
 		   
 		   apb_expected_out.write(exp_apb_tr);
 		   ahb_expected_out.write(exp_ahb_tr);

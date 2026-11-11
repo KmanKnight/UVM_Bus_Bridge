@@ -23,7 +23,7 @@ interface apb_if (input PCLK);
 	clocking monitor_cb @(posedge PCLK);
 		default input #1step;
 		input PRESETn, PADDR, PSEL, PENABLE, PWRITE, PWDATA, PRDATA, PREADY, PSLVERR;
-	endclocking
+	endclocking    
     
     modport RESPONDER_mp (clocking responder_cb);
     modport MONITOR_mp (clocking monitor_cb);

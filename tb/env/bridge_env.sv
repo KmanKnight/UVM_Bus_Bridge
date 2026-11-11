@@ -33,6 +33,7 @@ class bridge_env extends uvm_env;
 		super.connect_phase(phase);
 		
 		m_a_agent.monitor.ap.connect(m_reference_model.ahb_in);
+		m_p_agent.monitor.ap.connect(m_reference_model.apb_in);
 
 		m_p_agent.monitor.ap.connect(m_coverage.apb_fifo.analysis_export);
         m_a_agent.monitor.ap.connect(m_coverage.ahb_fifo.analysis_export);
