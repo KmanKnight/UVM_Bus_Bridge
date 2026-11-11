@@ -16,12 +16,17 @@ class single_write_test extends uvm_test;
 	
 	task run_phase(uvm_phase phase);
         single_write_seq seq;
+        reset_seq r_seq;
+        r_seq = reset_seq::type_id::create("r_seq");
+        
         
         phase.raise_objection(this);
+        r_seq.start(env.m_a_agent.sequencer);
         
-        seq = single_write_seq::type_id::create("seq");
-        seq.start(env.m_a_agent.sequencer);
-        
+        repeat(1000) begin
+            seq = single_write_seq::type_id::create("seq");
+            seq.start(env.m_a_agent.sequencer);
+        end
         phase.drop_objection(this);
 	endtask
 	

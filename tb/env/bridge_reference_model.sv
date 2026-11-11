@@ -183,6 +183,102 @@ class bridge_reference_model extends uvm_component;
 	// START OF TRANSACTION PREDICT 
 	///////////////////////////////////////////////////////////////////////////      
 
+    function void check_ctrl_register();
+        uvm_reg_data_t expected;
+        logic [31:0] actual;
+        
+        expected = ral_model.CTRL.get_mirrored_value();
+        actual = reg_vif.CTRL;
+        
+        
+        if (actual != expected[31:0]) begin
+        `uvm_error("CTRL_CHECK",
+            $sformatf(
+                "CTRL mismatch: expected=%h actual=%h",
+                expected,
+                actual
+             ))
+         end
+    endfunction
+    
+    function void check_status_register();
+        uvm_reg_data_t expected;
+        logic [31:0] actual;
+        
+        expected = ral_model.STATUS.get_mirrored_value();
+        actual = reg_vif.STATUS;
+        
+        if (actual != expected[31:0]) begin
+         `uvm_error("STATUS_CHECK",
+            $sformatf(
+                {"STATUS mismatch: FSM=%s\n",
+                 "[STATUS]       EXPECTED  ACTUAL\n",
+                 "--------------------------------\n",
+                 "READY            %0b        %0b\n",
+                 "BUSY             %0b        %0b\n",
+//                 "Reserved         %0b        %0b\n",
+//                 "ADDR_ERR         %0b        %0b\n",
+//                 "PSLVERR          %0b        %0b\n",
+//                 "TIMEOUT_ERR      %0b        %0b\n",
+//                 "ERR_INT          %0b        %0b\n",
+//                 "Reserved         %0b        %0b\n",
+                 "--------------------------------\n",
+                 "FULL REGISTER    %08h  %08h"},
+                 current_state.name(),
+                 expected[0], actual[0],
+                 expected[1], actual[1],
+//                 expected[3:2], actual [3:2],
+//                 expected[4], actual[4],
+//                 expected[5], actual[5],
+//                 expected[6], actual[6],
+//                 expected[7], actual [7],
+//                 expected[31:8], actual [31:8],
+                 expected[31:0],actual ))
+         
+         
+         end
+         
+        
+//    )
+    endfunction
+    
+    
+   function void check_error_addr_register();
+        uvm_reg_data_t expected;
+        logic [31:0] actual;
+        
+        expected = ral_model.ERROR_ADDR.get_mirrored_value();
+        actual = reg_vif.ERROR_ADDR;
+        
+        if (actual != expected[31:0]) begin
+        `uvm_error("ERROR_ADDR CHECK",
+            $sformatf(
+                "ERROR_ADDR mismatch: expected=%h actual=%h",
+                expected,
+                actual
+             ))
+         end
+    endfunction
+    
+   function void check_error_info_register();
+        uvm_reg_data_t expected;
+        logic [31:0] actual;
+        
+        expected = ral_model.ERROR_INFO.get_mirrored_value();
+        actual = reg_vif.ERROR_INFO;
+        
+        if (actual != expected[31:0]) begin
+        `uvm_error("ERROR_INFO CHECK",
+            $sformatf(
+                "ERROR_INFO mismatch: expected=%h actual=%h",
+                expected,
+                actual
+             ))
+         end
+    endfunction
+    
+    
+
 	virtual function void write(ahb_seq_item tr);
 			  
 
