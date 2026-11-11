@@ -22,7 +22,7 @@ class ahb_monitor extends uvm_monitor;
 	ahb_seq_item tr;
 		forever begin
 			@(posedge vif.HCLK);
-			//wait_for_transfer_complete();
+			wait_for_transfer_complete();
 			tr = ahb_seq_item::type_id::create("tr");
 			capture_pins(tr);
           

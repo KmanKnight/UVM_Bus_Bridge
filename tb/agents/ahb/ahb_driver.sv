@@ -24,6 +24,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 		  seq_item_port.try_next_item(req);
 		  	if (req) begin
 				drive_transfer(req);
+				if (req.is_mid_reset) mid_reset();
 				wait_for_hready();
 				req.HRDATA = vif.HRDATA;
 				seq_item_port.item_done();
@@ -43,6 +44,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 	//Puts the generated pins from req to the interface
 	task drive_transfer(ahb_seq_item req);
 		vif.HWRITE 		<= req.HWRITE;
+		vif.HRESETn     <= req.HRESETn;
 		vif.HSEL 		<= 1;
 		vif.HREADY_IN 	<= 1;
 		vif.HTRANS 		<= req.HTRANS;
@@ -50,10 +52,12 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 		vif.HBURST 		<= req.HBURST;
 		vif.HADDR 		<= req.HADDR;
 		vif.HWDATA 		<= req.HWDATA;
+		vif.CURRENT_TEST<= req.CURRENT_TEST;
 	endtask
 	
 	task drive_idle();
 		vif.HWRITE 		<= 1;
+		vif.HRESETn     <= 1;
 		vif.HSEL 		<= 1;
 		vif.HREADY_IN 	<= 1;
 		vif.HTRANS 		<= 2'b00; //IDLE
@@ -61,6 +65,11 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 		vif.HBURST 		<= 3'b000;
 		vif.HADDR 		<= 8'h00000000;
 		vif.HWDATA 		<= 8'h00000000;
+	endtask
+	
+	task mid_reset();
+		repeat(1) @(posedge vif.HCLK);
+		vif.HRESETn <= 0;
 	endtask
 	
 	//Waits for HREADY to continue testing
