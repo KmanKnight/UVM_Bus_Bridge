@@ -10,6 +10,7 @@ class apb_seq_item extends uvm_sequence_item;
 	// Add these signals
     logic        sel;    // PSEL
     logic        enable; // PENABLE
+    logic        ready; // PREADY
 	
 	`uvm_object_utils_begin(apb_seq_item)
 		`uvm_field_int(addr, UVM_ALL_ON)
@@ -22,6 +23,7 @@ class apb_seq_item extends uvm_sequence_item;
 		// add to uvm_field
 		`uvm_field_int(sel,    UVM_ALL_ON)
         `uvm_field_int(enable, UVM_ALL_ON)
+        `uvm_field_int(ready, UVM_ALL_ON)
 		
 	`uvm_object_utils_end
 	

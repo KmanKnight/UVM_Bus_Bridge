@@ -31,11 +31,7 @@ class apb_monitor extends uvm_monitor;
 			
 			tr = apb_seq_item::type_id::create("tr");
 			capture_pins(tr);
-			tr.wait_states = observed_waits;
-		
-//			`uvm_info("APB_MONITOR", $sformatf("write=%0b addr=%08h wdata=%08h rdata=%08h slverr=%0b waits=%0d", 
-//			tr.write, tr.addr, tr.wdata, tr.rdata, tr.slverr, tr.wait_states), UVM_LOW)
-			
+		    
 			ap.write(tr);
 		end
     endtask
@@ -64,11 +60,17 @@ class apb_monitor extends uvm_monitor;
 	endtask
 	
 	function void capture_pins(apb_seq_item tr);
-		tr.addr = vif.monitor_cb.PADDR;
-		tr.write = vif.monitor_cb.PWRITE;
-		tr.wdata = vif.monitor_cb.PWDATA;
-		tr.rdata = vif.monitor_cb.PRDATA;
-		tr.slverr = vif.monitor_cb.PSLVERR;
+		tr.addr = vif.PADDR;
+		tr.write = vif.PWRITE;
+		tr.wdata = vif.PWDATA;
+		tr.rdata = vif.PRDATA;
+		tr.slverr = vif.PSLVERR;
+		
+		// Add these signals to monitor
+		tr.sel    = vif.PSEL;
+        tr.enable = vif.PENABLE;
+        tr.ready = vif.PREADY;
+		
 	endfunction
 
 endclass

@@ -15,5 +15,10 @@ package test_pkg;
 	`include "mid_reset_test.sv"
 	`include "address_error_test.sv"
 	`include "multi_transfer_test.sv"
+	`include "soft_reset_test.sv"
+	`include "reg_base_test.sv"
+	`include "stall_transfer_test.sv"
+	`include "target_error_init_test.sv"
+	//`include "register_transfer_test.sv"
 	
 endpackage
