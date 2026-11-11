@@ -199,6 +199,10 @@
          <obj_property name="ElementShortName">write_reg</obj_property>
          <obj_property name="ObjectShortName">write_reg</obj_property>
       </wvobject>
+      <wvobject fp_name="/top/dut/HRESETn" type="logic">
+         <obj_property name="ElementShortName">HRESETn</obj_property>
+         <obj_property name="ObjectShortName">HRESETn</obj_property>
+      </wvobject>
    </wvobject>
    <wvobject fp_name="/top/reg_if/CTRL" type="array">
       <obj_property name="ElementShortName">CTRL[31:0]</obj_property>

@@ -77,7 +77,8 @@ module top;
 //            run_test("soft_reset_test");      
 //            run_test("target_error_init_test");
 //              run_test("stall_transfer_test");   
-//              run_test("register_transfer_test");   
+//              run_test("register_transfer_test"); 
+//                run_test("timeout_stall_test");
         
     end
     
