@@ -156,6 +156,7 @@ class bridge_reference_model extends uvm_component;
                 actual
              ))
          end
+         
     endfunction
 
 	///////////////////////////////////////////////////////////////////////////
@@ -259,6 +260,10 @@ class bridge_reference_model extends uvm_component;
              ))
          end
     endfunction
+
+	///////////////////////////////////////////////////////////////////////////
+	// ERROR_INFO REGISTER COMPARE
+	///////////////////////////////////////////////////////////////////////////  
     
    function void check_error_info_register();
         uvm_reg_data_t expected;
@@ -277,7 +282,9 @@ class bridge_reference_model extends uvm_component;
          end
     endfunction
     
-    
+	///////////////////////////////////////////////////////////////////////////
+	// START OF TRANSACTION PREDICT 
+	///////////////////////////////////////////////////////////////////////////      
 
 	virtual function void write(ahb_seq_item tr);
 			  
