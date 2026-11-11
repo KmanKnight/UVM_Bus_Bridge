@@ -74,6 +74,10 @@ module top;
 //        run_test("reg_reset_test");
 //        run_test("single_write_test");
           run_test("lib_test");
+//            run_test("soft_reset_test");      
+//            run_test("target_error_init_test");
+//              run_test("stall_transfer_test");   
+//              run_test("register_transfer_test");   
         
     end
     
