@@ -1,6 +1,6 @@
 // XTP 41
 
-class write_read_read_stall extends uvm_sequence #(ahb_seq_item);
+class write_read_read_stall_seq extends uvm_sequence #(ahb_seq_item);
 
 	`uvm_object_utils(write_read_read_stall_seq)
 	
