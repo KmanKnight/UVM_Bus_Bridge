@@ -31,6 +31,8 @@ class timeout_stall_test extends reg_base_test;
         
         seq = timeout_stall_seq::type_id::create("seq");
         seq.start(env.m_a_agent.sequencer);
+        
+        repeat (100) @(negedge vif.HCLK);
             
         phase.drop_objection(this);
         

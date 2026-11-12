@@ -9,7 +9,15 @@ class write_read_read_stall_test extends reg_base_test;
 	
 	function void build_phase(uvm_phase phase);
 	
-		// uvm_config_db
+		// uvm_config_db#(int)::set(this, "*", "stall_read_transfer", 2); 
+		// will add stall read number in apb responder
+		
+		uvm_config_db#(int)::set(this, "*", "wait_states_min", 3);
+		
+		uvm_config_db#(int)::set(this, "*", "wait_states_max", 3);
+		
+		uvm_config_db#(bit)::set(this, "*", "inject_pslverr", 3);
+		
 	
 	endfunction
 	
@@ -19,12 +27,23 @@ class write_read_read_stall_test extends reg_base_test;
 		
 		phase.raise_objection(this);
 		
-		wait_for_reset_release();
-		
-		// write_register
-		
-		seq = write_read_read_stall_seq::type_id::create("seq");
-		seq.start(env.m_a_agent.sequencer);
+		fork
+		  begin
+		      wait_for_reset_release();
+		      
+		      seq = write_read_read_stall_seq::type_id::create("seq");
+		      seq.start(env.m_a_agent.sequencer);
+		      
+		      repeat (8) @(negedge vif.HCLK);
+		  end
+		  
+		  begin
+		      repeat (1200) @(negedge vif.HCLK);
+		          `uvm_fatal("XTP42_TIMEOUT", "XTP42 did not finish in 1200 clock")
+		  end
+		  
+		join_any
+		disable_fork;  
 		
 		phase.drop_objection(this);
 	
