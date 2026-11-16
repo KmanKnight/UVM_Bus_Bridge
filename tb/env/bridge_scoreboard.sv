@@ -117,4 +117,3 @@ class bridge_scoreboard extends uvm_component;
 	endtask
 	
 endclass
-		
