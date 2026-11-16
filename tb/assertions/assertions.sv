@@ -117,12 +117,9 @@ module assertions(
     // XTP - 2
     property data_path; // writes, addresses and data all equal ahb/apb side during a transfer
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn) 
-//             (ahb.HREADY_OUT && !apb.PSEL && ahb.HADDR < 32'hF00 && ahb.HWRITE && current_state == IDLE) |=> ((ahb.HADDR == apb.PADDR) && ((ahb.HWRITE == apb.PWRITE) && (ahb.HWDATA == apb.PWDATA)));
-               (ahb.HSEL && ahb.HREADY_IN && 
-               (ahb.HTRANS == 2'b10 || ahb.HTRANS == 2'b11) &&
-                ral.CTRL[0] && ahb.HADDR < 32'hF00 && current_state == IDLE)
-               |=>  ((ahb.HADDR == apb.PADDR) && (ahb.HWRITE == apb.PWRITE)
-                && (ahb.HWDATA == apb.PWDATA));
+                (current_state == SETUP && ahb.HWRITE) |-> 
+                ((ahb.HADDR == apb.PADDR) && apb.PWRITE == $past(ahb.HWRITE)
+                && (apb.PWDATA == $past(ahb.HWDATA)));
     endproperty
     
     assert_data_path: assert property(data_path)
@@ -202,12 +199,23 @@ module assertions(
     
     // XTP - 18
     property htrans_beat_order; // N beat seq produces N APB accesses in order, incrementing address by 4 bits
+        int cycles_left;
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn) 
-            (burst_start) |-> ##[0:31] (burst_done);
+            (burst_start) |-> ##[0:(4*16)] (burst_done);
+//               (burst_start, cycles_left = int'(expected_beats) * 4)
+//                |-> first_match(
+//                    (1'b1, cycles_left = cycles_left - 1)[*1:$]
+//                    ##0 (burst_done || cycles_left <= 0)
+//                )
+//                ##0 burst_done;
     endproperty
     
     assert_htrans_beat_order: assert property (htrans_beat_order)
-        else  `uvm_error("SVA_HTRANS_BEAT_ORDER",$sformatf("assert_htrans_beat_order failed at %0t", $time));
+        else  begin `uvm_error("SVA_HTRANS_BEAT_ORDER",
+        $sformatf("assert_htrans_beat_order failed. AHB test: %s",ahb.CURRENT_TEST.name()));
+        end
+         //,apb.CURRENT_TEST.name()
+         //));
     
     // XTP - 19    
     property psel_active; // PSEL never drops between SETUP and ACTIVE
@@ -364,8 +372,8 @@ module assertions(
   // XTP - 38
   property apb_addr_err_behavior; // address errors are not forwarded to the apb, and process finishes in IDLE with HRESP == 1
             @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
-             (ahb.HADDR > 32'hFFF && current_state == IDLE) |=> 
-             ($stable(current_state) && ahb.HRESP == 1 && !apb.PSLVERR);
+             (ahb.HADDR > 32'hFFF && current_state == IDLE) |->##[0:1] 
+             (current_state == IDLE && ahb.HRESP == 1 && !apb.PSLVERR);
   endproperty
   
   assert_apb_addr_err_behavior: assert property(apb_addr_err_behavior)

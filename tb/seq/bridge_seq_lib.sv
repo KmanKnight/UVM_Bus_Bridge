@@ -37,18 +37,18 @@ class bridge_seq_lib extends uvm_sequence_library #(ahb_seq_item);
 	   sequence_count = total;
 	   seq_index = 0;
 	   seqs_left = seqs[0];
-//	   `uvm_info("SEQ_LIB",$sformatf("  
-//	           \n****************************************
-//	           \n
-//	           \tFrom **SEQ_LIB**\n
-//	           \n
-//	           Beginning Sequence: %s  \n
-//	           Total Count:        %0d \n
-//	           Time:               %0t \n
-//	           \n
-//	           \n****************************************
-//	           ", sequences[seq_index].get_type_name(), seqs_left, $time)
-//	           ,UVM_LOW)
+	   `uvm_info("SEQ_LIB",$sformatf("  
+	           \n****************************************
+	           \n
+	           \tFrom **SEQ_LIB**\n
+	           \n
+	           Beginning Sequence: %s  \n
+	           Total Count:        %0d \n
+	           Time:               %0t \n
+	           \n
+	           \n****************************************
+	           ", sequences[seq_index].get_type_name(), seqs_left, $time)
+	           ,UVM_LOW)
 	endtask
 	
 	virtual task post_body();

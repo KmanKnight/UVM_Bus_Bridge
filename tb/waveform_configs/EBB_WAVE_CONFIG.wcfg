@@ -19,28 +19,18 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="70.000 ns"></ZoomStartTime>
-      <ZoomEndTime time="133.701 ns"></ZoomEndTime>
-      <Cursor1Time time="95.000 ns"></Cursor1Time>
+      <ZoomStartTime time="1,657.929 ns"></ZoomStartTime>
+      <ZoomEndTime time="1,770.630 ns"></ZoomEndTime>
+      <Cursor1Time time="1,732.129 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="119"></NameColumnWidth>
-      <ValueColumnWidth column_width="72"></ValueColumnWidth>
+      <NameColumnWidth column_width="220"></NameColumnWidth>
+      <ValueColumnWidth column_width="74"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="4" />
    <wave_markers>
-      <marker time="2175006" label="" />
-      <marker time="2165000" label="" />
-      <marker time="2185000" label="" />
-      <marker time="2195000" label="" />
-      <marker time="8085000" label="" />
-      <marker time="8075000" label="" />
-      <marker time="95000" label="" />
+      <marker time="1745000" label="" />
    </wave_markers>
-   <wvobject fp_name="/top/clk" type="logic">
-      <obj_property name="ElementShortName">clk</obj_property>
-      <obj_property name="ObjectShortName">clk</obj_property>
-   </wvobject>
    <wvobject fp_name="/top/ahb_vif/CURRENT_TEST" type="array">
       <obj_property name="ElementShortName">CURRENT_TEST[5:0]</obj_property>
       <obj_property name="ObjectShortName">CURRENT_TEST[5:0]</obj_property>
@@ -211,6 +201,18 @@
       <wvobject fp_name="/top/dut/HRESETn" type="logic">
          <obj_property name="ElementShortName">HRESETn</obj_property>
          <obj_property name="ObjectShortName">HRESETn</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/status_value[4]" type="logic">
+         <obj_property name="ElementShortName">[4]</obj_property>
+         <obj_property name="ObjectShortName">[4]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/addr_err" type="logic">
+         <obj_property name="ElementShortName">addr_err</obj_property>
+         <obj_property name="ObjectShortName">addr_err</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/ctrl_reg[0]" type="logic">
+         <obj_property name="ElementShortName">[0]</obj_property>
+         <obj_property name="ObjectShortName">[0]</obj_property>
       </wvobject>
    </wvobject>
 </wave_config>

@@ -19,6 +19,7 @@ package seq_pkg;
 	`include "stall_transfer_seq.sv"
 	`include "target_error_init_seq.sv"
 	`include "timeout_stall_seq.sv"
+	`include "write_read_read_stall_seq.sv"
 
 	
 endpackage

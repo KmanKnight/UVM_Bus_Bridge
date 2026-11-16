@@ -20,6 +20,7 @@ package test_pkg;
 	`include "stall_transfer_test.sv"
 	`include "target_error_init_test.sv"
 	`include "timeout_stall_test.sv"
+	`include "write_read_read_stall_test.sv"
 	//`include "register_transfer_test.sv"
 	
 endpackage

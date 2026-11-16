@@ -79,6 +79,7 @@ module top;
 //              run_test("stall_transfer_test");   
 //              run_test("register_transfer_test"); 
 //                run_test("timeout_stall_test");
+//              run_test("write_read_read_stall_test");
         
     end
     
