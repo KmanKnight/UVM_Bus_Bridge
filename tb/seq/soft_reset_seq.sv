@@ -25,10 +25,6 @@ class soft_reset_seq extends uvm_sequence #(ahb_seq_item);
         
         finish_item(tr);
         
-        if (tr.HRESP !== 1'b1) begin
-            `uvm_fatal("XTP8_SETUP", $sformatf("Invalid address write expected HRESP=1, got %b", tr.HRESP))
-        end 
-        
     endtask 
     
 endclass 

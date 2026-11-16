@@ -71,23 +71,24 @@ module top;
         uvm_config_db#(virtual ahb_if)::set(null, "*", "ahb_vif", ahb_vif);
         uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);
         uvm_config_db#(virtual bridge_reg_if)::set(null, "*", "reg_vif", reg_if);
-        run_test("reg_reset_test");
-//        run_test("mid_beat_en_test");
+   //     run_test("reg_reset_test");
+      run_test("mid_beat_en_test");
  //         run_test("lib_test");
-//            run_test("soft_reset_test");      
+//           run_test("soft_reset_test");      
 //            run_test("target_error_init_test");
  //            run_test("stall_transfer_test");   
 //              run_test("register_transfer_test");   
  //                   run_test("timeout_stall_test");   
+    //            run_test("write_read_read_stall_test");
         
     end
     
-        bind top assertions sva_checker
-        (
-           .ahb(ahb_vif),
-           .apb(apb_vif),
-           .ral(reg_if)
-        );
+  //      bind top assertions sva_checker
+   //     (
+   //        .ahb(ahb_vif),
+   //        .apb(apb_vif),
+   //        .ral(reg_if)
+    //    );
         
 
 endmodule

@@ -23,5 +23,6 @@ package test_pkg;
 	`include "target_error_init_test.sv"
 	`include "timeout_error_init_test.sv"
 	`include "mid_beat_en_test.sv"
+	`include "write_read_read_stall_test.sv"
 	
 endpackage
