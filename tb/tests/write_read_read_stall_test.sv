@@ -18,6 +18,8 @@ class write_read_read_stall_test extends reg_base_test;
 		
 		uvm_config_db#(bit)::set(this, "*", "inject_pslverr", 3);
 		
+		super.build_phase(phase);
+		
 	
 	endfunction
 	

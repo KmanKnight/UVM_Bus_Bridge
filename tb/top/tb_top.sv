@@ -71,15 +71,30 @@ module top;
         uvm_config_db#(virtual ahb_if)::set(null, "*", "ahb_vif", ahb_vif);
         uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);
         uvm_config_db#(virtual bridge_reg_if)::set(null, "*", "reg_vif", reg_if);
+        
+        //Karsten Tests
+//        run_test("address_error_test"); //PASSED 
+//        run_test("mid_reset_test"); // FAILED, POTENTIAL MUTATION WHEN READING AFTER RESET
+//        run_test("multi_reset_test"); //PASSED
+//        run_test("multi_transfer_test"); //PASSED
+//        run_test("register_transfer_test"); // PASSED
+//        run_test("single_read_test"); //PASSED
+//        run_test("single_write_test"); //PASSED
+        
+            //Library Test
+//            run_test("lib_test");
+        
+        // Luther Tests
 //        run_test("reg_reset_test");
-//        run_test("single_write_test");
-          run_test("lib_test");
-//            run_test("soft_reset_test");      
-//            run_test("target_error_init_test");
-//              run_test("stall_transfer_test");   
-//              run_test("register_transfer_test"); 
-//                run_test("timeout_stall_test");
-//              run_test("write_read_read_stall_test");
+//        run_test("soft_reset_test");
+//        run_test("stall_transfer_test");
+//        run_test("target_error_init_test");
+//        run_test("timeout_error_init_test");
+//        run_test("timeout_stall_test");
+          repeat(10); begin
+            run_test("write_read_read_stall_test");
+          end
+        
         
     end
     

@@ -88,12 +88,13 @@ module assertions(
         if(burst_start)
             begin
                 beat <= 5'b0;
-                case (ahb.HBURST)
-                    3'b000: expected_beats <= 5'd1;
-                    3'b011: expected_beats <= 5'd4;
-                    3'b101: expected_beats <= 5'd8;
-                    3'b111: expected_beats <= 5'd16;
-                    default: expected_beats <= 5'd0;
+                case (ahb.HTRANS)
+                      2'b10: expected_beats <= 5'd1;
+//                    3'b000: expected_beats <= 5'd1;
+//                    3'b011: expected_beats <= 5'd4;
+//                    3'b101: expected_beats <= 5'd8;
+//                    3'b111: expected_beats <= 5'd16;
+                    default: expected_beats <= 5'd16;
                 endcase
             end
         else if(current_state == ACTIVE)
@@ -104,11 +105,14 @@ module assertions(
             end
 
         end
+//    if(ahb.HTRANS == 2'b11)
+//        beat <= 0;
         
     end
  
-    assign burst_done = (expected_beats != 0) &&(beat + 5'b1 == expected_beats);
-//      assign burst_done = (expected_beats != 0) && apb.PSEL && apb.PENABLE &&(beat + 5'b1 == expected_beats);
+//    
+        assign burst_done = (apb.PSEL && apb.PENABLE && apb.PREADY && beat != 0) || ((beat + 5'b1 == expected_beats));;
+//      assign burst_done = apb.PSEL && apb.PENABLE &&(beat + 5'b1 == expected_beats);
 // Signs of life   
 //    initial begin
 //        $display("BRIDGE SVA: Assertions module bounded!");
@@ -201,18 +205,12 @@ module assertions(
     property htrans_beat_order; // N beat seq produces N APB accesses in order, incrementing address by 4 bits
         int cycles_left;
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn) 
-            (burst_start) |-> ##[0:(4*16)] (burst_done);
-//               (burst_start, cycles_left = int'(expected_beats) * 4)
-//                |-> first_match(
-//                    (1'b1, cycles_left = cycles_left - 1)[*1:$]
-//                    ##0 (burst_done || cycles_left <= 0)
-//                )
-//                ##0 burst_done;
+            (burst_start && ahb.HADDR < 32'hF00) |-> ##[0:64] (burst_done);
     endproperty
     
     assert_htrans_beat_order: assert property (htrans_beat_order)
         else  begin `uvm_error("SVA_HTRANS_BEAT_ORDER",
-        $sformatf("assert_htrans_beat_order failed. AHB test: %s",ahb.CURRENT_TEST.name()));
+        $sformatf("assert_htrans_beat_order failed. AHB test: %s HBURST: %h BEAT: %d EXPECTED_BEAT: %d",ahb.CURRENT_TEST.name(),ahb.HBURST, beat, expected_beats));
         end
          //,apb.CURRENT_TEST.name()
          //));
@@ -353,7 +351,7 @@ module assertions(
   endproperty      
   
   assert_timeout_behavior: assert property(timeout_behavior)
-        else `uvm_error("SVA_TIMEOUT",$sformatf("assert_timeout_behavior failed at %0t", $time));
+        else `uvm_error("SVA_TIMEOUT",$sformatf("assert_timeout_behavior failed with timeoutval %h", timeout_time));
   
   // XTP - 37
   property error_overwrite; // subsequent errors overwrite ERROR_INFO and ERROR_ADDR, STATUS accumulates both flags

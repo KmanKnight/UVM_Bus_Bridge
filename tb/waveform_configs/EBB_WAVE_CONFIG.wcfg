@@ -19,17 +19,19 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="1,657.929 ns"></ZoomStartTime>
-      <ZoomEndTime time="1,770.630 ns"></ZoomEndTime>
-      <Cursor1Time time="1,732.129 ns"></Cursor1Time>
+      <ZoomStartTime time="5,664.094 ns"></ZoomStartTime>
+      <ZoomEndTime time="5,863.936 ns"></ZoomEndTime>
+      <Cursor1Time time="5,705.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="220"></NameColumnWidth>
-      <ValueColumnWidth column_width="74"></ValueColumnWidth>
+      <NameColumnWidth column_width="207"></NameColumnWidth>
+      <ValueColumnWidth column_width="72"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="4" />
    <wave_markers>
       <marker time="1745000" label="" />
+      <marker time="1415000" label="" />
+      <marker time="5735000" label="" />
    </wave_markers>
    <wvobject fp_name="/top/ahb_vif/CURRENT_TEST" type="array">
       <obj_property name="ElementShortName">CURRENT_TEST[5:0]</obj_property>
@@ -210,7 +212,19 @@
          <obj_property name="ElementShortName">addr_err</obj_property>
          <obj_property name="ObjectShortName">addr_err</obj_property>
       </wvobject>
+      <wvobject fp_name="/top/dut/ctrl_reg[1]" type="logic">
+         <obj_property name="ElementShortName">[1]</obj_property>
+         <obj_property name="ObjectShortName">[1]</obj_property>
+      </wvobject>
       <wvobject fp_name="/top/dut/ctrl_reg[0]" type="logic">
+         <obj_property name="ElementShortName">[0]</obj_property>
+         <obj_property name="ObjectShortName">[0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/status_value[1]" type="logic">
+         <obj_property name="ElementShortName">[1]</obj_property>
+         <obj_property name="ObjectShortName">[1]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/status_value[0]" type="logic">
          <obj_property name="ElementShortName">[0]</obj_property>
          <obj_property name="ObjectShortName">[0]</obj_property>
       </wvobject>
