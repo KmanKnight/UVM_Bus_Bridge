@@ -19,8 +19,10 @@ package test_pkg;
 	`include "reg_base_test.sv"
 	`include "stall_transfer_test.sv"
 	`include "target_error_init_test.sv"
+	`include "timeout_error_init_test.sv"
 	`include "timeout_stall_test.sv"
 	`include "write_read_read_stall_test.sv"
+	`include "mid_beat_en_test.sv"
 	//`include "register_transfer_test.sv"
 	
 endpackage

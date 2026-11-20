@@ -15,6 +15,7 @@ package seq_pkg;
 	`include "address_error_seq.sv"
 	`include "multi_transfer_seq.sv"
 	`include "mid_reset_seq.sv"
+	`include "mid_beat_en_seq.sv"
 	`include "soft_reset_seq.sv"
 	`include "stall_transfer_seq.sv"
 	`include "target_error_init_seq.sv"

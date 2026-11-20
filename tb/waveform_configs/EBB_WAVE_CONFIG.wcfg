@@ -19,12 +19,12 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="5,664.094 ns"></ZoomStartTime>
-      <ZoomEndTime time="5,863.936 ns"></ZoomEndTime>
-      <Cursor1Time time="5,705.000 ns"></Cursor1Time>
+      <ZoomStartTime time="753.550 ns"></ZoomStartTime>
+      <ZoomEndTime time="1,012.780 ns"></ZoomEndTime>
+      <Cursor1Time time="1,000.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="207"></NameColumnWidth>
+      <NameColumnWidth column_width="202"></NameColumnWidth>
       <ValueColumnWidth column_width="72"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="4" />
@@ -227,6 +227,10 @@
       <wvobject fp_name="/top/dut/status_value[0]" type="logic">
          <obj_property name="ElementShortName">[0]</obj_property>
          <obj_property name="ObjectShortName">[0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/ctrl_reg[7]" type="logic">
+         <obj_property name="ElementShortName">[7]</obj_property>
+         <obj_property name="ObjectShortName">[7]</obj_property>
       </wvobject>
    </wvobject>
 </wave_config>
