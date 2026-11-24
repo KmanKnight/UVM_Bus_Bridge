@@ -9,7 +9,6 @@ package env_pkg;
 	import ral_pkg::*;
 	
     `include "coverage.sv"
-//    `include "bridge_reference_model.sv"
     `include "bridge_reference_model_rewrite.sv"
     `include "bridge_scoreboard.sv"
     
