@@ -26,7 +26,7 @@ module top;
     import test_pkg::*;
     
     
-    bit SHUFFLE_EN = 0;
+    bit SHUFFLE_EN = 1;
     
     bit clk;
     always #5 clk = ~clk;

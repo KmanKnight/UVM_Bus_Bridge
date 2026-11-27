@@ -20,7 +20,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 //		reset_dut();
 		forever begin
 		  @(posedge vif.HCLK);
-		  if (vif.HREADY_OUT && !vif.HRESP) begin
+		  if (vif.HREADY_OUT /*&& !vif.HRESP*/) begin
 		  seq_item_port.try_next_item(req);
 		  	if (req) begin
 				drive_transfer(req);
