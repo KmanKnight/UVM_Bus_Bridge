@@ -36,6 +36,11 @@ interface ahb_if (input logic HCLK);
 		input HREADY_OUT, HRESP, HRDATA;
 	endclocking
 	
+//	clocking monitor_cb @(posedge HCLK);
+//		default input #1step;
+//		input HCLK, HRESETn, HWRITE, HSEL, HREADY_IN, HTRANS, HSIZE, HBURST, HADDR, HWDATA, HREADY_OUT, HRESP, HRDATA;
+//	endclocking 
+	
 	//Defines pin directions for later modules/classes
 	modport DRIVER (clocking cb, output HRESETn);
 	modport MONITOR (input HCLK, HRESETn, HWRITE, HSEL, HREADY_IN, HTRANS, HSIZE, HBURST, HADDR, HWDATA, HREADY_OUT, HRESP, HRDATA);

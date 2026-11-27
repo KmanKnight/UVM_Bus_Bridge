@@ -278,7 +278,7 @@ module assertions(
     // XTP - 25 (change XTP name)
     property hresp_with_hreadyout; // hresp follows the hreadyout clock when an error occurs
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
-            ahb.HRESP |=> ahb.HRESP == ahb.HREADY_OUT;
+            ahb.HRESP |-> ahb.HRESP == $past(ahb.HREADY_OUT);
     endproperty
       
     assert_hresp_with_hreadyout: assert property(hresp_with_hreadyout)

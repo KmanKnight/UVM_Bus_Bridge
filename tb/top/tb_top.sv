@@ -26,6 +26,8 @@ module top;
     import test_pkg::*;
     
     
+    bit SHUFFLE_EN = 0;
+    
     bit clk;
     always #5 clk = ~clk;
     
@@ -71,6 +73,7 @@ module top;
         uvm_config_db#(virtual ahb_if)::set(null, "*", "ahb_vif", ahb_vif);
         uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);
         uvm_config_db#(virtual bridge_reg_if)::set(null, "*", "reg_vif", reg_if);
+        uvm_config_db#(bit)::set(null, "*", "shuffle_en", SHUFFLE_EN); 
         
         //Karsten Tests
 //        run_test("address_error_test"); //PASSED 
