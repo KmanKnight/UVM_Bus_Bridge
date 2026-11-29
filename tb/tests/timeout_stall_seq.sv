@@ -8,7 +8,10 @@ class timeout_stall_seq extends uvm_sequence #(ahb_seq_item);
     endfunction
     
     task body();
+    
         ahb_seq_item tr;
+
+        `uvm_info("XTP_LINK", "XTP_LINK: timeout_stall", UVM_NONE)
         
         tr = ahb_seq_item::type_id::create("tr");
         

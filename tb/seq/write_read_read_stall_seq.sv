@@ -11,6 +11,8 @@ class write_read_read_stall_seq extends uvm_sequence #(ahb_seq_item);
 	task body();
 		ahb_seq_item tr;
 		
+		`uvm_info("XTP_LINK", "XTP_LINK: write_read_read_stall", UVM_NONE)
+		
 		tr = ahb_seq_item::type_id::create("tr");
 		
 		start_item(tr);

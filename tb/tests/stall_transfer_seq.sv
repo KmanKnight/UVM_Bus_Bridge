@@ -10,6 +10,8 @@ class stall_transfer_seq extends uvm_sequence #(ahb_seq_item);
     task body();
     
         ahb_seq_item tr;
+
+        `uvm_info("XTP_LINK", "XTP_LINK: stall_transfer", UVM_NONE)
         
         for (int beat = 0; beat < 4; beat++) begin
         

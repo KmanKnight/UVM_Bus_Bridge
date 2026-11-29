@@ -26,5 +26,10 @@ interface bridge_reg_if(input logic clk);
     logic [31:0] ERROR_ADDR;
     logic [31:0] ERROR_INFO;
     
+    // added signals
+    logic [1:0] fsm_state;
+    logic [4:0] cycle_count;
+    logic [4:0] beat_count;
+    
     
 endinterface
