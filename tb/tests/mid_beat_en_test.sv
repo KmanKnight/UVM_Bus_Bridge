@@ -10,6 +10,12 @@ class mid_beat_en_test extends reg_base_test;
 	
 	function void build_phase(uvm_phase phase);
 	
+		uvm_config_db#(int)::set(this, "*", "wait_states_min", 0);
+		uvm_config_db#(int)::set(this, "*", "wait_states_max", 0);
+		uvm_config_db#(bit)::set(this, "*", "inject_pslverr", 0);
+		
+		super.build_phase(phase);
+	
 	endfunction
 	
 	task run_phase(uvm_phase phase);
@@ -20,10 +26,10 @@ class mid_beat_en_test extends reg_base_test;
 		
 		wait_for_reset_release();
 		
-		// write_register
-		
 		seq = mid_beat_en_seq::type_id::create("seq");
 		seq.start(env.m_a_agent.sequencer);
+		
+		repeat (8) @(negedge vif.HCLK);
 		
 		phase.drop_objection(this);
 	

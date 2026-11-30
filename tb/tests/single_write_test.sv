@@ -27,6 +27,7 @@ class single_write_test extends uvm_test;
             seq = single_write_seq::type_id::create("seq");
             seq.start(env.m_a_agent.sequencer);
         end
+        
         phase.drop_objection(this);
 	endtask
 	
