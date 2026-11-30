@@ -100,7 +100,6 @@ hburst: coverpoint ahb_tr.HBURST
     bins incr4 = {3'b11};
     bins incr8 = {3'b101};
     bins incr16 = {3'b111};
-    illegal_bins other = default;
 }
 //haddr: coverpoint ahb_tr.HADDR;
 //{

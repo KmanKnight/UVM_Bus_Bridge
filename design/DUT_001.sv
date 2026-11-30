@@ -354,7 +354,7 @@ module ahb_apb_bridge(
         if (!HRESETn)
             wait_count <= 5'd0;          
         
-        else if(soft_reset || !ctrl_reg[7] || timeout_hit || (state != APB_ACCESS) || PREADY)
+        else if(soft_reset || !ctrl_reg[7] /*|| timeout_hit || (state != APB_ACCESS) || PREADY*/)
             wait_count <= 5'd0;
         
         else if (!timeout_hit)
