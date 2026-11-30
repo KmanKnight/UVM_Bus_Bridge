@@ -1,5 +1,5 @@
 // XTP 22
-class stall_transfer_seq extends uvm_sequence #(ahb_seq_item);
+class stall_transfer_seq extends base_sequence;
 
     `uvm_object_utils(stall_transfer_seq)
     
@@ -34,6 +34,7 @@ class stall_transfer_seq extends uvm_sequence #(ahb_seq_item);
                 tr.HTRANS = 2'b11; // seq
         
             finish_item(tr);
+			idle_item();
         
         end 
     
