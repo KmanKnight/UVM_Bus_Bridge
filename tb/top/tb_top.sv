@@ -85,8 +85,7 @@ module top;
 //        run_test("single_write_test"); //PASSED
         
             //Library Test
-            run_test("lib_test");
-        
+//            run_test("lib_test");        
         // Luther Tests
 //        run_test("soft_reset_test"); // MUTATION 3, SOFT_RESET never leaves idle
 //        run_test("stall_transfer_test"); // PASSED
@@ -96,7 +95,7 @@ module top;
 //        run_test("write_read_read_stall_test"); // FAILED, test appears null when running
 //        run_test("mid_beat_en_test"); // FAILED, test appears to not clear enable CTRL[0] must also end in finished transfer to display UVM report
           
-        
+        run_test();
         
     end
     

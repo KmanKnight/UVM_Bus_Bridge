@@ -105,11 +105,12 @@ class bridge_reference_model extends uvm_component;
     
     if (!tr.HRESETn)begin
         predict_reset(tr);
+        ral_model.CTRL.reset();
         return;
     end
     
     if (reg_vif.CTRL[1])begin
-        ral_model.CTRL.predict(1'b1);
+//        ral_model.CTRL.predict(1'b1);
         predict_reset(tr);
         return;
     end
@@ -137,12 +138,17 @@ class bridge_reference_model extends uvm_component;
             exp_ahb = ahb_seq_item::type_id::create("exp_ahb");
         if(exp_apb == null)
             exp_apb = apb_seq_item::type_id::create("exp_apb");
-
     
-        ral_model.reset();
+        ral_model.STATUS.reset();
+        ral_model.ERROR_INFO.reset();
+        ral_model.ERROR_ADDR.reset();
+        
         current_state = FSM_IDLE;
         beat = 4'b0;
         cycle = 6'b0;
+        
+        if( stored_apb != null)
+            stored_apb = null;
         
         if(exp_apb != null)begin
         exp_apb.sel = 0;
@@ -191,11 +197,11 @@ class bridge_reference_model extends uvm_component;
 		              exp_apb.addr = tr.HADDR;
                       exp_apb.write = tr.HWRITE;
                       
-                      if(exp_apb.write)begin
+//                      if(exp_apb.write)begin
         //              if(tr.HWRITE)begin
                         exp_apb.wdata = tr.HWDATA;
 //                        `uvm_info("ENTERED HWRITE", $sformatf("expected wdata:%h actual wdata:%h",exp_apb.wdata, tr.HWDATA), UVM_LOW)
-                      end
+//                      end
 		              
 		              current_state = FSM_SETUP;
 		              
@@ -276,6 +282,8 @@ class bridge_reference_model extends uvm_component;
                     end
                     if(exp_ahb.HADDR < 32'hF00 && !exp_apb.write)
                         exp_ahb.HRDATA = stored_apb.rdata;
+                    else
+                        exp_ahb.HRDATA = 0;
                     
                     if(beat <= 4'b111)
                         beat = beat + 1;
@@ -301,6 +309,8 @@ class bridge_reference_model extends uvm_component;
                     
                     apb_expected_out.write(exp_apb);
                     ahb_expected_out.write(exp_ahb);
+                    
+                    stored_apb = null;
                     
                 end
                 else begin
@@ -339,6 +349,8 @@ class bridge_reference_model extends uvm_component;
                         
                         apb_expected_out.write(exp_apb);
                         ahb_expected_out.write(exp_ahb);
+                        
+                        stored_apb = null;
                         
                     end
                     else begin
@@ -392,7 +404,7 @@ class bridge_reference_model extends uvm_component;
 		          if (!tr.HWRITE)
                       exp_ahb.HRDATA = ral_model.CTRL.get_mirrored_value();
 		          else if (tr.HWRITE)begin		          
-                      void'(ral_model.CTRL.predict(tr.HWDATA, -1, UVM_PREDICT_WRITE));
+                      void'(ral_model.CTRL.predict((tr.HWDATA & 32'hF9), -1, UVM_PREDICT_WRITE));
 		          end
 		      end
 			  

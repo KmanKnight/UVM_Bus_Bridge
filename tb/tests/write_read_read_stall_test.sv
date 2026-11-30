@@ -26,9 +26,14 @@ class write_read_read_stall_test extends reg_base_test;
 	task run_phase(uvm_phase phase);
 	
 		write_read_read_stall_seq seq;
+		reset_seq reset;
 		
 		phase.raise_objection(this);
 		
+		reset = reset_seq::type_id::create("seq");
+        reset.start(env.m_a_agent.sequencer);
+		
+		repeat(100) begin
 		fork
 		  begin
 		      wait_for_reset_release();
@@ -45,7 +50,8 @@ class write_read_read_stall_test extends reg_base_test;
 		  end
 		  
 		join_any
-		disable fork;  
+		disable fork;
+		endmodule  
 		
 		phase.drop_objection(this);
 	

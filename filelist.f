@@ -5,7 +5,7 @@
 ./tb/env/env_pkg.sv
 ./tb/tests/test_pkg.sv
 
-./design/DUT_001.sv
+./design/DUT_001_1.sv
 
 ./tb/assertions/assertions.sv
 ./tb/agents/ahb/ahb_if.sv
