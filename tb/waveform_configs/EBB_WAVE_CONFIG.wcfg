@@ -20,12 +20,12 @@
    </db_ref_list>
    <zoom_setting>
       <ZoomStartTime time="0.000 ns"></ZoomStartTime>
-      <ZoomEndTime time="152.935 ns"></ZoomEndTime>
-      <Cursor1Time time="108,595.000 ns"></Cursor1Time>
+      <ZoomEndTime time="817.503 ns"></ZoomEndTime>
+      <Cursor1Time time="2,015.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="197"></NameColumnWidth>
-      <ValueColumnWidth column_width="68"></ValueColumnWidth>
+      <ValueColumnWidth column_width="64"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="4" />
    <wave_markers>
@@ -208,41 +208,21 @@
          <obj_property name="ElementShortName">HRESETn</obj_property>
          <obj_property name="ObjectShortName">HRESETn</obj_property>
       </wvobject>
-      <wvobject fp_name="/top/dut/status_value[4]" type="logic">
-         <obj_property name="ElementShortName">[4]</obj_property>
-         <obj_property name="ObjectShortName">[4]</obj_property>
-      </wvobject>
       <wvobject fp_name="/top/dut/addr_err" type="logic">
          <obj_property name="ElementShortName">addr_err</obj_property>
          <obj_property name="ObjectShortName">addr_err</obj_property>
       </wvobject>
-      <wvobject fp_name="/top/dut/ctrl_reg[1]" type="logic">
-         <obj_property name="ElementShortName">[1]</obj_property>
-         <obj_property name="ObjectShortName">[1]</obj_property>
+      <wvobject fp_name="/top/dut/ctrl_reg" type="array">
+         <obj_property name="ElementShortName">ctrl_reg[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ctrl_reg[31:0]</obj_property>
       </wvobject>
-      <wvobject fp_name="/top/dut/ctrl_reg[0]" type="logic">
-         <obj_property name="ElementShortName">[0]</obj_property>
-         <obj_property name="ObjectShortName">[0]</obj_property>
+      <wvobject fp_name="/top/dut/error_addr_reg" type="array">
+         <obj_property name="ElementShortName">error_addr_reg[31:0]</obj_property>
+         <obj_property name="ObjectShortName">error_addr_reg[31:0]</obj_property>
       </wvobject>
-      <wvobject fp_name="/top/dut/status_value[1]" type="logic">
-         <obj_property name="ElementShortName">[1]</obj_property>
-         <obj_property name="ObjectShortName">[1]</obj_property>
-      </wvobject>
-      <wvobject fp_name="/top/dut/status_value[0]" type="logic">
-         <obj_property name="ElementShortName">[0]</obj_property>
-         <obj_property name="ObjectShortName">[0]</obj_property>
-      </wvobject>
-      <wvobject fp_name="/top/dut/ctrl_reg[7]" type="logic">
-         <obj_property name="ElementShortName">[7]</obj_property>
-         <obj_property name="ObjectShortName">[7]</obj_property>
-      </wvobject>
-      <wvobject fp_name="/top/dut/ctrl_reg[3]" type="logic">
-         <obj_property name="ElementShortName">[3]</obj_property>
-         <obj_property name="ObjectShortName">[3]</obj_property>
-      </wvobject>
-      <wvobject fp_name="/top/dut/status_value[7]" type="logic">
-         <obj_property name="ElementShortName">[7]</obj_property>
-         <obj_property name="ObjectShortName">[7]</obj_property>
+      <wvobject fp_name="/top/dut/error_info_reg" type="array">
+         <obj_property name="ElementShortName">error_info_reg[31:0]</obj_property>
+         <obj_property name="ObjectShortName">error_info_reg[31:0]</obj_property>
       </wvobject>
    </wvobject>
 </wave_config>

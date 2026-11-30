@@ -51,7 +51,7 @@ class write_read_read_stall_test extends reg_base_test;
 		  
 		join_any
 		disable fork;
-		endmodule  
+		end
 		
 		phase.drop_objection(this);
 	

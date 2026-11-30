@@ -25,6 +25,7 @@ class multi_reset_test extends uvm_test;
         
 		repeat(100) begin
 			seq = reset_seq::type_id::create("seq");
+//			if (seq) seq.req.CURRENT_TEST = 27;
 			seq.start(env.m_a_agent.sequencer);
 		end
         phase.drop_objection(this);
