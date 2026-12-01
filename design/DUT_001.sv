@@ -113,7 +113,7 @@ module ahb_apb_bridge(
     // Bridge Register
     //////////////////////////////////////////////////////////
     logic [31:0] ctrl_reg,error_addr_reg,error_info_reg;
-    assign timeout_last = {ctrl_reg[6:4],2'b11};
+    assign timeout_last = {ctrl_reg[6:4],2'b01};
     assign timeout_hit = (state == APB_ACCESS) && ctrl_reg[7] && !PREADY && (wait_count == timeout_last);
     //Sticky Flags
     logic err_int, timeout_err, target_err, addr_err;
@@ -354,7 +354,7 @@ module ahb_apb_bridge(
         if (!HRESETn)
             wait_count <= 5'd0;          
         
-        else if(soft_reset || !ctrl_reg[7] || timeout_hit || (state != APB_ACCESS) || PREADY)
+        else if(soft_reset || !ctrl_reg[7] /*|| timeout_hit || (state != APB_ACCESS) || PREADY*/)
             wait_count <= 5'd0;
         
         else if (!timeout_hit)

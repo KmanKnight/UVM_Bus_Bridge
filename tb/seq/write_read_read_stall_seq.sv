@@ -46,7 +46,9 @@ class write_read_read_stall_seq extends uvm_sequence #(ahb_seq_item);
 		  
 		  finish_item(req);
 		
-		end
+		`uvm_info("XTP_LINK", "XTP_LINK: write_read_read_stall", UVM_NONE)
+		
+		tr = ahb_seq_item::type_id::create("tr");
 		
 		// idle
 		req = ahb_seq_item::type_id::create("idle_req");

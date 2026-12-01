@@ -69,6 +69,11 @@ module top;
     assign reg_if.ERROR_ADDR = ahb_apb_bridge.error_addr_reg;
     assign reg_if.ERROR_INFO = ahb_apb_bridge.error_info_reg;
     
+    //added signals
+    assign reg_if.fsm_state = ahb_apb_bridge.state;
+    assign reg_if.cycle_count = ahb_apb_bridge.wait_count;
+    assign reg_if.beat_count = ahb_apb_bridge.beat_count;
+    
     initial begin
         uvm_config_db#(virtual ahb_if)::set(null, "*", "ahb_vif", ahb_vif);
         uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);

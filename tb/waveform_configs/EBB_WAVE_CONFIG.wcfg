@@ -32,6 +32,9 @@
       <marker time="1745000" label="" />
       <marker time="1415000" label="" />
       <marker time="5735000" label="" />
+      <marker time="2520245000" label="" />
+      <marker time="695000" label="" />
+      <marker time="2445875000" label="" />
    </wave_markers>
    <wvobject fp_name="/top/ahb_vif/CURRENT_TEST" type="array">
       <obj_property name="ElementShortName">CURRENT_TEST[5:0]</obj_property>
