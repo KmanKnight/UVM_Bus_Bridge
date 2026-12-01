@@ -88,7 +88,7 @@ module top;
 //        run_test("address_error_test"); //PASSED 
 //        run_test("mid_reset_test"); // FAILED, POTENTIAL MUTATION WHEN READING AFTER RESET
 //        run_test("multi_reset_test"); //PASSED
-//        run_test("multi_transfer_test"); //PASSED
+        run_test("multi_transfer_test"); //PASSED
 //        run_test("register_transfer_test"); // PASSED
 //        run_test("single_read_test"); //PASSED
 //        run_test("single_write_test"); //PASSED
@@ -97,7 +97,7 @@ module top;
 //            run_test("lib_test");        
         // Luther Tests
 //        run_test("soft_reset_test"); // MUTATION 3, SOFT_RESET never leaves idle
-        run_test("stall_transfer_test"); // PASSED
+//        run_test("stall_transfer_test"); // PASSED
 //        run_test("target_error_init_test"); // FAILED, doesn't seem to flag the PSLVERR flag
 //        run_test("timeout_error_init_test"); // cannot run
 //        run_test("timeout_stall_test"); // PASSED, only when CTRL[7] == 0, might need to be added

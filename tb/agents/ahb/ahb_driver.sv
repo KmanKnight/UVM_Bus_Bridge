@@ -4,6 +4,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 	
 	virtual ahb_if vif;
 	uvm_event T_DONE;
+	bit multi_trans;
 	
 	function new(string name = "ahb_driver", uvm_component parent = null);
 		super.new(name,parent);
@@ -20,9 +21,10 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 //		reset_dut();
 		forever begin
 		  @(posedge vif.HCLK);
-		  if (vif.HREADY_OUT /*&& !vif.HRESP*/) begin
+		  if (vif.HREADY_OUT && !vif.HRESP) begin
 		  seq_item_port.try_next_item(req);
 		  	if (req) begin
+		  	    multi_trans = req.multi_trans;
 				drive_transfer(req);
 				if (req.is_mid_reset) mid_reset();
 				wait_for_hready();
@@ -30,7 +32,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 				seq_item_port.item_done();
 				T_DONE.trigger();
 			end
-	      end else drive_idle();
+	      end else if(!multi_trans || vif.HRESP) drive_idle();
 	   end
 	endtask
 	
