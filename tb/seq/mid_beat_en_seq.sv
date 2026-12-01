@@ -1,67 +1,94 @@
-// XTP-41
+// XTP 41
+class mid_beat_en_seq extends uvm_sequence #(ahb_seq_item);
 
-class mid_beat_en_seq extends base_seq;
-	
-	int NUM_TESTS = 1;
-	
-	int hburst_num;
-	int rand_count;
-	int write_cntl;
-	int num_items;
-	
-//	int hburst_quant[bit[2:0]];
-//	hburst_quant[3'b000] = 1;
-//	hburst_quant[3'b011] = 4;
-//	hburst_quant[3'b101] = 8;
-//	hburst_quant[3'b111] = 16;
-	
-	
 	`uvm_object_utils(mid_beat_en_seq)
-    
-    function new(string name = "mid_beat_en_seq");
+	
+	function new(string name = "mid_beat_en_seq");
 		super.new(name);
 	endfunction
 	
 	task body();
-	
-	   `uvm_info("XTP_LINK", "XTP_LINK: mid_beat_en", UVM_NONE)
-	
-		repeat (NUM_TESTS) begin
-			req = ahb_seq_item::type_id::create("req");
-			start_item(req);
-			if(!req.randomize() with {HADDR < 32'hEFF; })
-				`uvm_error("BODY", "Randomization failed")
-			req.HRESETn				<= 1;
-			write_cntl				<= req.HWRITE;
-			req.HTRANS 				<= 2'b10; //NONSEQ
-			req.HSIZE  				<= 3'b010; //Word
-			hburst_num				<= req.HBURST;
-			rand_count       	    <= req.rand_inc_count;
-			req.CURRENT_TEST 		<= 15;
-			finish_item(req);
-			
-			case (hburst_num)
-			     3'b000: num_items = 0;
-			     3'b001: num_items = rand_count;
-			     3'b011: num_items = 4;
-			     3'b101: num_items = 8;
-			     3'b111: num_items = 16;
-			     default: num_items = 0;
-			endcase
-			
-			repeat(num_items) begin 
-				req = ahb_seq_item::type_id::create("req");
-				start_item(req);
-				if(!req.randomize() with {HADDR < 32'hEFF; })
-					`uvm_error("BODY", "Randomization failed")
-				req.HRESETn		<= 1;
-				req.HWRITE		<= write_cntl;
-				req.HTRANS		<= 2'b11;
-				req.HSIZE		<= 3'b010;
-				req.HBURST		<= hburst_num;
-				finish_item(req);						
-			end
+		bit [31:0] first_addr;
+		
+		// enable the bridge
+		req = ahb_seq_item::type_id::create("enable_req");
+		
+		start_item(req);
+		
+		req.HRESETn = 1;
+		req.HWRITE = 1;
+		req.HADDR = 32'h0000_0F00;
+		req.HWDATA = 32'h0000_0071;
+		req.HTRANS = 2'b10; // NONSEQ
+		req.HSIZE = 3'b010; // WORD
+		req.HBURST = 3'b000; // SINGLE
+		req.CURRENT_TEST = 41;
+		
+		finish_item(req);
+		
+		// first peripheral beat
+		req = ahb_seq_item::type_id::create("first_beat");
+		
+		start_item(req);
+		
+		if(!req.randomize() with {HADDR < 32'hEFC; HWRITE == 1'b1;}) begin 
+		  `uvm_error("XTP41", "First beat randomization fail")
 		end
+		
+		first_addr = req.HADDR;
+		
+		req.HRESETn = 1;
+		req.HTRANS = 2'b10; // NONSEQ
+		req.HSIZE = 3'b010; // WORD
+		req.HBURST = 3'b001; // INCR
+		req.CURRENT_TEST = 41;
+		
+		finish_item(req);
+		
+		// clear enable
+		start_item(req);
+		
+		req.HRESETn = 1;
+		req.HWRITE = 1;
+		req.HADDR = 32'h0000_0F00;
+		req.HWDATA = 32'h0000_0070;
+		req.HTRANS = 2'b10; // NONSEQ
+		req.HSIZE = 3'b010; // WORD
+		req.HBURST = 3'b000; // SINGLE
+		req.CURRENT_TEST = 41;
+		
+		finish_item(req);
+		
+		// attempt the following beat
+		req = ahb_seq_item::type_id::create("second_beat");
+		
+		start_item(req);
+		
+		req.HRESETn = 1;
+		req.HWRITE = 1;
+		req.HADDR = first_addr + 32'd4;
+		req.HWDATA = 32'h6767_6767;
+		req.HTRANS = 2'b11; // SEQ
+		req.HSIZE = 3'b010; // WORD
+		req.HBURST = 3'b001; // INCR
+		req.CURRENT_TEST = 41;
+		
+		finish_item(req);
+		
+		// bus idle
+		start_item(req);
+		
+		req.HRESETn = 1;
+		req.HWRITE = 0;
+		req.HADDR = 0;
+		req.HWDATA = 0;
+		req.HTRANS = 2'b00; // IDLE
+		req.HSIZE = 3'b010;
+		req.HBURST = 3'b000;
+		req.CURRENT_TEST = 41;
+		
+		finish_item(req);
+		
 	endtask
-endclass
 
+endclass

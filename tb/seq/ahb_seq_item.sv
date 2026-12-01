@@ -45,7 +45,7 @@ class ahb_seq_item extends uvm_sequence_item;
 	
 	constraint c_align 			{ HADDR[1:0] == 0; } // Forces address to be multiples of 4
 	constraint c_hburst_valid 	{ HBURST inside {3'b001, 3'b011, 3'b101, 3'b111}; } // Forces HBURST to be one of the valid encodings
-	constraint c_rand_inc_valid { rand_inc_count > 0; rand_inc_count < 21} //Makes rand inc count more than 0.
+	constraint c_rand_inc_valid { rand_inc_count > 0; rand_inc_count < 21;} //Makes rand inc count more than 0.
 	//constraint c_valid { HADDR < 'h800; }
 	
 endclass

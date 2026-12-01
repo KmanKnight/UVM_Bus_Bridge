@@ -29,7 +29,7 @@ class mid_beat_en_test extends reg_base_test;
         reset.start(env.m_a_agent.sequencer);
 		
 		repeat(100) begin
-		wait_for_reset_release();
+		//wait_for_reset_release();
 		
 		seq = mid_beat_en_seq::type_id::create("seq");
 		seq.start(env.m_a_agent.sequencer);

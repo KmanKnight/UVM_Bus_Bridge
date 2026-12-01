@@ -12,7 +12,7 @@ class mid_reset_seq extends base_seq;
 	
 	task body();
 	       
-	    `uvm_info("XTP_LINK", "XTP_LINK: reset_mid_transfer", UVM_NONE)
+	    `uvm_info("XTP_LINK", "XTP_LINK: reset_mid_transfer", UVM_FULL)
 	
 		repeat (NUM_TESTS) begin
 			norm_item();

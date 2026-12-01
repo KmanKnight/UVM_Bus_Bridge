@@ -46,9 +46,7 @@ class write_read_read_stall_seq extends uvm_sequence #(ahb_seq_item);
 		  
 		  finish_item(req);
 		
-		`uvm_info("XTP_LINK", "XTP_LINK: write_read_read_stall", UVM_NONE)
-		
-		tr = ahb_seq_item::type_id::create("tr");
+		end
 		
 		// idle
 		req = ahb_seq_item::type_id::create("idle_req");
@@ -60,7 +58,6 @@ class write_read_read_stall_seq extends uvm_sequence #(ahb_seq_item);
 		req.HADDR = 0;
         req.HWDATA = 0;
         req.HTRANS = 2'b00;
-        req.HSIZE = 3'b010;
         req.HBURST = 3'b000;
         req.CURRENT_TEST = 42;
         		

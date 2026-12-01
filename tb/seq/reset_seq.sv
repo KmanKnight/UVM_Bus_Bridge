@@ -8,7 +8,7 @@ class reset_seq extends base_seq;
 	
 	task body();
 	
-	    `uvm_info("XTP_LINK", "XTP_LINK: init_reset", UVM_NONE)
+	    `uvm_info("XTP_LINK", "XTP_LINK: init_reset", UVM_FULL)
 	
 		req = ahb_seq_item::type_id::create("req");
 		start_item(req);
