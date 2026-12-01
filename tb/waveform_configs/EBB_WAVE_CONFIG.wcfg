@@ -19,28 +19,23 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="19,211.469 ns"></ZoomStartTime>
-      <ZoomEndTime time="20,223.707 ns"></ZoomEndTime>
-      <Cursor1Time time="20,055.000 ns"></Cursor1Time>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="54.654 ns"></ZoomEndTime>
+      <Cursor1Time time="75.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="134"></NameColumnWidth>
-      <ValueColumnWidth column_width="72"></ValueColumnWidth>
+      <NameColumnWidth column_width="196"></NameColumnWidth>
+      <ValueColumnWidth column_width="61"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="4" />
+   <WVObjectSize size="7" />
    <wave_markers>
-      <marker time="2175006" label="" />
-      <marker time="2165000" label="" />
-      <marker time="2185000" label="" />
-      <marker time="2195000" label="" />
-      <marker time="145000" label="" />
-      <marker time="8085000" label="" />
-      <marker time="8075000" label="" />
+      <marker time="1745000" label="" />
+      <marker time="1415000" label="" />
+      <marker time="5735000" label="" />
+      <marker time="2520245000" label="" />
+      <marker time="695000" label="" />
+      <marker time="2445875000" label="" />
    </wave_markers>
-   <wvobject fp_name="/top/clk" type="logic">
-      <obj_property name="ElementShortName">clk</obj_property>
-      <obj_property name="ObjectShortName">clk</obj_property>
-   </wvobject>
    <wvobject fp_name="/top/ahb_vif/CURRENT_TEST" type="array">
       <obj_property name="ElementShortName">CURRENT_TEST[5:0]</obj_property>
       <obj_property name="ObjectShortName">CURRENT_TEST[5:0]</obj_property>
@@ -167,6 +162,10 @@
          <obj_property name="label">OUT</obj_property>
          <obj_property name="DisplayName">label</obj_property>
       </wvobject>
+      <wvobject fp_name="/top/apb_vif/PCLK" type="logic">
+         <obj_property name="ElementShortName">PCLK</obj_property>
+         <obj_property name="ObjectShortName">PCLK</obj_property>
+      </wvobject>
       <wvobject fp_name="/top/dut/PREADY" type="logic">
          <obj_property name="ElementShortName">PREADY</obj_property>
          <obj_property name="ObjectShortName">PREADY</obj_property>
@@ -208,6 +207,34 @@
          <obj_property name="ElementShortName">write_reg</obj_property>
          <obj_property name="ObjectShortName">write_reg</obj_property>
       </wvobject>
+      <wvobject fp_name="/top/dut/HRESETn" type="logic">
+         <obj_property name="ElementShortName">HRESETn</obj_property>
+         <obj_property name="ObjectShortName">HRESETn</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/addr_err" type="logic">
+         <obj_property name="ElementShortName">addr_err</obj_property>
+         <obj_property name="ObjectShortName">addr_err</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/ctrl_reg" type="array">
+         <obj_property name="ElementShortName">ctrl_reg[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ctrl_reg[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/status_value" type="array">
+         <obj_property name="ElementShortName">status_value[31:0]</obj_property>
+         <obj_property name="ObjectShortName">status_value[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/error_addr_reg" type="array">
+         <obj_property name="ElementShortName">error_addr_reg[31:0]</obj_property>
+         <obj_property name="ObjectShortName">error_addr_reg[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/error_info_reg" type="array">
+         <obj_property name="ElementShortName">error_info_reg[31:0]</obj_property>
+         <obj_property name="ObjectShortName">error_info_reg[31:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider674">
+      <obj_property name="label">RAL</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
    </wvobject>
    <wvobject fp_name="/top/reg_if/CTRL" type="array">
       <obj_property name="ElementShortName">CTRL[31:0]</obj_property>
@@ -216,13 +243,5 @@
    <wvobject fp_name="/top/reg_if/STATUS" type="array">
       <obj_property name="ElementShortName">STATUS[31:0]</obj_property>
       <obj_property name="ObjectShortName">STATUS[31:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/top/reg_if/ERROR_ADDR" type="array">
-      <obj_property name="ElementShortName">ERROR_ADDR[31:0]</obj_property>
-      <obj_property name="ObjectShortName">ERROR_ADDR[31:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/top/reg_if/ERROR_INFO" type="array">
-      <obj_property name="ElementShortName">ERROR_INFO[31:0]</obj_property>
-      <obj_property name="ObjectShortName">ERROR_INFO[31:0]</obj_property>
    </wvobject>
 </wave_config>

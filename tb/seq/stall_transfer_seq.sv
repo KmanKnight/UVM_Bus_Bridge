@@ -1,5 +1,5 @@
 // XTP 22
-class stall_transfer_seq extends base_sequence;
+class stall_transfer_seq extends base_seq;
 
     `uvm_object_utils(stall_transfer_seq)
     
@@ -34,7 +34,7 @@ class stall_transfer_seq extends base_sequence;
                 tr.HTRANS = 2'b11; // seq
         
             finish_item(tr);
-			idle_item();
+            if (beat == 3) idle_item();
         
         end 
     

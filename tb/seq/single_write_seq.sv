@@ -9,6 +9,9 @@ class single_write_seq extends base_seq;
 	endfunction
 	
 	task body();
+	
+	   `uvm_info("XTP_LINK", "XTP_LINK: single_write", UVM_FULL)
+	
 		repeat (NUM_TESTS) begin
 			req = ahb_seq_item::type_id::create("req");
 			start_item(req);

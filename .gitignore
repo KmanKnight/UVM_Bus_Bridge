@@ -1,6 +1,8 @@
 logs/
 xsim.dir/
-
+sim_out/
+xsim.dir/
+*.dmp
 *.log
 *.jou
 *.pb

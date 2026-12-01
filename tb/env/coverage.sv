@@ -12,7 +12,8 @@
 // 
 // Dependencies: ahb_monitor.sv, apb_monitor.sv, reg_if.sv, bridge_env.sv
 // 
-// Revision: 1.2 - Added bins and cross coverage
+// Revision: 2.0 - Fixed timing errors, added covergroups for crosses and individual ahb, apb, and register combinations
+// Revision 1.2 - Added bins and cross coverage
 // Revision 1.1 - Added coverpoints from ahb, apb, and the reg_if 
 // Revison 1.0 - Model created and ahb and apb signals added
 // 
@@ -41,7 +42,13 @@ function new(string name, uvm_component parent);
 		ahb_fifo = new("ahb_fifo", this);
 		apb_fifo = new("apb_fifo", this);
 		
-		bridge_cg = new();
+		ahb_cg = new();
+		apb_cg = new();
+		reg_cg = new();
+		
+		ahb_reg_cross_cg = new();
+		apb_reg_cross_cg = new();
+//		connectivity_cross_cg = new();
 		
 endfunction
 
@@ -55,11 +62,12 @@ function void build_phase(uvm_phase phase);
 
 endfunction
 
-covergroup bridge_cg;
 
 /////////////////////////////////////////////////////////
-// AHB Coverpoints
+// AHB Covergroup
 /////////////////////////////////////////////////////////
+
+covergroup ahb_cg;
 
 hresetn: coverpoint ahb_tr.HRESETn
 {
@@ -92,7 +100,6 @@ hburst: coverpoint ahb_tr.HBURST
     bins incr4 = {3'b11};
     bins incr8 = {3'b101};
     bins incr16 = {3'b111};
-    illegal_bins other = default;
 }
 //haddr: coverpoint ahb_tr.HADDR;
 //{
@@ -123,14 +130,30 @@ hready_out: coverpoint ahb_tr.HREADY_OUT
     bins not_ready = {0};
 }
 
+// Cross coverage
+
+cross_transfer_size: cross htrans, hsize;
+
+cross_burst_size: cross hburst, hsize;
+
+cross_ahb_response: cross htrans, hresp
+{
+    illegal_bins idle_error = 
+        binsof(htrans.idle) && binsof(hresp.error);
+}
+
+endgroup;
+
 //paddr: coverpoint apb_tr.addr;
 //{
 //    bins valid_addr[] = {apb_tr.addr[1:0] == 0};
 //}
 
 ///////////////////////////////////////////////////////////////////
-//APB Coverpoints
+//APB Covergroup
 ///////////////////////////////////////////////////////////////////
+
+covergroup apb_cg();
 
 pwrite: coverpoint apb_tr.write
 {
@@ -141,19 +164,30 @@ pwrite: coverpoint apb_tr.write
 //prdata: coverpoint apb_tr.rdata;
 pslverr: coverpoint apb_tr.slverr
 {
-    bins error = {1};
+    illegal_bins error = {1};
     bins no_error = {0};
 }
 psel: coverpoint apb_tr.sel
 {
     bins selected = {1};
-    bins unselected = {0};
+    illegal_bins unselected = {0};
 }
 penable: coverpoint apb_tr.enable
 {
     bins enabled = {1};
-    bins disabled = {0};
+    illegal_bins disabled = {0};
 }
+
+// Cross coverage
+cross_apb_psel_penable: cross psel, penable;
+
+endgroup;
+
+/////////////////////////////////////////////////////////
+//Register Covergroup
+/////////////////////////////////////////////////////////
+
+covergroup reg_cg;
 
 /////////////////////////////////////////////////////////
 //CTRL Coverpoints
@@ -283,41 +317,136 @@ error_info_reserved_high: coverpoint reg_vif.ERROR_INFO[31:8]
     illegal_bins set = default;
 }
 
-////////////////////////////////////////////////////////////////////////
-// Cross Coverage
-////////////////////////////////////////////////////////////////////////
-
-cross_ahb_apb_write: cross hwrite, pwrite;
-
-cross_transfer_size: cross htrans, hsize;
-
-cross_burst_size: cross hburst, hsize;
-
-cross_ahb_response: cross htrans, hresp;
-
-cross_apb_phase: cross psel, penable;
-
-cross_en_write: cross ctrl_en, hwrite;
-
-cross_en_psel: cross ctrl_en, psel;
+// Cross coverage
 
 cross_timeout: cross ctrl_timeout_en, status_timeout_err;
 
-cross_target_err: cross pslverr, status_pslverr;
-
-cross_addr_err: cross hresp, status_addr_err;
-
 cross_interrupt: cross ctrl_err_int_en, status_err_int;
 
-endgroup
+cross_busy_ready: cross status_ready, status_busy
+{
+    illegal_bins both_high = 
+        binsof(status_ready.ready) && binsof(status_busy.busy);
+    illegal_bins both_low = 
+        binsof(status_ready.not_ready) && binsof(status_busy.not_busy);
+}
+
+endgroup;
+
+////////////////////////////////////////////////////////////////////////
+// Cross Covergroups
+////////////////////////////////////////////////////////////////////////
+
+covergroup ahb_reg_cross_cg with function sample(
+    bit enable, 
+    bit hwrite,
+    bit hresp,
+    bit addr_err,
+    bit reset,
+    bit status_ready
+);
+    
+    cp_enable: coverpoint enable;
+    cp_hwrite: coverpoint hwrite;
+    cp_hresp: coverpoint hresp;
+    cp_addr_err: coverpoint addr_err;
+    cp_reset: coverpoint reset;
+    cp_status_ready: coverpoint status_ready;
+    
+    cross_en_write: cross cp_enable, cp_hwrite;
+    cross_addr_err: cross cp_hresp, cp_addr_err;
+    cross_reset_ready: cross cp_reset, cp_status_ready;
+
+endgroup;
+
+covergroup apb_reg_cross_cg with function sample(
+    bit enable,
+    bit psel,
+    bit pslverr,
+    bit reg_pslverr
+);
+
+    cp_enable: coverpoint enable
+    {
+        bins enabled = {1};
+        illegal_bins disabled = {0};
+    }
+    cp_psel: coverpoint psel
+    {
+        bins selected = {1};
+        illegal_bins unselected = {0};
+    }
+    cp_pslverr: coverpoint pslverr
+    {
+        illegal_bins error = {1};
+        bins no_error = {0};
+    }
+    cp_reg_pslverr: coverpoint reg_pslverr;
+    
+    cross_en_psel: cross cp_enable, cp_psel;
+    cross_pslverr: cross cp_pslverr, cp_reg_pslverr;
+
+endgroup;
+
+//covergroup connectivity_cross_cg with function sample();
+
+//endgroup;
+
+//cross_ahb_apb_write: cross hwrite, pwrite;
 
 task run_phase(uvm_phase phase);
-    forever begin
-        ahb_fifo.get(ahb_tr);
-        apb_fifo.get(apb_tr);
+//    forever begin
+//        ahb_fifo.get(ahb_tr);
+//        apb_fifo.get(apb_tr);
         
-        bridge_cg.sample();
-    end
+//        bridge_cg.sample();
+//    end
+
+    fork
+
+        forever begin
+            // AHB coverage
+            ahb_fifo.get(ahb_tr);
+            ahb_cg.sample();
+            
+            // Register AHB cross coverage
+            ahb_reg_cross_cg.sample(
+                reg_vif.CTRL[0],
+                ahb_tr.HWRITE,
+                ahb_tr.HRESP,
+                reg_vif.STATUS[4],
+                ahb_tr.HRESETn,
+                reg_vif.STATUS[1]
+            );
+            
+        end
+
+        
+        forever begin
+            // APB coverage
+            apb_fifo.get(apb_tr);
+            apb_cg.sample();
+            
+            // Register APB cross coverage
+                apb_reg_cross_cg.sample(
+                    reg_vif.CTRL[0],
+                    apb_tr.sel,
+                    apb_tr.slverr,
+                    reg_vif.STATUS[5]
+                );
+            
+        end
+        
+        
+        forever begin
+            @(negedge reg_vif.clk);
+            // Register coverage
+            reg_cg.sample();
+        end
+
+    join
+
+    
 endtask
 
 

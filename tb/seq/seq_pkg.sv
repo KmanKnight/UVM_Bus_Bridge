@@ -15,12 +15,13 @@ package seq_pkg;
 	`include "address_error_seq.sv"
 	`include "multi_transfer_seq.sv"
 	`include "mid_reset_seq.sv"
+	`include "mid_beat_en_seq.sv"
 	`include "soft_reset_seq.sv"
+//    `include "C:/Users/stega/ral_implementation_dev/ral_implementation_dev.srcs/sources_1/new/soft_reset_seq.sv"
 	`include "stall_transfer_seq.sv"
 	`include "target_error_init_seq.sv"
-	`include "timeout_stall_seq.sv"
 	`include "timeout_error_init_seq.sv"
-	`include "mid_beat_en_seq.sv"
+	`include "timeout_stall_seq.sv"
 	`include "write_read_read_stall_seq.sv"
 
 	

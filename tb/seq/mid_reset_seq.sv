@@ -2,7 +2,7 @@
 
 class mid_reset_seq extends base_seq;
 	
-	int NUM_TESTS = 1;
+	int NUM_TESTS = 50;
 	`uvm_object_utils(mid_reset_seq)
 //	this.new("single_write_seq");
     
@@ -11,6 +11,9 @@ class mid_reset_seq extends base_seq;
 	endfunction
 	
 	task body();
+	       
+	    `uvm_info("XTP_LINK", "XTP_LINK: reset_mid_transfer", UVM_FULL)
+	
 		repeat (NUM_TESTS) begin
 			norm_item();
 			norm_item();

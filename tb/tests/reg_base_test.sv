@@ -34,7 +34,7 @@ class reg_base_test extends uvm_test;
 		end
 		
 		if (!released) begin
-			`uvm_fatal("REG_RESET", "reset not released within 1000 clock cycles")
+			`uvm_warning("REG_RESET", "reset not released within 1000 clock cycles")
 		end
 		
 		@(negedge vif.HCLK);

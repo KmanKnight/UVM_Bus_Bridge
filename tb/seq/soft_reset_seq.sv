@@ -22,6 +22,7 @@ class soft_reset_seq extends uvm_sequence #(ahb_seq_item);
         tr.HWRITE = 1'b1;
         tr.HADDR = 32'h00001000; // invalid address since the valid range is up to 0x0000_0FFF
         tr.HWDATA = 32'hA5A5A5A5;
+        tr.CURRENT_TEST = 8;
         
         finish_item(tr);
         

@@ -26,6 +26,8 @@ module top;
     import test_pkg::*;
     
     
+    bit SHUFFLE_EN = 1;
+    
     bit clk;
     always #5 clk = ~clk;
     
@@ -67,28 +69,51 @@ module top;
     assign reg_if.ERROR_ADDR = ahb_apb_bridge.error_addr_reg;
     assign reg_if.ERROR_INFO = ahb_apb_bridge.error_info_reg;
     
+    //added signals
+    assign reg_if.fsm_state = ahb_apb_bridge.state;
+    assign reg_if.cycle_count = ahb_apb_bridge.wait_count;
+    assign reg_if.beat_count = ahb_apb_bridge.beat_count;
+    
     initial begin
         uvm_config_db#(virtual ahb_if)::set(null, "*", "ahb_vif", ahb_vif);
         uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);
         uvm_config_db#(virtual bridge_reg_if)::set(null, "*", "reg_vif", reg_if);
-   //     run_test("reg_reset_test");
-      run_test("mid_beat_en_test");
- //         run_test("lib_test");
-//           run_test("soft_reset_test");      
-//            run_test("target_error_init_test");
- //            run_test("stall_transfer_test");   
-//              run_test("register_transfer_test");   
- //                   run_test("timeout_stall_test");   
-    //            run_test("write_read_read_stall_test");
+        uvm_config_db#(bit)::set(null, "*", "shuffle_en", SHUFFLE_EN); 
+        
+//////////////////////////////////////
+//  set_property -name {xsim.simulate.xsim.more_options} -value {-sv_seed 685249580} -objects [get_filesets sim_1]
+//////////////////////////////////////
+
+        //Karsten Tests
+//        run_test("address_error_test"); //PASSED 
+//        run_test("mid_reset_test"); // FAILED, POTENTIAL MUTATION WHEN READING AFTER RESET
+//        run_test("multi_reset_test"); //PASSED
+//        run_test("multi_transfer_test"); //PASSED
+//        run_test("register_transfer_test"); // PASSED
+//        run_test("single_read_test"); //PASSED
+//        run_test("single_write_test"); //PASSED
+        
+            //Library Test
+//            run_test("lib_test");        
+        // Luther Tests
+//        run_test("soft_reset_test"); // MUTATION 3, SOFT_RESET never leaves idle
+        run_test("stall_transfer_test"); // PASSED
+//        run_test("target_error_init_test"); // FAILED, doesn't seem to flag the PSLVERR flag
+//        run_test("timeout_error_init_test"); // cannot run
+//        run_test("timeout_stall_test"); // PASSED, only when CTRL[7] == 0, might need to be added
+//        run_test("write_read_read_stall_test"); // FAILED, test appears null when running
+//        run_test("mid_beat_en_test"); // FAILED, test appears to not clear enable CTRL[0] must also end in finished transfer to display UVM report
+          
+//        run_test();
         
     end
     
-  //      bind top assertions sva_checker
-   //     (
-   //        .ahb(ahb_vif),
-   //        .apb(apb_vif),
-   //        .ral(reg_if)
-    //    );
+        bind top assertions sva_checker
+        (
+           .ahb(ahb_vif),
+           .apb(apb_vif),
+           .ral(reg_if)
+        );
         
 
 endmodule

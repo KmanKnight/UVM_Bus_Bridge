@@ -22,16 +22,22 @@ class stall_transfer_test extends reg_base_test;
     task run_phase(uvm_phase phase);
     
         stall_transfer_seq seq;
+        reset_seq reset;
+		
+		phase.raise_objection(this);
+		
+		reset = reset_seq::type_id::create("seq");
+        reset.start(env.m_a_agent.sequencer);
         
-        phase.raise_objection(this);
+        repeat(100) begin
         
-        wait_for_reset_release();
+        //wait_for_reset_release();
         
         write_register(env.reg_model.CTRL, 32'h00000071);
         
         seq = stall_transfer_seq::type_id::create("seq");
         seq.start(env.m_a_agent.sequencer);
-    
+        end
         phase.drop_objection(this);
     
     endtask  

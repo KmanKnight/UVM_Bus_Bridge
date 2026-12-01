@@ -22,18 +22,21 @@ class timeout_stall_test extends reg_base_test;
     task run_phase(uvm_phase phase);
         
         timeout_stall_seq seq;
-        
-        phase.raise_objection(this);
-        
+        reset_seq reset;
+		
+		phase.raise_objection(this);
+		
+		reset = reset_seq::type_id::create("seq");
+        reset.start(env.m_a_agent.sequencer);
         wait_for_reset_release();
+        
+        repeat(100) begin
         
         write_register(env.reg_model.CTRL, 32'h00000071);
         
         seq = timeout_stall_seq::type_id::create("seq");
         seq.start(env.m_a_agent.sequencer);
-        
-        repeat (100) @(negedge vif.HCLK);
-            
+        end
         phase.drop_objection(this);
         
     endtask

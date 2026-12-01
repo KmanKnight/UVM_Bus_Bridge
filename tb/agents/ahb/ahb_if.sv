@@ -14,6 +14,7 @@ interface ahb_if (input logic HCLK);
     typedef enum logic[5:0]{
         INIT_RESET_TEST             = 0,
         REGISTER_TRANSFER_TEST      = 7,
+        SOFT_RESET_TEST             = 8,
         SINGLE_WRITE_TEST           = 12,
         SINGLE_READ_TEST            = 13,
         MULTI_TRANS_TEST            = 15,
@@ -38,8 +39,13 @@ interface ahb_if (input logic HCLK);
 		input HREADY_OUT, HRESP, HRDATA;
 	endclocking
 	
+	clocking monitor_cb @(posedge HCLK);
+		default input #1step;
+		input HCLK, HRESETn, HWRITE, HSEL, HREADY_IN, HTRANS, HSIZE, HBURST, HADDR, HWDATA, HREADY_OUT, HRESP, HRDATA;
+	endclocking 
+	
 	//Defines pin directions for later modules/classes
 	modport DRIVER (clocking cb, output HRESETn);
-	modport MONITOR (input HCLK, HRESETn, HWRITE, HSEL, HREADY_IN, HTRANS, HSIZE, HBURST, HADDR, HWDATA, HREADY_OUT, HRESP, HRDATA);
+	modport MONITOR (clocking monitor_cb);
 
 endinterface

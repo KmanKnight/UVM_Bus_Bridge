@@ -21,16 +21,21 @@ class mid_beat_en_test extends reg_base_test;
 	task run_phase(uvm_phase phase);
 	
 		mid_beat_en_seq seq;
+		reset_seq reset;
 		
 		phase.raise_objection(this);
 		
-		wait_for_reset_release();
+		reset = reset_seq::type_id::create("seq");
+        reset.start(env.m_a_agent.sequencer);
+		
+		repeat(100) begin
+		//wait_for_reset_release();
 		
 		seq = mid_beat_en_seq::type_id::create("seq");
 		seq.start(env.m_a_agent.sequencer);
 		
 		repeat (8) @(negedge vif.HCLK);
-		
+		end
 		phase.drop_objection(this);
 	
 	endtask

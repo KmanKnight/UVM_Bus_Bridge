@@ -16,12 +16,17 @@ class single_read_test extends uvm_test;
 	
 	task run_phase(uvm_phase phase);
         single_read_seq seq;
+        reset_seq reset;
+		
+		phase.raise_objection(this);
+		
+		reset = reset_seq::type_id::create("seq");
+        reset.start(env.m_a_agent.sequencer);
         
-        phase.raise_objection(this);
-        
+        repeat(100) begin
         seq = single_read_seq::type_id::create("seq");
         seq.start(env.m_a_agent.sequencer);
-        
+        end
         phase.drop_objection(this);
 	endtask
 	

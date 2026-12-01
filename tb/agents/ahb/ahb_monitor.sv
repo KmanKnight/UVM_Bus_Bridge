@@ -21,15 +21,15 @@ class ahb_monitor extends uvm_monitor;
 	task run_phase(uvm_phase phase);
 	ahb_seq_item tr;
 		forever begin
-			@(posedge vif.HCLK);
-			wait_for_transfer_complete();
+			@(vif.monitor_cb);
+//			wait_for_transfer_complete();
 			tr = ahb_seq_item::type_id::create("tr");
 			capture_pins(tr);
-          
+            
 			ap.write(tr);
 		end
 	endtask
-	
+
 	task wait_for_transfer_complete();
 	    T_DONE = uvm_event_pool::get_global("T_DONE");
 		T_DONE.wait_trigger; //Waits for driver to call .trigger
