@@ -24,6 +24,7 @@ interface ahb_if (input logic HCLK);
         TARGET_ERROR_INIT_TEST      = 33,
         TIMEOUT_ERROR_INIT_TEST     = 34,
         TIMEOUT_STALL_TEST          = 39,
+        WRITE_READ_READ_STALL_TEST  = 42,
         NONE                        = 6'b111111
     } TEST_T;
 
@@ -36,8 +37,13 @@ interface ahb_if (input logic HCLK);
 		input HREADY_OUT, HRESP, HRDATA;
 	endclocking
 	
+	clocking monitor_cb @(posedge HCLK);
+		default input #1step;
+		input HCLK, HRESETn, HWRITE, HSEL, HREADY_IN, HTRANS, HSIZE, HBURST, HADDR, HWDATA, HREADY_OUT, HRESP, HRDATA;
+	endclocking 
+	
 	//Defines pin directions for later modules/classes
 	modport DRIVER (clocking cb, output HRESETn);
-	modport MONITOR (input HCLK, HRESETn, HWRITE, HSEL, HREADY_IN, HTRANS, HSIZE, HBURST, HADDR, HWDATA, HREADY_OUT, HRESP, HRDATA);
+	modport MONITOR (clocking monitor_cb);
 
 endinterface

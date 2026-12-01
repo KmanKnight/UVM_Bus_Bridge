@@ -19,13 +19,13 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="2,445,839.100 ns"></ZoomStartTime>
-      <ZoomEndTime time="2,445,897.501 ns"></ZoomEndTime>
-      <Cursor1Time time="2,445,875.000 ns"></Cursor1Time>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="817.503 ns"></ZoomEndTime>
+      <Cursor1Time time="2,015.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="172"></NameColumnWidth>
-      <ValueColumnWidth column_width="72"></ValueColumnWidth>
+      <NameColumnWidth column_width="197"></NameColumnWidth>
+      <ValueColumnWidth column_width="64"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="4" />
    <wave_markers>
@@ -162,6 +162,10 @@
          <obj_property name="label">OUT</obj_property>
          <obj_property name="DisplayName">label</obj_property>
       </wvobject>
+      <wvobject fp_name="/top/apb_vif/PCLK" type="logic">
+         <obj_property name="ElementShortName">PCLK</obj_property>
+         <obj_property name="ObjectShortName">PCLK</obj_property>
+      </wvobject>
       <wvobject fp_name="/top/dut/PREADY" type="logic">
          <obj_property name="ElementShortName">PREADY</obj_property>
          <obj_property name="ObjectShortName">PREADY</obj_property>
@@ -207,9 +211,21 @@
          <obj_property name="ElementShortName">HRESETn</obj_property>
          <obj_property name="ObjectShortName">HRESETn</obj_property>
       </wvobject>
+      <wvobject fp_name="/top/dut/addr_err" type="logic">
+         <obj_property name="ElementShortName">addr_err</obj_property>
+         <obj_property name="ObjectShortName">addr_err</obj_property>
+      </wvobject>
       <wvobject fp_name="/top/dut/ctrl_reg" type="array">
          <obj_property name="ElementShortName">ctrl_reg[31:0]</obj_property>
          <obj_property name="ObjectShortName">ctrl_reg[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/error_addr_reg" type="array">
+         <obj_property name="ElementShortName">error_addr_reg[31:0]</obj_property>
+         <obj_property name="ObjectShortName">error_addr_reg[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/error_info_reg" type="array">
+         <obj_property name="ElementShortName">error_info_reg[31:0]</obj_property>
+         <obj_property name="ObjectShortName">error_info_reg[31:0]</obj_property>
       </wvobject>
    </wvobject>
 </wave_config>

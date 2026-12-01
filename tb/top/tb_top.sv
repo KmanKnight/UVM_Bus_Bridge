@@ -26,6 +26,8 @@ module top;
     import test_pkg::*;
     
     
+    bit SHUFFLE_EN = 1;
+    
     bit clk;
     always #5 clk = ~clk;
     
@@ -76,29 +78,29 @@ module top;
         uvm_config_db#(virtual ahb_if)::set(null, "*", "ahb_vif", ahb_vif);
         uvm_config_db#(virtual apb_if)::set(null, "*", "apb_vif", apb_vif);
         uvm_config_db#(virtual bridge_reg_if)::set(null, "*", "reg_vif", reg_if);
+        uvm_config_db#(bit)::set(null, "*", "shuffle_en", SHUFFLE_EN); 
         
         //Karsten Tests
-//        run_test("address_error_test"); //PASSED 
-//        run_test("mid_reset_test"); // FAILED, POTENTIAL MUTATION WHEN READING AFTER RESET
-//        run_test("multi_reset_test"); //PASSED
-//        run_test("multi_transfer_test"); //PASSED
-//        run_test("register_transfer_test"); // PASSED
-//        run_test("single_read_test"); //PASSED
-//        run_test("single_write_test"); //PASSED
+        run_test("address_error_test"); //PASSED 
+        run_test("mid_reset_test"); // FAILED, POTENTIAL MUTATION WHEN READING AFTER RESET
+        run_test("multi_reset_test"); //PASSED
+        run_test("multi_transfer_test"); //PASSED
+        run_test("register_transfer_test"); // PASSED
+        run_test("single_read_test"); //PASSED
+        run_test("single_write_test"); //PASSED
         
             //Library Test
-            run_test("lib_test");
-        
+//            run_test("lib_test");        
         // Luther Tests
-//        run_test("soft_reset_test"); // MUTATION 3, SOFT_RESET never leaves idle
-//        run_test("stall_transfer_test"); // PASSED
-//        run_test("target_error_init_test; // FAILED, doesn't seem to flag the PSLVERR flag
-//        run_test("timeout_error_init_test"); // cannot run
-//        run_test("timeout_stall_test"); // PASSED, only when CTRL[7] == 0, might need to be added
-//        run_test("write_read_read_stall_test"); // FAILED, test appears null when running
-//        run_test("mid_beat_en_test"); // FAILED, test appears to not clear enable CTRL[0] must also end in finished transfer to display UVM report
+        run_test("soft_reset_test"); // MUTATION 3, SOFT_RESET never leaves idle
+        run_test("stall_transfer_test"); // PASSED
+        run_test("target_error_init_test"); // FAILED, doesn't seem to flag the PSLVERR flag
+        run_test("timeout_error_init_test"); // cannot run
+        run_test("timeout_stall_test"); // PASSED, only when CTRL[7] == 0, might need to be added
+        run_test("write_read_read_stall_test"); // FAILED, test appears null when running
+        run_test("mid_beat_en_test"); // FAILED, test appears to not clear enable CTRL[0] must also end in finished transfer to display UVM report
           
-        
+//        run_test();
         
     end
     
