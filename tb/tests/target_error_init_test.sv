@@ -26,17 +26,49 @@ class target_error_init_test extends reg_base_test;
 		
 		phase.raise_objection(this);
 		
-		reset = reset_seq::type_id::create("seq");
+		reset = reset_seq::type_id::create("initial_reset");
         reset.start(env.m_a_agent.sequencer);
         
         repeat(5000) begin
-//        wait_for_reset_release();
         
-        write_register(env.reg_model.CTRL, 32'h00000079); // ENABLE = 1, ERR_INT_EN = 1, TIMEOUT_EN = 0
+            write_register(env.reg_model.CTRL, 32'h00000079); // ENABLE = 1, ERR_INT_EN = 1, TIMEOUT_EN = 0
+            
+            // write error
+            seq = target_error_init_seq::type_id::create("write_error");
+            seq.transfer_addr = 32'h0000_0100;
+            seq.transfer_write = 1'b1;
+            seq.start(env.m_a_agent.sequencer);
+            
+            repeat (10) @(negedge vif.HCLK);
+            
+            seq = target_error_init_seq::type_id::create("read_error");
+            seq.transfer_addr = 32'h0000_0104;
+            seq.transfer_write = 1'b0;
+            seq.start(env.m_a_agent.sequencer);
+            
+            repeat (10) @(negedge vif.HCLK);
+            
+            // set sof reset
+            write_register(env.reg_model.CTRL, 32'h0000007B);
+            
+            repeat (10) @(negedge vif.HCLK);
+            
+            // generate another error
+            write_register(env.reg_model.CTRL, 32'h00000079);
+            
+            seq = target_error_init_seq::type_id::create("before_hard_reset");
+            seq.transfer_addr = 32'h0000_0108;
+            seq.transfer_write = 1'b1;
+            seq.start(env.m_a_agent.sequencer);
+                    
+            repeat (10) @(negedge vif.HCLK);
+            
+            // hard reset
+            reset = reset_seq::type_id::create("final_reset");
+            reset.start(env.m_a_agent.sequencer);
         
-        seq = target_error_init_seq::type_id::create("seq");
-        seq.start(env.m_a_agent.sequencer);
         end
+        
         phase.drop_objection(this);
     
     endtask

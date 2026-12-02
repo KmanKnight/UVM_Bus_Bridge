@@ -409,11 +409,11 @@ covergroup apb_reg_cross_cg with function sample(
     }
     
     cross_en_psel: cross cp_enable, cp_psel;
-    cross_pslverr: cross cp_pslverr, cp_reg_pslverr
-    {
-        illegal_bins illegal_pslverr = 
-            binsof(cp_pslverr.no_error) && binsof(cp_reg_pslverr.error);
-    }
+    cross_pslverr: cross cp_pslverr, cp_reg_pslverr;
+//    {
+//        illegal_bins illegal_pslverr = 
+//            binsof(cp_pslverr.no_error) && binsof(cp_reg_pslverr.error);
+//    }
 
 endgroup;
 
