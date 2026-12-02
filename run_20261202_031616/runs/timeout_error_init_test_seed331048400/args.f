@@ -1,0 +1,3 @@
+-testplusarg UVM_TESTNAME=timeout_error_init_test
+--sv_seed 331048400
+--log sim.log

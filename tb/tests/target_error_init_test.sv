@@ -29,7 +29,7 @@ class target_error_init_test extends reg_base_test;
 		reset = reset_seq::type_id::create("seq");
         reset.start(env.m_a_agent.sequencer);
         
-        repeat(100) begin
+        repeat(5000) begin
 //        wait_for_reset_release();
         
         write_register(env.reg_model.CTRL, 32'h00000079); // ENABLE = 1, ERR_INT_EN = 1, TIMEOUT_EN = 0

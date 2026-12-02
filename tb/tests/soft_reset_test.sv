@@ -20,7 +20,7 @@ class soft_reset_test extends reg_base_test;
 		reset = reset_seq::type_id::create("seq");
         reset.start(env.m_a_agent.sequencer);
         
-        repeat(100) begin
+        repeat(5000) begin
         fork
         
             begin

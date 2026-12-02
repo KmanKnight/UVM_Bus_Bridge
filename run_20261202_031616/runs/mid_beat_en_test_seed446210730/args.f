@@ -1,0 +1,3 @@
+-testplusarg UVM_TESTNAME=mid_beat_en_test
+--sv_seed 446210730
+--log sim.log
