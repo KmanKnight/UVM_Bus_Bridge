@@ -8,6 +8,8 @@ class apb_responder extends uvm_component;
 	
 	int wait_states_min = 0, wait_states_max = 0;
 	bit inject_pslverr = 0;
+	int stall_read_number = 0;
+	int read_count = 0;
 	int temp_mem = 0;
 	
 	// memory
@@ -29,6 +31,7 @@ class apb_responder extends uvm_component;
 		void'(uvm_config_db#(int)::get(this,"","wait_states_min",wait_states_min));
 		void'(uvm_config_db#(int)::get(this,"","wait_states_max",wait_states_max));
 		void'(uvm_config_db#(bit)::get(this,"","inject_pslverr",inject_pslverr));
+		void'(uvm_config_db#(int)::get(this,"","stall_read_number",stall_read_number));
 		
 		if(wait_states_min < 0 || wait_states_max < wait_states_min) begin
 			`uvm_fatal("APB CONFIG", "wait_states_max < wait_states_min")
@@ -63,6 +66,7 @@ class apb_responder extends uvm_component;
 				pending = 0;
 				ready_driven = 0;
 				waits_remaining = 0;
+				read_count = 0;
 				// mem.delete();
 				
                 vif.responder_cb.PREADY <= 1'b0;
@@ -83,7 +87,21 @@ class apb_responder extends uvm_component;
 			// Setup
 			else if (vif.responder_cb.PSEL === 1'b1 && vif.responder_cb.PENABLE === 1'b0) begin
 				
-				waits_remaining = $urandom_range(wait_states_max, wait_states_min);
+				if (vif.responder_cb.PWRITE === 1'b0) begin
+				    read_count++;
+				end 
+				
+				if (stall_read_number == 0) begin
+				    waits_remaining = $urandom_range(wait_states_max, wait_states_min);
+				end
+				
+				else if (vif.responder_cb.PWRITE === 1'b0 && read_count == stall_read_number) begin
+				    waits_remaining = $urandom_range(wait_states_max, wait_states_min);
+				end 
+				
+				else begin
+				    waits_remaining = 0;
+			    end
 				
 				pending = 1;
 				
@@ -139,21 +157,6 @@ class apb_responder extends uvm_component;
 				end
 				
 			end
-			
-            // --Ks
-            // else if (vif.responder_cb.PSEL && vif.responder_cb.PENABLE) begin
-            //    if (cont) begin
-            //        vif.responder_cb.PREADY <= 1'b1;
-            //        vif.responder_cb.PSLVERR <= 0;
-            //        cont = 0;
-            //    end else begin
-            //        cont = 1;
-            //        if (vif.responder_cb.PWRITE) begin
-            //            temp_mem <= vif.responder_cb.PWDATA;
-            //        end
-            //    end
-            // end
-            // --Ks END
 			
             else begin
                 vif.responder_cb.PREADY <= 1'b0;

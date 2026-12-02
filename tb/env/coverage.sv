@@ -202,7 +202,7 @@ ctrl_en: coverpoint reg_vif.CTRL[0]
 ctrl_soft_rst: coverpoint reg_vif.CTRL[1]
 {
     bins soft_reset_high = {1};
-    bins soft_reset_low = {0};
+    illegal_bins soft_reset_low = {0};
 }
 
 ctrl_reserved_mid: coverpoint reg_vif.CTRL[2]
@@ -309,7 +309,7 @@ error_info_reserved3: coverpoint reg_vif.ERROR_INFO[3]
 }
 error_info_beat: coverpoint reg_vif.ERROR_INFO[7:4]
 {
-    bins beat[] = {[0:4]};
+    bins beat[] = {[0:15]};
 }
 error_info_reserved_high: coverpoint reg_vif.ERROR_INFO[31:8]
 {

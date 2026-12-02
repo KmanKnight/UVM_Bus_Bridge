@@ -1,5 +1,5 @@
 // XTP 22
-class stall_transfer_seq extends base_sequence;
+class stall_transfer_seq extends base_seq;
 
     `uvm_object_utils(stall_transfer_seq)
     

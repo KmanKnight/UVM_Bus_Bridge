@@ -19,12 +19,12 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="2,445,839.100 ns"></ZoomStartTime>
-      <ZoomEndTime time="2,445,897.501 ns"></ZoomEndTime>
-      <Cursor1Time time="2,445,875.000 ns"></Cursor1Time>
+      <ZoomStartTime time="518,928.979 ns"></ZoomStartTime>
+      <ZoomEndTime time="519,055.107 ns"></ZoomEndTime>
+      <Cursor1Time time="518,675.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="172"></NameColumnWidth>
+      <NameColumnWidth column_width="162"></NameColumnWidth>
       <ValueColumnWidth column_width="72"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="4" />
@@ -35,6 +35,7 @@
       <marker time="2520245000" label="" />
       <marker time="695000" label="" />
       <marker time="2445875000" label="" />
+      <marker time="480905000" label="" />
    </wave_markers>
    <wvobject fp_name="/top/ahb_vif/CURRENT_TEST" type="array">
       <obj_property name="ElementShortName">CURRENT_TEST[5:0]</obj_property>
@@ -210,6 +211,18 @@
       <wvobject fp_name="/top/dut/ctrl_reg" type="array">
          <obj_property name="ElementShortName">ctrl_reg[31:0]</obj_property>
          <obj_property name="ObjectShortName">ctrl_reg[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/timeout_err" type="logic">
+         <obj_property name="ElementShortName">timeout_err</obj_property>
+         <obj_property name="ObjectShortName">timeout_err</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/target_err" type="logic">
+         <obj_property name="ElementShortName">target_err</obj_property>
+         <obj_property name="ObjectShortName">target_err</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/addr_err" type="logic">
+         <obj_property name="ElementShortName">addr_err</obj_property>
+         <obj_property name="ObjectShortName">addr_err</obj_property>
       </wvobject>
    </wvobject>
 </wave_config>

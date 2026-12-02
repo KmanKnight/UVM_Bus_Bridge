@@ -1,50 +1,50 @@
 XTP regression summary
-Run date: Sun Nov 29 16:42:52 -0600 2026
-Seed 1: launch=1 errors=10720 fatals=0 | C:/Users/stega/ral_implementation_dev/ral_implementation_dev.sim/sim_1/behav/xsim/simulate.log
+Run date: Wed Dec 02 09:39:26 -0600 2026
+Seed 1: launch=1 errors=197 fatals=0 | C:/Users/stega/ral_implementation_dev/ral_implementation_dev.sim/sim_1/behav/xsim/simulate.log
 
 Link | State
-init_reset | Passed
-assert_data_path | Passed
-assert_write_to_error | Passed
-assert_write_to_status | Passed
-assert_write_to_status | Passed
-assert_soft_rst_write_cycle | Passed
-register_transfer | Passed
-soft_reset | Passed
-assert_busy_ready_behavior | Passed
-assert_ctrl_ro | Passed
+init_reset | Closed
+assert_data_path | Closed
+assert_write_to_error | Closed
+assert_write_to_status | Closed
+assert_write_to_status | Closed
+assert_soft_rst_write_cycle | Closed
+register_transfer | Closed
+soft_reset | Closed
+assert_busy_ready_behavior | Closed
+assert_ctrl_ro | Closed
 soft_reset_mid_transfer | Not Run
-single_write | Passed
-single_read | Passed
-assert_steady_capture | Passed
-back_to_back_transfer | Passed
-assert_seq_after_err | Passed
-assert_htrans_state_order | Failed
-assert_htrans_beat_order | Passed
-assert_psel_pen_behavior | Passed
-assert_stall_transfer | Passed
-assert_pen_lags_penable | Passed
-stall_transfer | Passed
-assert_to_setup | Passed
-assert_n_ctrlen_behavior | Passed
-assert_hresp_lags_hreadyout | Passed
-assert_hard_reset | Passed
+single_write | Closed
+single_read | Closed
+assert_steady_capture | Closed
+back_to_back_transfer | Not Run
+assert_seq_after_err | Closed
+assert_htrans_state_order | Closed
+assert_htrans_beat_order | Closed
+assert_psel_pen_behavior | Closed
+assert_stall_transfer | Closed
+assert_pen_lags_penable | Closed
+stall_transfer | Not Run
+assert_to_setup | Closed
+assert_n_ctrlen_behavior | Closed
+assert_hresp_lags_hreadyout | Closed
+assert_hard_reset | Closed
 multiple_resets | Not Run
-reset_mid_transfer | Passed
-assert_err_source_detected | Passed
-assert_err_int_en_behavior | Passed
-assert_err_capture_timing | Passed
-address_error_init | Passed
-target_error_init | Passed
-timeout_error_init | Passed
-assert_n_error_behavior | Passed
-assert_timeout_behavior | Passed
-assert_error_overwrite | Passed
-assert_apb_addr_err_behavior | Passed
-timeout_stall | Passed
-assert_beat_limit | Passed
+reset_mid_transfer | Not Run
+assert_err_source_detected | Closed
+assert_err_int_en_behavior | Closed
+assert_err_capture_timing | Closed
+address_error_init | Closed
+target_error_init | Not Run
+timeout_error_init | Not Run
+assert_n_error_behavior | Closed
+assert_timeout_behavior | Closed
+assert_error_overwrite | Closed
+assert_apb_addr_err_behavior | Failed
+timeout_stall | Not Run
+assert_beat_limit | Closed
 mid_beat_en | Not Run
 write_read_read_stall | Not Run
 
-Passed=37 Failed=1 Not-Run=4
+Closed=31 Failed=1 Not-Run=10
 NOTE: Assertion PASS means no reported failure in a completed clean run; not proof that its antecedent fired.

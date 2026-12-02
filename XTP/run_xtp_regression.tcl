@@ -255,12 +255,12 @@ proc xtp::link_status {link runs} {
 
     # Assertions: no matching failure in completed run
     if {[info exists sva_id($k)]} {
-        return "Passed"
+        return "Closed"
     }
 
     # Sequences: require completion marker
     if {$observed} {
-        return "Passed"
+        return "Closed"
     }
 
     return "Not Run"
@@ -362,18 +362,18 @@ proc xtp::main {} {
         # Read only Link; preserve all other fields' literal content.
         set link [decode_cell [lindex $cells $linkidx]]
         set state [link_status $link $runs]
-        if {$state eq "Passed"} {incr passed} elseif {$state eq "Failed"} {incr failed} else {incr notrun}
+        if {$state eq "Closed"} {incr passed} elseif {$state eq "Failed"} {incr failed} else {incr notrun}
         lset cells $stateidx [encode_cell $state]
         lappend output_lines "[join $cells ,]$ending"
         append detail "$link | $state\n"
     }
     spit $output_csv [join $output_lines "\n"]
-    append detail "\nPassed=$passed Failed=$failed Not-Run=$notrun\n"
+    append detail "\nClosed=$passed Failed=$failed Not-Run=$notrun\n"
     append detail "NOTE: Assertion PASS means no reported failure in a completed clean run; not proof that its antecedent fired.\n"
     spit $summary_file $detail
     puts "XTP output: $output_csv"
     puts "Summary: $summary_file"
-    puts "Passed=$passed Failed=$failed Not-Run=$notrun"
+    puts "Closed=$passed Failed=$failed Not-Run=$notrun"
 }
 
 xtp::main

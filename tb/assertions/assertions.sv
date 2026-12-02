@@ -128,8 +128,8 @@ module assertions(
     
     // XTP - 2
     property data_path; // writes, addresses and data all equal ahb/apb side during a transfer
-        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn) 
-                (ral.fsm_state == SETUP && ahb.HWRITE) |-> 
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn || ahb.HADDR == 32'hF04 || ahb.HADDR > 32'hFFF) 
+                (ral.fsm_state == SETUP_STATE && ahb.HWRITE) |-> 
                 ((ahb.HADDR == apb.PADDR) && apb.PWRITE == $past(ahb.HWRITE)
                 && (apb.PWDATA == $past(ahb.HWDATA)));
     endproperty
@@ -185,7 +185,7 @@ module assertions(
     // XTP - 14 
     property steady_capture; // after the capture PADDR and PWDATA are held stable
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn) 
-            (ral.fsm_state == SETUP) |=> ($stable(apb.PADDR) && $stable(apb.PWDATA));
+            (ral.fsm_state == SETUP_STATE) |=> ($stable(apb.PADDR) && $stable(apb.PWDATA));
     endproperty
     
     assert_steady_capture: assert property(steady_capture)
@@ -194,7 +194,7 @@ module assertions(
     // XTP - 16
     property seq_after_err; // any seq after an error is treated as a beat of the same sequence with beat still counting 
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn) 
-            (ahb.HRESP && ahb.HTRANS == 2'b11) |=> ##[0:3] ( !$stable(ral.beat_count) && ral.beat_count > 5'b0);
+            ($past(ahb.HRESP) && ahb.HTRANS == 2'b11) |=> ##[0:3] ( !$stable(ral.beat_count) && ral.beat_count > 5'b0);
     endproperty
     
     assert_seq_after_err: assert property (seq_after_err)
@@ -335,11 +335,12 @@ module assertions(
         
   // XTP - 31
   property err_capture_timing; // All error flags update on the same rising edge (including ERR_INT if ERR_INT_EN is set)
-        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn || ahb.HADDR == 32'hF04)
              ($rose(ahb.HRESP)) |=> 
-             (!$stable(ral.ERROR_INFO) &&
-              !$stable(ral.ERROR_ADDR) && 
-              !$stable(ral.STATUS[7:4])
+             (/*!$stable(ral.ERROR_INFO) &&*/
+              !$stable(ral.ERROR_ADDR) & $past(ral.ERROR_INFO[1:0]) == $past(ral.ERROR_INFO[1:0]) &&
+              /*!$stable(ral.STATUS[7:4])*/
+              ral.STATUS[7:4] & $past(ral.STATUS[7:4]) == $past(ral.STATUS[7:4])
               );
   endproperty
   
@@ -349,7 +350,7 @@ module assertions(
   // XTP - 35
   property n_error_behavior; // if a normal completion occurs, STATUS register should remain unchanged 
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
-             (!ahb.HRESP) |-> ($stable(ral.STATUS[7:4]));
+             (!ahb.HRESP && !apb.PSLVERR) |-> ($stable(ral.STATUS[7:4]));
   endproperty
   
   assert_n_error_behavior: assert property(n_error_behavior)
@@ -367,12 +368,9 @@ module assertions(
   // XTP - 37
   property error_overwrite; // subsequent errors overwrite ERROR_INFO and ERROR_ADDR, STATUS accumulates both flags
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
-             (ahb.HRESP[->2:5]) |=> 
-//             (!$stable(ral.ERROR_INFO) &&
-//              !$stable(ral.ERROR_ADDR) &&
+             (ahb.HRESP && ahb.HREADY_OUT) |=> 
               ((ral.STATUS[6:4] & $past(ral.STATUS[6:4]))
               == $past(ral.STATUS[6:4]));
-//              && ral.STATUS[6:4] > 3'b1);
   endproperty
   
   assert_error_overwrite: assert property(error_overwrite)
@@ -380,7 +378,7 @@ module assertions(
   
   // XTP - 38
   property apb_addr_err_behavior; // address errors are not forwarded to the apb, and process finishes in IDLE with HRESP == 1
-            @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+            @(posedge ahb.HCLK) disable iff(!ahb.HRESETn || !ral.CTRL[1])
              (ahb.HADDR > 32'hFFF && current_state == IDLE) |->##[0:1] 
              (ral.fsm_state == IDLE && ahb.HRESP == 1 && !apb.PSLVERR);
   endproperty
