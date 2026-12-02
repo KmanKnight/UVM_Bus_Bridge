@@ -27,6 +27,7 @@ class stall_transfer_seq extends base_seq;
             tr.HRESETn = 1'b1;
             tr.CURRENT_TEST = 22;
             tr.is_mid_reset = 1'b0;
+            tr.multi_trans = 1'b1;
             
             if (beat == 0)
                 tr.HTRANS = 2'b10; // nonseq
@@ -34,7 +35,7 @@ class stall_transfer_seq extends base_seq;
                 tr.HTRANS = 2'b11; // seq
         
             finish_item(tr);
-            if (beat == 3) idle_item();
+            // if (beat == 3) idle_item();
         
         end 
     
