@@ -319,9 +319,17 @@ error_info_reserved_high: coverpoint reg_vif.ERROR_INFO[31:8]
 
 // Cross coverage
 
-cross_timeout: cross ctrl_timeout_en, status_timeout_err;
+cross_timeout: cross ctrl_timeout_en, status_timeout_err
+{
+    illegal_bins err_disabled = 
+        binsof(ctrl_timeout_en.timeout_disabled) && binsof(status_timeout_err.timeout_err_set);
+}
 
-cross_interrupt: cross ctrl_err_int_en, status_err_int;
+cross_interrupt: cross ctrl_err_int_en, status_err_int
+{
+    illegal_bins int_err_disabled = 
+        binsof(ctrl_err_int_en.err_int_low) && binsof(status_err_int.err_int_set);
+}
 
 cross_busy_ready: cross status_ready, status_busy
 {
@@ -348,14 +356,27 @@ covergroup ahb_reg_cross_cg with function sample(
     
     cp_enable: coverpoint enable;
     cp_hwrite: coverpoint hwrite;
-    cp_hresp: coverpoint hresp;
-    cp_addr_err: coverpoint addr_err;
+    cp_hresp: coverpoint hresp
+    {
+        bins error = {1};
+        bins no_error = {0};
+    }
+    cp_addr_err: coverpoint addr_err
+    {
+        bins error = {1};
+        bins no_error = {0};
+    }
     cp_reset: coverpoint reset;
     cp_status_ready: coverpoint status_ready;
     
     cross_en_write: cross cp_enable, cp_hwrite;
-    cross_addr_err: cross cp_hresp, cp_addr_err;
+    cross_addr_err: cross cp_hresp, cp_addr_err{
+    illegal_bins illegal_hresp = 
+        binsof(cp_hresp.no_error) && binsof(cp_addr_err.error);
+    }
     cross_reset_ready: cross cp_reset, cp_status_ready;
+    
+    
 
 endgroup;
 
@@ -381,10 +402,18 @@ covergroup apb_reg_cross_cg with function sample(
         illegal_bins error = {1};
         bins no_error = {0};
     }
-    cp_reg_pslverr: coverpoint reg_pslverr;
+    cp_reg_pslverr: coverpoint reg_pslverr
+    {
+        illegal_bins error = {1};
+        bins no_error = {0};
+    }
     
     cross_en_psel: cross cp_enable, cp_psel;
-    cross_pslverr: cross cp_pslverr, cp_reg_pslverr;
+    cross_pslverr: cross cp_pslverr, cp_reg_pslverr
+    {
+        illegal_bins illegal_pslverr = 
+            binsof(cp_pslverr.no_error) && binsof(cp_reg_pslverr.error);
+    }
 
 endgroup;
 
