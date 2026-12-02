@@ -14,7 +14,7 @@ class ahb_seq_item extends uvm_sequence_item;
          bit        HREADY_IN;
          bit        HREADY_OUT;
 		 
-	rand bit [3:0]	rand_inc_count; //Used to create random item amounts for HB_INCR
+	rand bit [4:0]	rand_inc_count; //Used to create random item amounts for HB_INCR
          
          //ENUM
          bit [5:0]  CURRENT_TEST;

@@ -63,7 +63,8 @@ class multi_transfer_seq extends base_seq;
 				req.HBURST		<= hburst_num;
 				req.CURRENT_TEST 		<= 15;
 				req.multi_trans         <= 1;
-				finish_item(req);						
+				finish_item(req);
+				if (req.HRESP) break;		
 			end
 		end
 	endtask

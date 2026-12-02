@@ -28,7 +28,7 @@ class timeout_stall_test extends reg_base_test;
 		
 		reset = reset_seq::type_id::create("seq");
         reset.start(env.m_a_agent.sequencer);
-        wait_for_reset_release();
+//        wait_for_reset_release();
         
         repeat(100) begin
         

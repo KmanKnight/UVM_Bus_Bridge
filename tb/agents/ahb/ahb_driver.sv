@@ -25,14 +25,27 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 		  seq_item_port.try_next_item(req);
 		  	if (req) begin
 		  	    multi_trans = req.multi_trans;
-				drive_transfer(req);
-				if (req.is_mid_reset) mid_reset();
-				wait_for_hready();
-				req.HRDATA = vif.HRDATA;
+				
+				fork
+				    begin : drive_thread
+				        drive_transfer(req);
+				        if (req.is_mid_reset) mid_reset();
+				        wait_for_hready();
+				        req.HRDATA = vif.HRDATA;
+				        
+				    end
+				    begin : HRESP_checker_thread
+				        wait (vif.HRESP);
+				        req.HRESP = 1;
+				    end
+				join_any
+				disable fork;
+				
 				seq_item_port.item_done();
 				T_DONE.trigger();
 			end
-	      end else if(!multi_trans || vif.HRESP) drive_idle();
+	      end else if(vif.HREADY_OUT && vif.HRESP) clear_stickys();
+	      else if(!multi_trans || vif.HRESP) drive_idle();
 	   end
 	endtask
 	
@@ -68,6 +81,19 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 		vif.HADDR 		<= 8'h00000000;
 		vif.HWDATA 		<= 8'h00000000;
 		//vif.CURRENT_TEST<= 6'b111111;
+	endtask
+	
+	task clear_stickys();
+	   vif.HWRITE 		<= 1;
+		vif.HRESETn     <= 1;
+		vif.HSEL 		<= 1;
+		vif.HREADY_IN 	<= 1;
+		vif.HTRANS 		<= 2'b10; //IDLE
+		vif.HSIZE 		<= 3'b010;
+		vif.HBURST 		<= 3'b000;
+		vif.HADDR 		<= 32'h00000F04;
+		vif.HWDATA 		<= 32'h000000F0;
+		vif.CURRENT_TEST<= 6'b111110;
 	endtask
 	
 	task mid_reset();

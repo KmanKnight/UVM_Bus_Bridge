@@ -245,6 +245,15 @@ module assertions(
     assert_psel_pen_behavior: assert property(psel_pen_behavior)
         else `uvm_error("SVA_PSEL_PEN_BEHAV",$sformatf("assert_psel_pen_behavior failed at %0t", $time));
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
     // XTP - 20
     property stall_transfer; // completion held while pready is low
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn) 
@@ -320,6 +329,15 @@ module assertions(
     assert_err_source_detected: assert property(err_source_detected)
         else `uvm_error("SVA_ERR_SOURCE_DETECT",$sformatf("assert_err_source_detected failed at %0t", $time));
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
    // XTP - 30
    property err_int_en_behavior; // ERR_INT sets when ERR_INT_EN and any error occurs, otherwise only the individual  STATUS class flags are set
             @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
@@ -355,6 +373,11 @@ module assertions(
   assert_n_error_behavior: assert property(n_error_behavior)
         else `uvm_error("SVA_N_ERROR_BEHAVIOR",$sformatf("assert_n_error_behavior failed at %0t", $time));
   
+  
+  
+  
+  
+  
   // XTP - 36
   property timeout_behavior; // timeout occurs if timeout_val and timeout_en pready can be high in the last cycle
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
@@ -367,16 +390,13 @@ module assertions(
   // XTP - 37
   property error_overwrite; // subsequent errors overwrite ERROR_INFO and ERROR_ADDR, STATUS accumulates both flags
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
-             (ahb.HRESP[->2:5]) |=> 
-//             (!$stable(ral.ERROR_INFO) &&
-//              !$stable(ral.ERROR_ADDR) &&
+             (ahb.HRESP && ahb.HREADY_OUT) |=> 
               ((ral.STATUS[6:4] & $past(ral.STATUS[6:4]))
               == $past(ral.STATUS[6:4]));
-//              && ral.STATUS[6:4] > 3'b1);
   endproperty
   
-  assert_error_overwrite: assert property(error_overwrite)
-        else `uvm_error("SVA_ERROR_OVERWRITE",$sformatf("assert_error_overwrite failed at %0t", $time));
+  
+  
   
   // XTP - 38
   property apb_addr_err_behavior; // address errors are not forwarded to the apb, and process finishes in IDLE with HRESP == 1

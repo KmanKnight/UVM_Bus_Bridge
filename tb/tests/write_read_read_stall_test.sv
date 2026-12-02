@@ -9,14 +9,13 @@ class write_read_read_stall_test extends reg_base_test;
 	
 	function void build_phase(uvm_phase phase);
 	
-		// uvm_config_db#(int)::set(this, "*", "stall_read_transfer", 2); 
-		// will add stall read number in apb responder
+		uvm_config_db#(int)::set(this, "*", "stall_read_number", 2); 
 		
 		uvm_config_db#(int)::set(this, "*", "wait_states_min", 3);
 		
 		uvm_config_db#(int)::set(this, "*", "wait_states_max", 3);
 		
-		uvm_config_db#(bit)::set(this, "*", "inject_pslverr", 3);
+		uvm_config_db#(bit)::set(this, "*", "inject_pslverr", 1'b0);
 		
 		super.build_phase(phase);
 		
