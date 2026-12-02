@@ -29,6 +29,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 				fork
 				    begin : drive_thread
 				        drive_transfer(req);
+				        if (req.is_soft_reset_mid_transfer) soft_reset_mid_transfer();
 				        if (req.is_mid_reset) mid_reset();
 				        wait_for_hready();
 				        req.HRDATA = vif.HRDATA;
@@ -100,6 +101,23 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 		repeat(1) @(posedge vif.HCLK);
 		vif.HRESETn <= 0;
 	endtask
+	
+	// LS start
+	task soft_reset_mid_transfer();
+		repeat(2) @(posedge vif.HCLK);
+		@(negedge vif.HCLK);
+		
+		vif.HADDR <= 32'h0000_0F00; // CTRL REGISTER ADDRESS
+		vif.HWDATA <= 32'h0000_0073; // SET CTRL SOFT RESET BIT TO 1
+		vif.HWRITE <= 1; 
+		vif.HTRANS <= 2'b10;
+		vif.HSEL <= 1;
+		vif.HREADY_IN <= 1;
+		
+		@(posedge vif.HCLK);
+		drive_idle();
+	endtask
+	// LS end
 	
 	//Waits for HREADY to continue testing
 	task wait_for_hready();

@@ -27,5 +27,6 @@ package test_pkg;
 	//`include "register_transfer_test.sv"
 	`include "reg_reset_test.sv"
 	`include "reg_rw_test.sv"
+	`include "soft_reset_mid_transfer_test.sv"
 	
 endpackage

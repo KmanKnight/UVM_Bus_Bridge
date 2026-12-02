@@ -21,6 +21,7 @@ class ahb_seq_item extends uvm_sequence_item;
 		 
 		 bit multi_trans = 0;
 		 bit is_mid_reset = 0;
+		 bit is_soft_reset_mid_transfer = 0;
 	
 	`uvm_object_utils_begin(ahb_seq_item) // Factory
 		`uvm_field_int(HADDR, 	UVM_ALL_ON)
