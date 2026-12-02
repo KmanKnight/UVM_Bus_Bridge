@@ -104,7 +104,7 @@ module top;
 //        run_test("write_read_read_stall_test"); // FAILED, test appears null when running
 //        run_test("mid_beat_en_test"); // FAILED, test appears to not clear enable CTRL[0] must also end in finished transfer to display UVM report
           
-//        run_test();
+          run_test();
         
     end
     
