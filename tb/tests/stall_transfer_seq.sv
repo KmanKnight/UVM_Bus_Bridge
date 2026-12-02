@@ -34,7 +34,7 @@ class stall_transfer_seq extends base_seq;
                 tr.HTRANS = 2'b11; // seq
         
             finish_item(tr);
-			idle_item();
+            if (beat == 3) idle_item();
         
         end 
     

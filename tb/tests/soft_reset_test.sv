@@ -13,9 +13,14 @@ class soft_reset_test extends reg_base_test;
         soft_reset_seq seq;
         uvm_report_server reports;
         int errors_before;
+        reset_seq reset;
+		
+		phase.raise_objection(this);
+		
+		reset = reset_seq::type_id::create("seq");
+        reset.start(env.m_a_agent.sequencer);
         
-        phase.raise_objection(this);
-        
+        repeat(100) begin
         fork
         
             begin
@@ -59,7 +64,7 @@ class soft_reset_test extends reg_base_test;
         join_any
         
         disable fork;
-        
+        end
         phase.drop_objection(this);
     endtask 
     

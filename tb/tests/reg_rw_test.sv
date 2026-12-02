@@ -20,9 +20,14 @@ class reg_rw_test extends reg_base_test;
 	endtask
 	
 	task run_phase(uvm_phase phase);
+		reset_seq reset;
 		
 		phase.raise_objection(this);
 		
+		reset = reset_seq::type_id::create("seq");
+        reset.start(env.m_a_agent.sequencer);
+		
+		repeat(100) begin
 		wait_for_reset_release();
 		env.reg_model.reset();
 		
@@ -37,7 +42,7 @@ class reg_rw_test extends reg_base_test;
 		write_register(env.reg_model.CTRL, 32'h00000071);
 		check_ctrl_mirror();
 		check_register(env.reg_model.CTRL, 32'h00000071);
-		
+		end
 		phase.drop_objection(this);
 
 	endtask

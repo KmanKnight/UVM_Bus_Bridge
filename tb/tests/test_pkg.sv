@@ -7,6 +7,7 @@ package test_pkg;
 	import apb_pkg::*;
 	import env_pkg::*;
 	
+	`include "init_reset_test.sv"
 	`include "single_write_test.sv"
 	`include "single_read_test.sv"
 	`include "lib_test.sv"
@@ -24,5 +25,7 @@ package test_pkg;
 	`include "write_read_read_stall_test.sv"
 	`include "mid_beat_en_test.sv"
 	//`include "register_transfer_test.sv"
+	`include "reg_reset_test.sv"
+	`include "reg_rw_test.sv"
 	
 endpackage
