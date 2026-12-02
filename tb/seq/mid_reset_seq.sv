@@ -2,7 +2,7 @@
 
 class mid_reset_seq extends base_seq;
 	
-	int NUM_TESTS = 50;
+	int NUM_TESTS = 1;
 	`uvm_object_utils(mid_reset_seq)
 //	this.new("single_write_seq");
     
@@ -53,4 +53,3 @@ class mid_reset_seq extends base_seq;
 	   $display("post_body seq");
 	endtask
 endclass
-

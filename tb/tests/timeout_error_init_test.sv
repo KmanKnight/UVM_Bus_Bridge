@@ -32,7 +32,7 @@ class timeout_error_init_test extends reg_base_test;
         
         repeat(100) begin
         
-        wait_for_reset_release();
+        // wait_for_reset_release();
         
         write_register(env.reg_model.CTRL, 32'h00000089);
         

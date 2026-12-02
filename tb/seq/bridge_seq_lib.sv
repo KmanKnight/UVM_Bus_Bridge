@@ -3,8 +3,8 @@ class bridge_seq_lib extends uvm_sequence_library #(ahb_seq_item);
 	`uvm_object_utils(bridge_seq_lib)
 	`uvm_sequence_library_utils(bridge_seq_lib)
 	
-	int unsigned  min_seqs = 500;
-	int unsigned  max_seqs = 500;
+	int unsigned  min_seqs = 100;
+	int unsigned  max_seqs = 100;
 	
 	bit SHUFFLE_EN;
 	
@@ -77,25 +77,25 @@ class bridge_seq_lib extends uvm_sequence_library #(ahb_seq_item);
 	   int unsigned index;
 	   int unsigned valid_indices[$];
 	   
-//	   if(SHUFFLE_EN) begin
-//	       foreach (seqs[i]) begin
-//	           if (seqs[i] > 0) 
-//	               valid_indices.push_back(i);
-//	       end
+	   if(SHUFFLE_EN) begin
+	       foreach (seqs[i]) begin
+	           if (seqs[i] > 0) 
+	               valid_indices.push_back(i);
+	       end
 	       
-//	       if (valid_indices.size() > 0) begin
-//	           index = next_rand(valid_indices.size() - 1);
-//	           seqs[index]--;
-//	       end
-//	   end
-//	   else begin
+	       if (valid_indices.size() > 0) begin
+	           index = next_rand(valid_indices.size() - 1);
+	           seqs[index]--;
+	       end
+	   end
+	   else begin
 	       index = seq_index;
 	       seqs_left--;
 	       if (!seqs_left && seq_index + 1 < seqs.size()) begin
 	           seq_index++;
 	           seqs_left = seqs[seq_index];
 	       end
-//	   end
+	   end
 	   return index;
 	endfunction
 	

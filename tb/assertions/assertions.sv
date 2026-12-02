@@ -365,14 +365,11 @@ module assertions(
         else `uvm_error("SVA_TIMEOUT",$sformatf("assert_timeout_behavior failed with timeoutval: %h cycle: %h", timeout_time, ral.cycle_count));
   
   // XTP - 37
-  property error_overwrite; // subsequent errors overwrite ERROR_INFO and ERROR_ADDR, STATUS accumulates both flags
+ property error_overwrite; // subsequent errors overwrite ERROR_INFO and ERROR_ADDR, STATUS accumulates both flags
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
-             (ahb.HRESP[->2:5]) |=> 
-//             (!$stable(ral.ERROR_INFO) &&
-//              !$stable(ral.ERROR_ADDR) &&
+             (ahb.HRESP && ahb.HREADY_OUT) |=> 
               ((ral.STATUS[6:4] & $past(ral.STATUS[6:4]))
               == $past(ral.STATUS[6:4]));
-//              && ral.STATUS[6:4] > 3'b1);
   endproperty
   
   assert_error_overwrite: assert property(error_overwrite)

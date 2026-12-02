@@ -39,6 +39,7 @@ class multi_transfer_seq extends base_seq;
 			hburst_num				<= req.HBURST;
 			rand_count       	    <= req.rand_inc_count;
 			req.CURRENT_TEST 		<= 15;
+			req.multi_trans         <= 1;
 			finish_item(req);
 			
 			case (hburst_num)
@@ -61,7 +62,9 @@ class multi_transfer_seq extends base_seq;
 				req.HSIZE		<= 3'b010;
 				req.HBURST		<= hburst_num;
 				req.CURRENT_TEST 		<= 15;
-				finish_item(req);						
+				req.multi_trans         <= 1;
+				finish_item(req);
+				if (req.HRESP) break;		
 			end
 		end
 	endtask

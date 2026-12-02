@@ -27,6 +27,7 @@ interface ahb_if (input logic HCLK);
         TIMEOUT_STALL_TEST          = 39,
         MID_BEAT_EN_TEST            = 41,
         WRITE_READ_READ_STALL_TEST  = 42,
+        STICKY_FLAG_CLEAR           = 6'b111110,
         NONE                        = 6'b111111
     } TEST_T;
 
