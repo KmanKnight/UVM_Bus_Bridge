@@ -29,7 +29,7 @@ class stall_transfer_test extends reg_base_test;
 		reset = reset_seq::type_id::create("seq");
         reset.start(env.m_a_agent.sequencer);
         
-        repeat(100) begin
+        repeat(5000) begin
         
         //wait_for_reset_release();
         

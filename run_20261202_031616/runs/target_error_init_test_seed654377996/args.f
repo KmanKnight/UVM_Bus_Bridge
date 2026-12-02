@@ -1,0 +1,3 @@
+-testplusarg UVM_TESTNAME=target_error_init_test
+--sv_seed 654377996
+--log sim.log

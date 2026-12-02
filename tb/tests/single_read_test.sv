@@ -23,7 +23,7 @@ class single_read_test extends uvm_test;
 		reset = reset_seq::type_id::create("seq");
         reset.start(env.m_a_agent.sequencer);
         
-        repeat(100) begin
+        repeat(5000) begin
         seq = single_read_seq::type_id::create("seq");
         seq.start(env.m_a_agent.sequencer);
         end

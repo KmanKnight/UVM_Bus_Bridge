@@ -4,7 +4,6 @@ sim_out/
 sim_out_*/
 xsim.dir/
 *.dmp
-*.log
 *.jou
 *.pb
 *.wdb

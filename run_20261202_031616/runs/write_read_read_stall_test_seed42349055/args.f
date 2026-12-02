@@ -1,0 +1,3 @@
+-testplusarg UVM_TESTNAME=write_read_read_stall_test
+--sv_seed 42349055
+--log sim.log

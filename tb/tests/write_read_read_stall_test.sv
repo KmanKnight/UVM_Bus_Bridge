@@ -32,7 +32,7 @@ class write_read_read_stall_test extends reg_base_test;
 		reset = reset_seq::type_id::create("seq");
         reset.start(env.m_a_agent.sequencer);
 		
-		repeat(100) begin
+		repeat(5000) begin
 		fork
 		  begin
 		      wait_for_reset_release();
