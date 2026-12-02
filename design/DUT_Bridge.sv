@@ -13,8 +13,8 @@
 // Dependencies: 
 // 
 // Revision:
-// Revision 0.04 - Not a Bug, A feature!
-// Additional Comments: Has Bugs Now. Also Blackbox attempted.
+// Revision 0.05.111_2 - Multi Transfer Error Included
+// Additional Comments: Clean Version "Supposedly Bug Free"
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
@@ -113,7 +113,7 @@ module ahb_apb_bridge(
     // Bridge Register
     //////////////////////////////////////////////////////////
     logic [31:0] ctrl_reg,error_addr_reg,error_info_reg;
-    assign timeout_last = {ctrl_reg[6:4],2'b11};
+    assign timeout_last = {ctrl_reg[6:4],2'b01};
     assign timeout_hit = (state == APB_ACCESS) && ctrl_reg[7] && !PREADY && (wait_count == timeout_last);
     //Sticky Flags
     logic err_int, timeout_err, target_err, addr_err;
@@ -133,7 +133,7 @@ module ahb_apb_bridge(
     
     logic request_valid, address_valid, register_select;
     
-    assign request_valid = HSEL && HREADY_IN && ((HTRANS == HTRANS_NONSEQ) || (HTRANS == HTRANS_SEQ));
+    assign request_valid = HRESETn && HSEL && HREADY_IN &&((HTRANS == HTRANS_NONSEQ) || (HTRANS == HTRANS_SEQ));
     
     assign address_valid = (HADDR <= 32'h0000_0fff);
     
@@ -149,7 +149,7 @@ module ahb_apb_bridge(
     logic target_error_event;
     
     assign register_write = (state == IDLE) && request_valid && register_select && HWRITE;
-    assign soft_reset = register_write && (HADDR == 32'h0000_0f00) && HWDATA[1];
+    assign soft_reset = request_valid && register_select && HWRITE && (HADDR == 32'h0000_0f00) && HWDATA[1];
     assign address_error_event  =   (state == IDLE) && request_valid && ctrl_reg[0] && !register_select && (!address_valid || long_seq);
     assign target_error_event   =   (state == APB_ACCESS) && PREADY && PSLVERR;
     
@@ -271,7 +271,7 @@ module ahb_apb_bridge(
     case (state)
 
         IDLE: 
-            if (request_valid && address_valid && !register_select && ctrl_reg[0])
+            if (request_valid && address_valid && !register_select && ctrl_reg[0] && !long_seq)
                 next_state = APB_SETUP;
         
 
@@ -354,7 +354,7 @@ module ahb_apb_bridge(
         if (!HRESETn)
             wait_count <= 5'd0;          
         
-        else if(!ctrl_reg[7] || timeout_hit || (state != APB_ACCESS) || PREADY)
+        else if(soft_reset || !ctrl_reg[7] || timeout_hit || (state != APB_ACCESS) || PREADY)
             wait_count <= 5'd0;
         
         else if (!timeout_hit)
