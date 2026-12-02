@@ -96,8 +96,8 @@ module top;
             //Library Test
 //            run_test("lib_test");        
         // Luther Tests
-//        run_test("soft_reset_test"); // MUTATION 3, SOFT_RESET never leaves idle
-        run_test("stall_transfer_test"); // PASSED
+          run_test("soft_reset_mid_transfer_test");
+//        run_test("stall_transfer_test"); // PASSED
 //        run_test("target_error_init_test"); // FAILED, doesn't seem to flag the PSLVERR flag
 //        run_test("timeout_error_init_test"); // cannot run
 //        run_test("timeout_stall_test"); // PASSED, only when CTRL[7] == 0, might need to be added

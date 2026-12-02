@@ -7,7 +7,7 @@ TEST		?= lib_test
 NUM_SEEDS	?= 2
 
 # Test List
-TESTS		:= init_reset_test register_transfer_test soft_reset_test single_write_test single_read_test stall_transfer_test multi_reset_test mid_reset_test address_error_test target_error_init_test timeout_error_init_test timeout_stall_test mid_beat_en_test write_read_read_stall_test
+TESTS		:= init_reset_test register_transfer_test soft_reset_test single_write_test single_read_test stall_transfer_test multi_reset_test mid_reset_test address_error_test target_error_init_test timeout_error_init_test timeout_stall_test mid_beat_en_test write_read_read_stall_test soft_reset_mid_transfer_test
 #multi_transfer_test
 SEEDS		:= $(shell for i in $$(seq 1 $(NUM_SEEDS)); do echo $$((RANDOM * 32768 + RANDOM)); done)
 
