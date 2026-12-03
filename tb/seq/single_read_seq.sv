@@ -10,7 +10,7 @@ class single_read_seq extends base_seq;
 	
 	task body();
 	
-	   `uvm_info("XTP_LINK", "XTP_LINK: single_read", UVM_NONE)
+	   `uvm_info("XTP_LINK", "XTP_LINK: single_read", UVM_LOW)
 	
 		repeat (NUM_TESTS) begin
 			req = ahb_seq_item::type_id::create("req");

@@ -24,7 +24,7 @@ class mid_beat_en_seq extends base_seq;
 	
 	task body();
 	
-	   `uvm_info("XTP_LINK", "XTP_LINK: mid_beat_en", UVM_FULL)
+	   `uvm_info("XTP_LINK", "XTP_LINK: mid_beat_en", UVM_LOW)
 	
 		repeat (NUM_TESTS) begin
 			req = ahb_seq_item::type_id::create("req");

@@ -1,5 +1,5 @@
 XTP regression summary
-Run date: Thu Dec 03 03:30:18 -0600 2026
+Run date: Thu Dec 03 09:38:57 -0600 2026
 
 === SCOREBOARD AUDIT ===
 Scoreboard errors/fatals: 0
@@ -7,7 +7,7 @@ No scoreboard errors detected.
 Seed 1: launch=1 errors=1673 fatals=0 | C:/Users/stega/ral_implementation_dev/ral_implementation_dev.sim/sim_1/behav/xsim/simulate.log
 
 === RUN DIAGNOSTICS ===
-Seed 1: finished=1 clean=0 markers=1101 hierarchy_mentions=1100
+Seed 1: finished=1 clean=0 markers=1501 hierarchy_mentions=1500
 
 Link | State
 init_reset | Closed
@@ -21,22 +21,22 @@ soft_reset | Closed
 assert_busy_ready_behavior | Closed
 assert_ctrl_ro | Closed
 soft_reset_mid_transfer | Closed
-single_write | Not Run
+single_write | Closed
 single_read | Closed
 assert_steady_capture | Closed
-back_to_back_transfer | Not Run
+back_to_back_transfer | Closed
 assert_seq_after_err | Closed
 assert_htrans_state_order | Failed
 assert_htrans_beat_order | Closed
 assert_psel_pen_behavior | Closed
 assert_stall_transfer | Closed
 assert_pen_lags_penable | Closed
-stall_transfer | Not Run
+stall_transfer | Closed
 assert_to_setup | Failed
 assert_n_ctrlen_behavior | Closed
 assert_hresp_lags_hreadyout | Closed
 assert_hard_reset | Closed
-multiple_resets | Not Run
+multiple_resets | Excluded
 reset_mid_transfer | Closed
 assert_err_source_detected | Closed
 assert_err_int_en_behavior | Failed
@@ -50,8 +50,8 @@ assert_error_overwrite | Closed
 assert_apb_addr_err_behavior | Closed
 timeout_stall | Closed
 assert_beat_limit | Closed
-mid_beat_en | Not Run
+mid_beat_en | Closed
 write_read_read_stall | Closed
 
-Closed=32 Failed=5 Not-Run=5
+Closed=36 Failed=5 Excluded=1
 NOTE: Assertion PASS means no reported failure in a completed clean run; not proof that its antecedent fired.

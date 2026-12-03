@@ -25,7 +25,7 @@ class multi_transfer_seq extends base_seq;
 	
 	task body();
 	
-	   `uvm_info("XTP_LINK", "XTP_LINK: back_to_back_transfer", UVM_FULL)
+	   `uvm_info("XTP_LINK", "XTP_LINK: back_to_back_transfer", UVM_LOW)
 	
 		repeat (NUM_TESTS) begin
 			req = ahb_seq_item::type_id::create("req");

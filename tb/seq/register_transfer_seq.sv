@@ -15,7 +15,7 @@ class register_transfer_seq extends base_seq;
 	
 	task body();
 	
-	   `uvm_info("XTP_LINK", "XTP_LINK: register_transfer", UVM_NONE)
+	   `uvm_info("XTP_LINK", "XTP_LINK: register_transfer", UVM_LOW)
 	   
 	   
 //        `uvm_error("XTP_INJECT", "Intentional failure")

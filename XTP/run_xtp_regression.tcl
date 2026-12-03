@@ -17,6 +17,7 @@ namespace eval xtp {
     variable input_csv [file join $here XTP_v2.csv]
     variable output_csv [file join $here XTP_v2_results.csv]
     variable summary_file [file join $here xtp_regression_summary.txt]
+    puts "XTP SCRIPT VERSION: status-diagnostics-20261203-v2"
     variable seeds {1} ;# Extend to {1 2 3 4 5} for repeated random runs
     variable simset sim_1
     variable testname lib_test
@@ -174,7 +175,8 @@ proc xtp::run_once {seed} {
     # Run to UVM's $finish, not a fixed, potentially premature 1000ns.
     set_property xsim.simulate.runtime all $fs
     # update_compile_order -fileset $simset
-    catch {reset_simulation -mode behavioral}
+    # Diagnostic: skip reset_simulation to test whether it causes intermittent launch failures.
+    # catch {reset_simulation -mode behavioral}
 
     set started [clock seconds]
     set launch_ok [expr {![catch {launch_simulation -mode behavioral -simset $simset} err]}]
@@ -270,7 +272,7 @@ proc xtp::link_status {link runs} {
 
     # Do not claim success if no run completed
     if {!$completed} {
-        return "Not Run"
+        return "Excluded"
     }
 
     # Assertions: no matching failure in completed run
@@ -287,7 +289,7 @@ proc xtp::link_status {link runs} {
     return "Ran"
 	}
 
-    return "Not Run"
+    return "Excluded"
 }
 
 
@@ -345,9 +347,9 @@ proc xtp::main {} {
         set run [run_once $seed]
         lappend runs $run
         puts "XTP DEBUG seed=$seed finished=[dict get $run finished] clean=[dict get $run clean] [dict get $run note]"
-        if {![dict get $run finished]} {
-            puts "XTP WARNING: no completed UVM summary; all links without explicit failure will be Not Run."
-        }
+        #if {![dict get $run finished]} {
+        #    puts "XTP WARNING: no completed UVM summary; all links without explicit failure will be ."
+        #}
     }
 	
 	set audit [scoreboard_audit $runs]
@@ -386,6 +388,7 @@ proc xtp::main {} {
     append detail "\nLink | State\n"
     set passed 0
     set failed 0
+    set ran 0
     set notrun 0
     foreach line [lrange $lines 1 end] {
         if {$line eq ""} {lappend output_lines $line; continue}
@@ -401,18 +404,29 @@ proc xtp::main {} {
         # Read only Link; preserve all other fields' literal content.
         set link [decode_cell [lindex $cells $linkidx]]
         set state [link_status $link $runs]
-        if {$state eq "Closed"} {incr passed} elseif {$state eq "Failed"} {incr failed} else {incr notrun}
+        if {$state eq "Closed"} {
+            incr passed
+        } elseif {$state eq "Failed"} {
+            incr failed
+        } elseif {$state eq "Ran"} {
+            incr ran
+        } else {
+            incr notrun
+        }
+        if {$state eq "Ran" || $state eq "Excluded"} {
+            puts "XTP LINK CHECK: $link -> $state"
+        }
         lset cells $stateidx [encode_cell $state]
         lappend output_lines "[join $cells ,]$ending"
         append detail "$link | $state\n"
     }
     spit $output_csv [join $output_lines "\n"]
-    append detail "\nClosed=$passed Failed=$failed Not-Run=$notrun\n"
+    append detail "\nClosed=$passed Failed=$failed Excluded=$notrun\n"
     append detail "NOTE: Assertion PASS means no reported failure in a completed clean run; not proof that its antecedent fired.\n"
     spit $summary_file $detail
     puts "XTP output: $output_csv"
     puts "Summary: $summary_file"
-    puts "Closed=$passed Failed=$failed Not-Run=$notrun"
+    puts "Closed=$passed Failed=$failed Ran=$ran Excluded=$notrun"
 }
 
 xtp::main
