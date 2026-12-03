@@ -23,6 +23,7 @@ package seq_pkg;
 	`include "timeout_error_init_seq.sv"
 	`include "timeout_stall_seq.sv"
 	`include "write_read_read_stall_seq.sv"
+	`include "soft_reset_mid_transfer_seq.sv"
 
 	
 endpackage

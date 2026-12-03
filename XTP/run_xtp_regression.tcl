@@ -20,6 +20,7 @@ namespace eval xtp {
     variable seeds {1} ;# Extend to {1 2 3 4 5} for repeated random runs
     variable simset sim_1
     variable testname lib_test
+	
 
     # CSV Link strings that differ from the actual SVA labels in assertions.sv.
     variable alias
@@ -58,6 +59,15 @@ namespace eval xtp {
         assert_apb_addr_err_behavior SVA_APB_ADDR_ERR
         assert_beat_limit SVA_BEAT_LIMIT
     }
+	
+	variable sequence_link
+	array set sequence_link {
+		mid_beat_en_seq             mid_beat_en
+		write_read_read_stall_seq   write_read_read_stall
+		stall_transfer_seq          stall_transfer
+		back_to_back_transfer_seq   back_to_back_transfer
+		multi_trans_seq             back_to_back_transfer
+	}
 }
 
 proc xtp::slurp {path} {
@@ -163,7 +173,7 @@ proc xtp::run_once {seed} {
     -objects $fs
     # Run to UVM's $finish, not a fixed, potentially premature 1000ns.
     set_property xsim.simulate.runtime all $fs
-    update_compile_order -fileset $simset
+    # update_compile_order -fileset $simset
     catch {reset_simulation -mode behavioral}
 
     set started [clock seconds]
@@ -188,6 +198,8 @@ proc xtp::run_once {seed} {
 
 proc xtp::link_status {link runs} {
     variable sva_id
+	variable sequence_link
+	set sequence_seen 0
 
     set k [canonical $link]
 
@@ -223,6 +235,14 @@ proc xtp::link_status {link runs} {
                     set observed 1
                 }
             }
+			
+			# Detect sequence execution from UVM hierarchy messages
+			if {[regexp {@@seq_lib\.([[:alnum:]_]+)} $line -> seq_name]} {
+				if {[info exists sequence_link($seq_name)] &&
+					$sequence_link($seq_name) eq $k} {
+					set sequence_seen 1
+				}
+			}
 
             # Use NORMAL UVM errors to detect sequence failure
             if {[regexp {^UVM_(ERROR|FATAL)[[:space:]]} $line]} {
@@ -258,10 +278,14 @@ proc xtp::link_status {link runs} {
         return "Closed"
     }
 
-    # Sequences: require completion marker
+    # Sequences: require completion marker (hierarchy-only detection is reported as Ran)
     if {$observed} {
         return "Closed"
     }
+	
+	if {$sequence_seen} {
+    return "Ran"
+	}
 
     return "Not Run"
 }
@@ -314,10 +338,16 @@ proc xtp::main {} {
     set stateidx [lsearch -exact $headers State]
     if {$linkidx < 0 || $stateidx < 0} {error "CSV must have Link and State headers"}
 
+    set detail "XTP regression summary\nRun date: [clock format [clock seconds]]\n"
     set runs {}
     foreach seed $seeds {
         puts "=== XTP regression: $seed ($xtp::testname) ==="
-        lappend runs [run_once $seed]
+        set run [run_once $seed]
+        lappend runs $run
+        puts "XTP DEBUG seed=$seed finished=[dict get $run finished] clean=[dict get $run clean] [dict get $run note]"
+        if {![dict get $run finished]} {
+            puts "XTP WARNING: no completed UVM summary; all links without explicit failure will be Not Run."
+        }
     }
 	
 	set audit [scoreboard_audit $runs]
@@ -340,9 +370,18 @@ proc xtp::main {} {
 	}
 	
     set output_lines [list [lindex $lines 0]]
-    set detail "XTP regression summary\nRun date: [clock format [clock seconds]]\n"
     foreach seed $seeds run $runs {
         append detail "Seed $seed: [dict get $run note] | [dict get $run logfile]\n"
+    }
+    append detail "\n=== RUN DIAGNOSTICS ===\n"
+    foreach seed $seeds run $runs {
+        set data [dict get $run text]
+        set marker_count [regexp -all {XTP_LINK:[[:space:]]+[[:alnum:]_]+} $data]
+        set seq_count [regexp -all {@@seq_lib\.[[:alnum:]_]+} $data]
+        append detail "Seed $seed: finished=[dict get $run finished] clean=[dict get $run clean] markers=$marker_count hierarchy_mentions=$seq_count\n"
+        if {![dict get $run finished]} {
+            append detail "WARNING: simulation did not provide a completed UVM report; cannot mark rows Closed.\n"
+        }
     }
     append detail "\nLink | State\n"
     set passed 0

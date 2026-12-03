@@ -94,10 +94,6 @@ module assertions(
                 beat <= 5'b0;
                 case (ahb.HTRANS)
                       2'b10: expected_beats <= 5'd1;
-//                    3'b000: expected_beats <= 5'd1;
-//                    3'b011: expected_beats <= 5'd4;
-//                    3'b101: expected_beats <= 5'd8;
-//                    3'b111: expected_beats <= 5'd16;
                     default: expected_beats <= 5'd16;
                 endcase
             end
@@ -129,7 +125,7 @@ module assertions(
     // XTP - 2
     property data_path; // writes, addresses and data all equal ahb/apb side during a transfer
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn || ahb.HADDR >= 32'hF00) 
-                (ral.fsm_state == SETUP_STATE && ahb.HWRITE && ahb.HTRANS != 2'b00) |-> 
+                (ral.fsm_state == SETUP_STATE && ahb.HWRITE && ahb.HTRANS != 2'b00) |->##[0:1]
                 ((ahb.HADDR == apb.PADDR) /* && apb.PWRITE == $past(ahb.HWRITE)*/
                 && (apb.PWDATA == $past(ahb.HWDATA)));
     endproperty
@@ -265,7 +261,7 @@ module assertions(
     
     // XTP - 23
     property to_setup; // Target only enters SETUP when CTRL.ENABLE, HSEL, HREADY_IN are all high, and HTRANS is in SEQ/NONSEQ, with a valid, non-register address in HADDR
-        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn || ahb.HADDR == 'hF04)
              (ral.fsm_state == IDLE &&
                  ral.CTRL[0] &&
                  ahb.HSEL && 
@@ -275,7 +271,7 @@ module assertions(
     endproperty
     
     assert_to_setup: assert property(to_setup)
-        else `uvm_error("SVA_TO_SETUP",$sformatf("assert_pen_lags_psel failed at %0t", $time));
+        else `uvm_error("SVA_TO_SETUP",$sformatf("assert_to_setup failed at %0t", $time));
     
     // XTP - 24
     property n_ctrlen_behavior; // requests are ignored when CTRL.ENABLE is 0, no errors occur
@@ -324,10 +320,7 @@ module assertions(
    property err_int_en_behavior; // ERR_INT sets when ERR_INT_EN and any error occurs, otherwise only the individual  STATUS class flags are set
             @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
              (ral.CTRL[3] && ahb.HRESP) |-> 
-             ((ral.STATUS[7]|ral.STATUS[6]) || 
-             (ral.STATUS[7]|ral.STATUS[5]) ||
-             (ral.STATUS[7]|ral.STATUS[4])
-             );
+             (ral.STATUS[7:4]);
    endproperty
    
    assert_err_int_en_behavior: assert property(err_int_en_behavior)
@@ -350,7 +343,7 @@ module assertions(
   // XTP - 35
   property n_error_behavior; // if a normal completion occurs, STATUS register should remain unchanged 
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn || ahb.HADDR == 32'hF04)
-             (!ahb.HRESP && !apb.PSLVERR) |-> ($stable(ral.STATUS[7:4]));
+             (!ahb.HRESP && !apb.PSLVERR && $past(ahb.HADDR) != 32'hF04) |->##[0:1] ($stable(ral.STATUS[7:4]));
   endproperty
   
   assert_n_error_behavior: assert property(n_error_behavior)

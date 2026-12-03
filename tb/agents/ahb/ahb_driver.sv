@@ -18,7 +18,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 	
 	task run_phase(uvm_phase phase);
 	    T_DONE = uvm_event_pool::get_global("T_DONE");
-//		reset_dut();
+		reset_dut();
 		forever begin
 		  @(posedge vif.HCLK);
 		  if (vif.HREADY_OUT && !vif.HRESP) begin

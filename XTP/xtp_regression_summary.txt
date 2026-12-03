@@ -1,10 +1,17 @@
 XTP regression summary
-Run date: Wed Dec 02 09:39:26 -0600 2026
-Seed 1: launch=1 errors=197 fatals=0 | C:/Users/stega/ral_implementation_dev/ral_implementation_dev.sim/sim_1/behav/xsim/simulate.log
+Run date: Thu Dec 03 03:30:18 -0600 2026
+
+=== SCOREBOARD AUDIT ===
+Scoreboard errors/fatals: 0
+No scoreboard errors detected.
+Seed 1: launch=1 errors=1673 fatals=0 | C:/Users/stega/ral_implementation_dev/ral_implementation_dev.sim/sim_1/behav/xsim/simulate.log
+
+=== RUN DIAGNOSTICS ===
+Seed 1: finished=1 clean=0 markers=1101 hierarchy_mentions=1100
 
 Link | State
 init_reset | Closed
-assert_data_path | Closed
+assert_data_path | Failed
 assert_write_to_error | Closed
 assert_write_to_status | Closed
 assert_write_to_status | Closed
@@ -13,38 +20,38 @@ register_transfer | Closed
 soft_reset | Closed
 assert_busy_ready_behavior | Closed
 assert_ctrl_ro | Closed
-soft_reset_mid_transfer | Not Run
-single_write | Closed
+soft_reset_mid_transfer | Closed
+single_write | Not Run
 single_read | Closed
 assert_steady_capture | Closed
 back_to_back_transfer | Not Run
 assert_seq_after_err | Closed
-assert_htrans_state_order | Closed
+assert_htrans_state_order | Failed
 assert_htrans_beat_order | Closed
 assert_psel_pen_behavior | Closed
 assert_stall_transfer | Closed
 assert_pen_lags_penable | Closed
 stall_transfer | Not Run
-assert_to_setup | Closed
+assert_to_setup | Failed
 assert_n_ctrlen_behavior | Closed
 assert_hresp_lags_hreadyout | Closed
 assert_hard_reset | Closed
 multiple_resets | Not Run
-reset_mid_transfer | Not Run
+reset_mid_transfer | Closed
 assert_err_source_detected | Closed
-assert_err_int_en_behavior | Closed
-assert_err_capture_timing | Closed
+assert_err_int_en_behavior | Failed
+assert_err_capture_timing | Failed
 address_error_init | Closed
-target_error_init | Not Run
-timeout_error_init | Not Run
+target_error_init | Closed
+timeout_error_init | Closed
 assert_n_error_behavior | Closed
 assert_timeout_behavior | Closed
 assert_error_overwrite | Closed
-assert_apb_addr_err_behavior | Failed
-timeout_stall | Not Run
+assert_apb_addr_err_behavior | Closed
+timeout_stall | Closed
 assert_beat_limit | Closed
 mid_beat_en | Not Run
-write_read_read_stall | Not Run
+write_read_read_stall | Closed
 
-Closed=31 Failed=1 Not-Run=10
+Closed=32 Failed=5 Not-Run=5
 NOTE: Assertion PASS means no reported failure in a completed clean run; not proof that its antecedent fired.
