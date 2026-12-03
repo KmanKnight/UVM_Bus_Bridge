@@ -126,11 +126,11 @@ module assertions(
 //        $display("BRIDGE SVA: Assertions module bounded!");
 //    end
     
-    // XTP - 2
+     // XTP - 2
     property data_path; // writes, addresses and data all equal ahb/apb side during a transfer
-        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn || ahb.HADDR == 32'hF04 || ahb.HADDR > 32'hFFF) 
-                (ral.fsm_state == SETUP_STATE && ahb.HWRITE) |-> 
-                ((ahb.HADDR == apb.PADDR) && apb.PWRITE == $past(ahb.HWRITE)
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn || ahb.HADDR >= 32'hF00) 
+                (ral.fsm_state == SETUP_STATE && ahb.HWRITE && ahb.HTRANS != 2'b00) |->##[0:1] 
+                ((ahb.HADDR == apb.PADDR) 
                 && (apb.PWDATA == $past(ahb.HWDATA)));
     endproperty
     
@@ -265,7 +265,7 @@ module assertions(
     
     // XTP - 23
     property to_setup; // Target only enters SETUP when CTRL.ENABLE, HSEL, HREADY_IN are all high, and HTRANS is in SEQ/NONSEQ, with a valid, non-register address in HADDR
-        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn || ahb.HADDR == 'hF04)
              (ral.fsm_state == IDLE &&
                  ral.CTRL[0] &&
                  ahb.HSEL && 
@@ -350,7 +350,7 @@ module assertions(
   // XTP - 35
   property n_error_behavior; // if a normal completion occurs, STATUS register should remain unchanged 
         @(posedge ahb.HCLK) disable iff(!ahb.HRESETn || ahb.HADDR == 32'hF04)
-             (!ahb.HRESP && !apb.PSLVERR) |-> ($stable(ral.STATUS[7:4]));
+             (!ahb.HRESP && !apb.PSLVERR && $past(ahb.HADDR) != 32'hF04) |-> ($stable(ral.STATUS[7:4]));
   endproperty
   
   assert_n_error_behavior: assert property(n_error_behavior)

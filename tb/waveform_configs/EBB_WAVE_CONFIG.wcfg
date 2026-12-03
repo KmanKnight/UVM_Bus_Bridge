@@ -19,21 +19,20 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
-      <ZoomEndTime time="92.975001 us"></ZoomEndTime>
-      <Cursor1Time time="7.025000 us"></Cursor1Time>
+      <ZoomStartTime time="14,313.313 ns"></ZoomStartTime>
+      <ZoomEndTime time="14,592.118 ns"></ZoomEndTime>
+      <Cursor1Time time="14,525.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="192"></NameColumnWidth>
+      <NameColumnWidth column_width="184"></NameColumnWidth>
       <ValueColumnWidth column_width="61"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="8" />
    <wave_markers>
-      <marker time="83925000" label="" />
-      <marker time="40015000" label="" />
-      <marker time="38005000" label="" />
-      <marker time="39995000" label="" />
-      <marker time="2025000" label="" />
+      <marker time="13485000" label="" />
+      <marker time="15995000" label="" />
+      <marker time="16015000" label="" />
+      <marker time="14525000" label="" />
    </wave_markers>
    <wvobject fp_name="/top/ahb_vif/CURRENT_TEST" type="array">
       <obj_property name="ElementShortName">CURRENT_TEST[5:0]</obj_property>
