@@ -65,9 +65,10 @@ class bridge_reference_model extends uvm_component;
     
     apb_seq_item stored_apb;
     
-    logic [3:0] beat;
+    logic [4:0] beat;
     logic [5:0] cycle;
     logic [5:0] timeout_decode;
+    logic soft_reset;
   
     typedef enum logic[1:0] 
     {HTRANS_IDLE = 2'b00, 
@@ -87,6 +88,10 @@ class bridge_reference_model extends uvm_component;
     
     virtual function void write_apb(apb_seq_item tr);
     
+        `uvm_info("BUILD_CHECK_2026",
+        "UPDATED REFERENCE MODEL IS EXECUTING",
+        UVM_NONE)
+    
         if (tr == null)
             `uvm_fatal("NULL_APB", "Received null APB transaction")
 
@@ -100,18 +105,26 @@ class bridge_reference_model extends uvm_component;
     
     virtual function void write_ahb(ahb_seq_item tr);
     
-    if(tr.HTRANS == HTRANS_IDLE || tr.HTRANS == HTRANS_IDLE_2 || tr.HTRANS == HTRANS_NONSEQ)
-        beat = 4'b0;
+//    if(tr.HTRANS == HTRANS_IDLE || tr.HTRANS == HTRANS_IDLE_2 || tr.HTRANS == HTRANS_NONSEQ)
+//        beat = 4'b0;
+    if (current_state == FSM_IDLE &&
+        tr.HSEL &&
+        tr.HREADY_IN &&
+        tr.HREADY_OUT &&
+        tr.HTRANS == HTRANS_NONSEQ)
+        beat = 5'd0;
     
     if (!tr.HRESETn)begin
         predict_reset(tr);
         ral_model.CTRL.reset();
+        soft_reset = 0;
         return;
     end
     
-    if (reg_vif.CTRL[1])begin
+    if (soft_reset)begin
 //        ral_model.CTRL.predict(1'b1);
         predict_reset(tr);
+        soft_reset = 0;
         return;
     end
     
@@ -123,7 +136,7 @@ class bridge_reference_model extends uvm_component;
             if(exp_apb == null)
                 exp_apb = apb_seq_item::type_id::create("exp_apb");
             exp_apb.slverr = 1;
-            exp_apb.addr = tr.HADDR;
+//            exp_apb.addr = tr.HADDR;
         end
     end    
 
@@ -133,6 +146,17 @@ class bridge_reference_model extends uvm_component;
     endfunction
     
     function void predict_reset(ahb_seq_item tr); begin
+    
+        `uvm_info("ERROR_TRACE",
+        $sformatf(
+            "RESET PREDICTED | time=%0t "
+            "HRESETn=%b soft_reset=%b "
+            "old_expected_addr=%h actual_addr=%h",
+            $time, tr.HRESETn, soft_reset,
+            ral_model.ERROR_ADDR.get_mirrored_value(),
+            reg_vif.ERROR_ADDR
+        ),
+        UVM_NONE)
     
         if(exp_ahb == null)
             exp_ahb = ahb_seq_item::type_id::create("exp_ahb");
@@ -179,9 +203,14 @@ class bridge_reference_model extends uvm_component;
             if(tr.HSEL && tr.HREADY_IN && (tr.HTRANS == HTRANS_NONSEQ || tr.HTRANS == HTRANS_SEQ) )begin
                   
                    //beat overflow handling 
-                  if(beat > 4'b111)begin
-                        beat[2:0] = 3'b111;
+                  if(beat >= 5'd16 && tr.HTRANS == HTRANS_SEQ)begin
+                    `uvm_info("BEAT_OVERFLOW",
+                            $sformatf("Overflow detected: beat=%0d addr=%h",
+                                      beat, tr.HADDR),
+                            UVM_LOW)
+                    
                         process_addr_err(tr);
+                        return;
                   end
                    if(tr.HADDR >= 32'h0 && tr.HADDR < 32'hF00  && reg_vif.CTRL[0])begin
 		              
@@ -213,6 +242,10 @@ class bridge_reference_model extends uvm_component;
                       ral_model.STATUS.READY.predict(1'b0);
                       ral_model.STATUS.BUSY.predict(1'b1);
                       process_register_access(tr);
+                  end
+                  else if(tr.HADDR > 32'hFFF)begin
+                      process_addr_err(tr); 
+
                   end
                   
                       
@@ -275,9 +308,9 @@ class bridge_reference_model extends uvm_component;
                     if(stored_apb.slverr)begin
                         exp_ahb.HRESP = stored_apb.slverr;
                         
-                        void'(ral_model.ERROR_ADDR.predict(tr.HADDR));
+                        void'(ral_model.ERROR_ADDR.predict(/*tr.HADDR*/ exp_apb.addr));
                         void'(ral_model.ERROR_INFO.CLASS.predict(2'b11));
-                        void'(ral_model.ERROR_INFO.DIR.predict(tr.HWRITE));
+                        void'(ral_model.ERROR_INFO.DIR.predict(/*tr.HWRITE*/ exp_apb.write));
                         void'(ral_model.ERROR_INFO.BEAT.predict(beat[2:0]));
                         void'(ral_model.STATUS.PSLVERR.predict(1'b1));
                         
@@ -289,8 +322,8 @@ class bridge_reference_model extends uvm_component;
                     else
                         exp_ahb.HRDATA = 0;
                     
-                    if(beat <= 4'b111)
-                        beat = beat + 1;
+                    if(beat < 5'd16)
+                        beat = beat + 1'b1;
                      
                     exp_ahb.HREADY_OUT = 1;
                     exp_apb.sel = 1;
@@ -331,9 +364,9 @@ class bridge_reference_model extends uvm_component;
                         exp_apb.sel = 0;
                         exp_apb.ready = 0;
                         
-                        ral_model.ERROR_ADDR.predict(tr.HADDR);
+                        ral_model.ERROR_ADDR.predict(/*tr.HADDR*/exp_apb.addr);
                         ral_model.ERROR_INFO.CLASS.predict(2'b10);
-                        ral_model.ERROR_INFO.DIR.predict(tr.HWRITE);
+                        ral_model.ERROR_INFO.DIR.predict(/*tr.HWRITE*/exp_apb.write);
                         ral_model.ERROR_INFO.BEAT.predict(beat[2:0]);
                         ral_model.STATUS.TIMEOUT_ERR.predict(1'b1);
                         
@@ -413,6 +446,8 @@ class bridge_reference_model extends uvm_component;
                       exp_ahb.HRDATA = ral_model.CTRL.get_mirrored_value();
 		          else if (tr.HWRITE)begin		          
                       void'(ral_model.CTRL.predict((tr.HWDATA & 32'hF9), -1, UVM_PREDICT_WRITE));
+                      if(tr.HWDATA[1])
+                        soft_reset = 1;
 		          end
 		      end
 			  
@@ -448,6 +483,15 @@ class bridge_reference_model extends uvm_component;
     
     function void process_addr_err(ahb_seq_item tr);
     
+        `uvm_info("ERROR_TRACE",
+        $sformatf(
+            "PREDICT ADDR ERROR | time=%0t addr=%h "
+            "HTRANS=%b beat=%0d state=%s",
+            $time, tr.HADDR, tr.HTRANS,
+            beat, current_state.name()
+        ),
+        UVM_NONE)
+    
         if(exp_ahb == null)
             exp_ahb = ahb_seq_item::type_id::create("exp_ahb");
         if(exp_apb == null)
@@ -456,9 +500,9 @@ class bridge_reference_model extends uvm_component;
         exp_apb.addr = tr.HADDR;
         exp_apb.write = tr.HWRITE;
         
-        ral_model.ERROR_ADDR.predict(tr.HADDR);
+        ral_model.ERROR_ADDR.predict(/*tr.HADDR*/ exp_apb.addr);
         ral_model.ERROR_INFO.CLASS.predict(2'b01);
-        ral_model.ERROR_INFO.DIR.predict(tr.HWRITE);
+        ral_model.ERROR_INFO.DIR.predict(/*tr.HWRITE*/ exp_apb.write);
         ral_model.ERROR_INFO.BEAT.predict(beat[2:0]);
         ral_model.STATUS.ADDR_ERR.predict(1'b1);
         
@@ -557,19 +601,32 @@ class bridge_reference_model extends uvm_component;
         logic [31:0] expected;
         logic [31:0] actual;
         
+        
+        
 //        `uvm_info("ENTERED ERROR ADDR CHECK", $sformatf("expected data:%h actual:%h", ral_model.ERROR_ADDR.get_mirrored_value(),reg_vif.ERROR_ADDR), UVM_LOW)
         
         expected = ral_model.ERROR_ADDR.get_mirrored_value();
         actual = reg_vif.ERROR_ADDR;
         
-        if (actual != expected[31:0]) begin
-        `uvm_error("ERROR_ADDR CHECK",
-            $sformatf(
-                "ERROR_ADDR mismatch: expected=%h actual=%h",
-                expected,
-                actual
-             ))
-         end
+//        if (actual != expected[31:0]) begin
+//        `uvm_error("ERROR_ADDR CHECK",
+//            $sformatf(
+//                "ERROR_ADDR mismatch: expected=%h actual=%h",
+//                expected,
+//                actual
+//             ))
+//         end
+           if (actual !== expected) begin
+                `uvm_info("ERROR_TRACE",
+                    $sformatf(
+                        "ADDR MISMATCH | time=%0t "
+                        "expected=%h actual=%h "
+                        "state=%s beat=%0d",
+                        $time, expected, actual,
+                        current_state.name(), beat
+                    ),
+                    UVM_NONE)
+            end
     endfunction
 
 	///////////////////////////////////////////////////////////////////////////

@@ -201,8 +201,8 @@ ctrl_en: coverpoint reg_vif.CTRL[0]
 
 ctrl_soft_rst: coverpoint reg_vif.CTRL[1]
 {
-    bins soft_reset_high = {1};
-    illegal_bins soft_reset_low = {0};
+    illegal_bins soft_reset_high = {1};
+    bins soft_reset_low = {0};
 }
 
 ctrl_reserved_mid: coverpoint reg_vif.CTRL[2]

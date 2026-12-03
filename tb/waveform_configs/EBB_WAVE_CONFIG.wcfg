@@ -19,12 +19,12 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="518,928.979 ns"></ZoomStartTime>
-      <ZoomEndTime time="519,055.107 ns"></ZoomEndTime>
-      <Cursor1Time time="518,675.000 ns"></Cursor1Time>
+      <ZoomStartTime time="539,450.746 ns"></ZoomStartTime>
+      <ZoomEndTime time="539,656.273 ns"></ZoomEndTime>
+      <Cursor1Time time="539,485.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="162"></NameColumnWidth>
+      <NameColumnWidth column_width="152"></NameColumnWidth>
       <ValueColumnWidth column_width="72"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="4" />
@@ -223,6 +223,15 @@
       <wvobject fp_name="/top/dut/addr_err" type="logic">
          <obj_property name="ElementShortName">addr_err</obj_property>
          <obj_property name="ObjectShortName">addr_err</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/error_addr_reg" type="array">
+         <obj_property name="ElementShortName">error_addr_reg[31:0]</obj_property>
+         <obj_property name="ObjectShortName">error_addr_reg[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/error_info_reg" type="array">
+         <obj_property name="ElementShortName">error_info_reg[31:0]</obj_property>
+         <obj_property name="ObjectShortName">error_info_reg[31:0]</obj_property>
+         <obj_property name="isExpanded"></obj_property>
       </wvobject>
    </wvobject>
 </wave_config>

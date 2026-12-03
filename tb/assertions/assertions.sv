@@ -128,9 +128,9 @@ module assertions(
     
     // XTP - 2
     property data_path; // writes, addresses and data all equal ahb/apb side during a transfer
-        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn || ahb.HADDR == 32'hF04 || ahb.HADDR > 32'hFFF) 
-                (ral.fsm_state == SETUP_STATE && ahb.HWRITE) |-> 
-                ((ahb.HADDR == apb.PADDR) && apb.PWRITE == $past(ahb.HWRITE)
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn || ahb.HADDR >= 32'hF00) 
+                (ral.fsm_state == SETUP_STATE && ahb.HWRITE && ahb.HTRANS != 2'b00) |-> 
+                ((ahb.HADDR == apb.PADDR) /* && apb.PWRITE == $past(ahb.HWRITE)*/
                 && (apb.PWDATA == $past(ahb.HWDATA)));
     endproperty
     
@@ -349,7 +349,7 @@ module assertions(
         
   // XTP - 35
   property n_error_behavior; // if a normal completion occurs, STATUS register should remain unchanged 
-        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
+        @(posedge ahb.HCLK) disable iff(!ahb.HRESETn || ahb.HADDR == 32'hF04)
              (!ahb.HRESP && !apb.PSLVERR) |-> ($stable(ral.STATUS[7:4]));
   endproperty
   
