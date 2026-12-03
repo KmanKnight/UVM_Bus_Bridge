@@ -26,7 +26,7 @@ module top;
     import test_pkg::*;
     
     
-    bit SHUFFLE_EN = 1;
+    bit SHUFFLE_EN = 0;
     
     bit clk;
     always #5 clk = ~clk;
@@ -94,9 +94,10 @@ module top;
 //        run_test("single_write_test"); //PASSED
         
             //Library Test
-//            run_test("lib_test");        
+            run_test("lib_test");        
         // Luther Tests
 //          run_test("soft_reset_mid_transfer_test");
+//          run_test("soft_reset_test");
 //        run_test("stall_transfer_test"); // PASSED
 //        run_test("target_error_init_test"); // FAILED, doesn't seem to flag the PSLVERR flag
 //        run_test("timeout_error_init_test"); // cannot run
@@ -104,7 +105,7 @@ module top;
 //        run_test("write_read_read_stall_test"); // FAILED, test appears null when running
 //        run_test("mid_beat_en_test"); // FAILED, test appears to not clear enable CTRL[0] must also end in finished transfer to display UVM report
           
-          run_test();
+        run_test();
         
     end
     

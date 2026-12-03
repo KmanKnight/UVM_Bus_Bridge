@@ -19,26 +19,28 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
-      <ZoomEndTime time="54.654 ns"></ZoomEndTime>
-      <Cursor1Time time="75.000 ns"></Cursor1Time>
+      <ZoomStartTime time="14,313.313 ns"></ZoomStartTime>
+      <ZoomEndTime time="14,592.118 ns"></ZoomEndTime>
+      <Cursor1Time time="14,525.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="196"></NameColumnWidth>
+      <NameColumnWidth column_width="184"></NameColumnWidth>
       <ValueColumnWidth column_width="61"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="7" />
+   <WVObjectSize size="8" />
    <wave_markers>
-      <marker time="1745000" label="" />
-      <marker time="1415000" label="" />
-      <marker time="5735000" label="" />
-      <marker time="2520245000" label="" />
-      <marker time="695000" label="" />
-      <marker time="2445875000" label="" />
+      <marker time="13485000" label="" />
+      <marker time="15995000" label="" />
+      <marker time="16015000" label="" />
+      <marker time="14525000" label="" />
    </wave_markers>
    <wvobject fp_name="/top/ahb_vif/CURRENT_TEST" type="array">
       <obj_property name="ElementShortName">CURRENT_TEST[5:0]</obj_property>
       <obj_property name="ObjectShortName">CURRENT_TEST[5:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top/dut/state" type="array">
+      <obj_property name="ElementShortName">state[1:0]</obj_property>
+      <obj_property name="ObjectShortName">state[1:0]</obj_property>
    </wvobject>
    <wvobject fp_name="group14" type="group">
       <obj_property name="label">AHB_SIGNALS</obj_property>
@@ -187,10 +189,6 @@
       <obj_property name="label">DUT_INTERNAL</obj_property>
       <obj_property name="DisplayName">label</obj_property>
       <obj_property name="isExpanded"></obj_property>
-      <wvobject fp_name="/top/dut/state" type="array">
-         <obj_property name="ElementShortName">state[1:0]</obj_property>
-         <obj_property name="ObjectShortName">state[1:0]</obj_property>
-      </wvobject>
       <wvobject fp_name="/top/dut/next_state" type="array">
          <obj_property name="ElementShortName">next_state[1:0]</obj_property>
          <obj_property name="ObjectShortName">next_state[1:0]</obj_property>

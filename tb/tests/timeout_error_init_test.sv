@@ -31,42 +31,46 @@ class timeout_error_init_test extends reg_base_test;
 		reset = reset_seq::type_id::create("initial_reset");
         reset.start(env.m_a_agent.sequencer);
         
-        // enable timeout with TIMEOUT_VAL = 0
-        write_register(env.reg_model.CTRL, 32'h00000089);
+        repeat(5000) begin
         
-        seq = timeout_error_init_seq::type_id::create("write_timeout");
-        seq.transfer_addr = 32'h0000_0100;
-        seq.transfer_write = 1'b1;
-        seq.start(env.m_a_agent.sequencer);
+            // enable timeout with TIMEOUT_VAL = 0
+            write_register(env.reg_model.CTRL, 32'h00000089);
+            
+            seq = timeout_error_init_seq::type_id::create("write_timeout");
+            seq.transfer_addr = 32'h0000_0100;
+            seq.transfer_write = 1'b1;
+            seq.start(env.m_a_agent.sequencer);
+            
+            repeat(10) @(negedge vif.HCLK);
+            
+            seq = timeout_error_init_seq::type_id::create("read_timeout");
+            seq.transfer_addr = 32'h0000_0004;
+            seq.transfer_write = 1'b0;
+            seq.start(env.m_a_agent.sequencer);
+            
+            repeat(10) @(negedge vif.HCLK);
+            
+            // soft reset
+            write_register(env.reg_model.CTRL, 32'h0000_008B);
+            
+            repeat (10) @(negedge vif.HCLK);
+            
+            // generate another timeout
+            write_register(env.reg_model.CTRL, 32'h0000_0089);
+            
+            seq = timeout_error_init_seq::type_id::create("before_hard_reset");
+            seq.transfer_addr = 32'h0000_0108;
+            seq.transfer_write = 1'b1;
+            seq.start(env.m_a_agent.sequencer);
+            
+            repeat (10) @(negedge vif.HCLK);
+            
+            reset = reset_seq::type_id::create("final_reset");
+            reset.start(env.m_a_agent.sequencer);
+            
+            repeat (10) @(negedge vif.HCLK);
         
-        repeat(10) @(negedge vif.HCLK);
-        
-        seq = timeout_error_init_seq::type_id::create("read_timeout");
-        seq.transfer_addr = 32'h0000_0004;
-        seq.transfer_write = 1'b0;
-        seq.start(env.m_a_agent.sequencer);
-        
-        repeat(10) @(negedge vif.HCLK);
-        
-        // soft reset
-        write_register(env.reg_model.CTRL, 32'h0000_008B);
-        
-        repeat (10) @(negedge vif.HCLK);
-        
-        // generate another timeout
-        write_register(env.reg_model.CTRL, 32'h0000_0089);
-        
-        seq = timeout_error_init_seq::type_id::create("before_hard_reset");
-        seq.transfer_addr = 32'h0000_0108;
-        seq.transfer_write = 1'b1;
-        seq.start(env.m_a_agent.sequencer);
-        
-        repeat (10) @(negedge vif.HCLK);
-        
-        reset = reset_seq::type_id::create("final_reset");
-        reset.start(env.m_a_agent.sequencer);
-        
-        repeat (10) @(negedge vif.HCLK);
+        end
         
         phase.drop_objection(this);
     

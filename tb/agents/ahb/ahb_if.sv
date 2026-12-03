@@ -12,23 +12,24 @@ interface ahb_if (input logic HCLK);
 
     //ENUM FOR TEST BEING RAN
     typedef enum logic[5:0]{
-        INIT_RESET_TEST             = 0,
-        REGISTER_TRANSFER_TEST      = 7,
-        SOFT_RESET_TEST             = 8,
-        SINGLE_WRITE_TEST           = 12,
-        SINGLE_READ_TEST            = 13,
-        MULTI_TRANS_TEST            = 15,
-        STALL_TRANSFER_TEST         = 22,
-        MULTI_RESET_TEST            = 27,
-        MID_RESSET_TEST             = 28,
-        ADDRESS_ERROR_TEST          = 32,
-        TARGET_ERROR_INIT_TEST      = 33,
-        TIMEOUT_ERROR_INIT_TEST     = 34,
-        TIMEOUT_STALL_TEST          = 39,
-        MID_BEAT_EN_TEST            = 41,
-        WRITE_READ_READ_STALL_TEST  = 42,
-        STICKY_FLAG_CLEAR           = 6'b111110,
-        NONE                        = 6'b111111
+        INIT_RESET_TEST                 = 0,
+        REGISTER_TRANSFER_TEST          = 7,
+        SOFT_RESET_TEST                 = 8,
+        SOFT_RESET_MID_TRANSFER_TEST    = 11,
+        SINGLE_WRITE_TEST               = 12,
+        SINGLE_READ_TEST                = 13,
+        MULTI_TRANS_TEST                = 15,
+        STALL_TRANSFER_TEST             = 22,
+        MULTI_RESET_TEST                = 27,
+        MID_RESSET_TEST                 = 28,
+        ADDRESS_ERROR_TEST              = 32,
+        TARGET_ERROR_INIT_TEST          = 33,
+        TIMEOUT_ERROR_INIT_TEST         = 34,
+        TIMEOUT_STALL_TEST              = 39,
+        MID_BEAT_EN_TEST                = 41,
+        WRITE_READ_READ_STALL_TEST      = 42,
+        STICKY_FLAG_CLEAR               = 6'b111110,
+        NONE                            = 6'b111111
     } TEST_T;
 
     TEST_T CURRENT_TEST;

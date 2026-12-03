@@ -45,7 +45,10 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 				seq_item_port.item_done();
 				T_DONE.trigger();
 			end
-	      end else if(vif.HREADY_OUT && vif.HRESP) clear_stickys();
+	      end else if(vif.HREADY_OUT && vif.HRESP) begin
+                        clear_stickys();
+                        repeat(1) @(posedge vif.HCLK);
+                   end
 	      else if(!multi_trans || vif.HRESP) drive_idle();
 	   end
 	endtask
