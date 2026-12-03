@@ -546,7 +546,7 @@ class bridge_reference_model extends uvm_component;
         actual = reg_vif.STATUS;
 //        if(tr.HRESETn)begin
         if (actual != expected[31:0]) begin
-         `uvm_error("STATUS_CHECK_2.0",
+         `uvm_error("STATUS_CHECK",
             $sformatf(
                 {"STATUS mismatch: FSM=%s\n",
                  "[STATUS]       EXPECTED  ACTUAL\n",

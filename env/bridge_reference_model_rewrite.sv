@@ -88,9 +88,6 @@ class bridge_reference_model extends uvm_component;
     
     virtual function void write_apb(apb_seq_item tr);
     
-        `uvm_info("BUILD_CHECK_2026",
-        "UPDATED REFERENCE MODEL IS EXECUTING",
-        UVM_NONE)
     
         if (tr == null)
             `uvm_fatal("NULL_APB", "Received null APB transaction")
@@ -104,6 +101,18 @@ class bridge_reference_model extends uvm_component;
     endfunction
     
     virtual function void write_ahb(ahb_seq_item tr);
+    
+        `uvm_info("AHB_INPUT",
+        $sformatf("time=%0t RESET=%b SOFT_RESET=%b HSEL=%b HREADY_IN=%b HTRANS=%b HADDR=%h STATE=%s",
+            $time,
+            tr.HRESETn,
+            soft_reset,
+            tr.HSEL,
+            tr.HREADY_IN,
+            tr.HTRANS,
+            tr.HADDR,
+            current_state.name()),
+        UVM_NONE)
     
 //    if(tr.HTRANS == HTRANS_IDLE || tr.HTRANS == HTRANS_IDLE_2 || tr.HTRANS == HTRANS_NONSEQ)
 //        beat = 4'b0;
@@ -147,16 +156,6 @@ class bridge_reference_model extends uvm_component;
     
     function void predict_reset(ahb_seq_item tr); begin
     
-        `uvm_info("ERROR_TRACE",
-        $sformatf(
-            "RESET PREDICTED | time=%0t "
-            "HRESETn=%b soft_reset=%b "
-            "old_expected_addr=%h actual_addr=%h",
-            $time, tr.HRESETn, soft_reset,
-            ral_model.ERROR_ADDR.get_mirrored_value(),
-            reg_vif.ERROR_ADDR
-        ),
-        UVM_NONE)
     
         if(exp_ahb == null)
             exp_ahb = ahb_seq_item::type_id::create("exp_ahb");
@@ -204,11 +203,6 @@ class bridge_reference_model extends uvm_component;
                   
                    //beat overflow handling 
                   if(beat >= 5'd16 && tr.HTRANS == HTRANS_SEQ)begin
-                    `uvm_info("BEAT_OVERFLOW",
-                            $sformatf("Overflow detected: beat=%0d addr=%h",
-                                      beat, tr.HADDR),
-                            UVM_LOW)
-                    
                         process_addr_err(tr);
                         return;
                   end
@@ -483,15 +477,6 @@ class bridge_reference_model extends uvm_component;
     
     function void process_addr_err(ahb_seq_item tr);
     
-        `uvm_info("ERROR_TRACE",
-        $sformatf(
-            "PREDICT ADDR ERROR | time=%0t addr=%h "
-            "HTRANS=%b beat=%0d state=%s",
-            $time, tr.HADDR, tr.HTRANS,
-            beat, current_state.name()
-        ),
-        UVM_NONE)
-    
         if(exp_ahb == null)
             exp_ahb = ahb_seq_item::type_id::create("exp_ahb");
         if(exp_apb == null)
@@ -561,7 +546,7 @@ class bridge_reference_model extends uvm_component;
         actual = reg_vif.STATUS;
 //        if(tr.HRESETn)begin
         if (actual != expected[31:0]) begin
-         `uvm_error("STATUS_CHECK_2.0",
+         `uvm_error("STATUS_CHECK",
             $sformatf(
                 {"STATUS mismatch: FSM=%s\n",
                  "[STATUS]       EXPECTED  ACTUAL\n",
@@ -608,25 +593,15 @@ class bridge_reference_model extends uvm_component;
         expected = ral_model.ERROR_ADDR.get_mirrored_value();
         actual = reg_vif.ERROR_ADDR;
         
-//        if (actual != expected[31:0]) begin
-//        `uvm_error("ERROR_ADDR CHECK",
-//            $sformatf(
-//                "ERROR_ADDR mismatch: expected=%h actual=%h",
-//                expected,
-//                actual
-//             ))
-//         end
-           if (actual !== expected) begin
-                `uvm_info("ERROR_TRACE",
-                    $sformatf(
-                        "ADDR MISMATCH | time=%0t "
-                        "expected=%h actual=%h "
-                        "state=%s beat=%0d",
-                        $time, expected, actual,
-                        current_state.name(), beat
-                    ),
-                    UVM_NONE)
-            end
+        if (actual != expected[31:0]) begin
+        `uvm_error("ERROR_ADDR CHECK",
+            $sformatf(
+                "ERROR_ADDR mismatch: expected=%h actual=%h",
+                expected,
+                actual
+             ))
+         end
+          
     endfunction
 
 	///////////////////////////////////////////////////////////////////////////
