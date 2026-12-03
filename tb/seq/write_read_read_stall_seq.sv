@@ -1,4 +1,4 @@
-// XTP 41
+// XTP 42
 
 class write_read_read_stall_seq extends uvm_sequence #(ahb_seq_item);
 
@@ -43,6 +43,10 @@ class write_read_read_stall_seq extends uvm_sequence #(ahb_seq_item);
 		  req.HSIZE = 3'b010; // WORD
 		  req.HBURST = 3'b000; // SINGLE
 		  req.CURRENT_TEST = 42;
+		  req.HSEL = 1'b1;
+		  req.HREADY_IN = 1'b1;
+		  req.multi_trans = 1'b0;
+		  req.is_mid_reset = 1'b0;
 		  
 		  finish_item(req);
 		
@@ -60,6 +64,7 @@ class write_read_read_stall_seq extends uvm_sequence #(ahb_seq_item);
         req.HTRANS = 2'b00;
         req.HBURST = 3'b000;
         req.CURRENT_TEST = 42;
+        req.HSIZE = 3'b010;
         		
 		finish_item(req);
 		
