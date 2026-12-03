@@ -1,0 +1,5 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Bus_Bridge/smoke_tests/test/coverage_test/fifo_coverage.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Bus_Bridge/smoke_tests/test/coverage_test/fifo_if.sv" into library xil_defaultlib
+WARNING: [VRFC 10-3609] overwriting previous definition of interface 'fifo_if' [C:/Users/karst/Documents/Projects/UVM_Bus_Bridge/smoke_tests/test/coverage_test/fifo_if.sv:3]
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Bus_Bridge/smoke_tests/test/coverage_test/tb_top.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_top

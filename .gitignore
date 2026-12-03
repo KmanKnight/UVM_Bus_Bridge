@@ -1,0 +1,13 @@
+logs/
+xsim.dir/
+sim_out/
+xsim.dir/
+
+/xvlog.pb
+/xelab.pb
+/sim.log
+/xcrg.log
+/compile.log
+/xsim.jou
+
+dfx_runtime.txt
