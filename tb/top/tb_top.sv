@@ -94,7 +94,7 @@ module top;
 //        run_test("single_write_test"); //PASSED
         
             //Library Test
-//            run_test("lib_test");        
+            run_test("lib_test");        
         // Luther Tests
 //          run_test("soft_reset_mid_transfer_test");
 //        run_test("stall_transfer_test"); // PASSED

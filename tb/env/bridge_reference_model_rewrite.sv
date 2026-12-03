@@ -178,12 +178,15 @@ class bridge_reference_model extends uvm_component;
         
             if(tr.HSEL && tr.HREADY_IN && (tr.HTRANS == HTRANS_NONSEQ || tr.HTRANS == HTRANS_SEQ) )begin
                   
-                  // beat overflow handling 
-//                  if(beat > 4'b111)begin
-//                        beat[2:0] = 3'b111;
-//                        process_addr_err(tr);
-//                  end
+                   //beat overflow handling 
+                  if(beat > 4'b111)begin
+                        beat[2:0] = 3'b111;
+                        process_addr_err(tr);
+                  end
                    if(tr.HADDR >= 32'h0 && tr.HADDR < 32'hF00  && reg_vif.CTRL[0])begin
+		              
+		            void'(ral_model.STATUS.READY.predict(1'b1));
+                    void'(ral_model.STATUS.BUSY.predict(1'b0));
 		              
 		              if(tr.HRESETn && !reg_vif.CTRL[1])begin
                           exp_apb = apb_seq_item::type_id::create("exp_apb");
@@ -206,14 +209,15 @@ class bridge_reference_model extends uvm_component;
 		              current_state = FSM_SETUP;
 		              
 		              end
-                  else if(tr.HADDR <= 32'hFFF)
+                  else if(tr.HADDR <= 32'hFFF)begin
+                      ral_model.STATUS.READY.predict(1'b0);
+                      ral_model.STATUS.BUSY.predict(1'b1);
                       process_register_access(tr);
+                  end
                   
                       
-//                  ral_model.STATUS.READY.predict(1'b1);
-//                  ral_model.STATUS.BUSY.predict(1'b0);
-                    void'(ral_model.STATUS.READY.predict(1'b0));
-                    void'(ral_model.STATUS.BUSY.predict(1'b1));
+//                  
+
                   
             end
             else begin
@@ -231,8 +235,8 @@ class bridge_reference_model extends uvm_component;
                     
 //                 ral_model.STATUS.READY.predict(1'b1);
 //                 ral_model.STATUS.BUSY.predict(1'b0);
-                   void'(ral_model.STATUS.READY.predict(1'b0));
-                   void'(ral_model.STATUS.BUSY.predict(1'b1));
+                   void'(ral_model.STATUS.READY.predict(1'b1));
+                   void'(ral_model.STATUS.BUSY.predict(1'b0));
             end
             
         end
@@ -265,8 +269,8 @@ class bridge_reference_model extends uvm_component;
                     exp_apb.slverr = 0;
 //                    ral_model.STATUS.READY.predict(1'b1);
 //                    ral_model.STATUS.BUSY.predict(1'b0);
-                      void'(ral_model.STATUS.READY.predict(1'b0));
-                      void'(ral_model.STATUS.BUSY.predict(1'b1));
+//                      void'(ral_model.STATUS.READY.predict(1'b0));
+//                      void'(ral_model.STATUS.BUSY.predict(1'b1));
                     // target error handling
                     if(stored_apb.slverr)begin
                         exp_ahb.HRESP = stored_apb.slverr;
@@ -295,15 +299,15 @@ class bridge_reference_model extends uvm_component;
                     current_state = FSM_IDLE;
                     
                     if(tr.HRESETn)begin 
-                        void'(ral_model.STATUS.READY.predict(1'b0));
-                        void'(ral_model.STATUS.BUSY.predict(1'b1));
+                        void'(ral_model.STATUS.READY.predict(1'b1));
+                        void'(ral_model.STATUS.BUSY.predict(1'b0));
                         
 //                        check_status_register();
                     end
                         
                     check_ctrl_register();
 //                    if(ral_model.STATUS.BUSY.predict(1'b1))
-//                        check_status_register();
+                    check_status_register();
                     check_error_addr_register();
                     check_error_info_register();
                     
@@ -311,6 +315,10 @@ class bridge_reference_model extends uvm_component;
                     ahb_expected_out.write(exp_ahb);
                     
                     stored_apb = null;
+                    
+                    if(reg_vif.CTRL[7])
+                        cycle = cycle + 1;
+                    end
                     
                 end
                 else begin
@@ -334,8 +342,8 @@ class bridge_reference_model extends uvm_component;
 //                        ral_model.STATUS.READY.predict(1'b1);
 //                        ral_model.STATUS.BUSY.predict(1'b0);
                         if(tr.HRESETn)begin
-                            void'(ral_model.STATUS.READY.predict(1'b0));
-                            void'(ral_model.STATUS.BUSY.predict(1'b1));
+                            void'(ral_model.STATUS.READY.predict(1'b1));
+                            void'(ral_model.STATUS.BUSY.predict(1'b0));
                             
 //                            if(ral_model.STATUS.BUSY.predict(1'b1))
 //                                check_status_register();
@@ -343,7 +351,7 @@ class bridge_reference_model extends uvm_component;
                         
                         
                         check_ctrl_register();
-                        
+                        check_status_register();
                         check_error_addr_register();
                         check_error_info_register();
                         
@@ -354,8 +362,8 @@ class bridge_reference_model extends uvm_component;
                         
                     end
                     else begin
-                        void'(ral_model.STATUS.READY.predict(1'b0));
-                        void'(ral_model.STATUS.BUSY.predict(1'b1));
+//                        void'(ral_model.STATUS.READY.predict(1'b0));
+//                        void'(ral_model.STATUS.BUSY.predict(1'b1));
                     end
                     if(reg_vif.CTRL[7])
                         cycle = cycle + 1;
@@ -371,7 +379,7 @@ class bridge_reference_model extends uvm_component;
                 
 //            current_state = FSM_IDLE;   
                 
-        end
+//        end
 //        FSM_COMPLETE:begin
         
 //            apb_expected_out.write(exp_apb);
@@ -461,8 +469,8 @@ class bridge_reference_model extends uvm_component;
         exp_apb.sel = 0;
         
         if(tr.HRESETn)begin
-            void'(ral_model.STATUS.READY.predict(1'b0));
-            void'(ral_model.STATUS.BUSY.predict(1'b1));
+            void'(ral_model.STATUS.READY.predict(1'b1));
+            void'(ral_model.STATUS.BUSY.predict(1'b0));
             
 //            if(ral_model.STATUS.BUSY.predict(1'b1))
 //                check_status_register();
