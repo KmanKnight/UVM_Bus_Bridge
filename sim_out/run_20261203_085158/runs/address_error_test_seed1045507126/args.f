@@ -1,0 +1,3 @@
+-testplusarg UVM_TESTNAME=address_error_test
+--sv_seed 1045507126
+--log sim.log

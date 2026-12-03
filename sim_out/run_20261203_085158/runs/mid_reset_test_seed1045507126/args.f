@@ -1,0 +1,3 @@
+-testplusarg UVM_TESTNAME=mid_reset_test
+--sv_seed 1045507126
+--log sim.log

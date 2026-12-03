@@ -1,0 +1,15 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Design/tb/seq/seq_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Design/tb/agents/apb/apb_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Design/tb/agents/ahb/ahb_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Design/tb/ral/ral_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Design/tb/env/env_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Design/tb/tests/test_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Design/design/DUT_111_2.sv" into library work
+INFO: [VRFC 10-311] analyzing module ahb_apb_bridge
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Design/tb/assertions/assertions.sv" into library work
+INFO: [VRFC 10-311] analyzing module assertions
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Design/tb/agents/ahb/ahb_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Design/tb/agents/apb/apb_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Design/tb/env/reg_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/karst/Documents/Projects/UVM_Design/tb/top/tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module top

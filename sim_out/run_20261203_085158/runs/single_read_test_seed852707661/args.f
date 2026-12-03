@@ -1,0 +1,3 @@
+-testplusarg UVM_TESTNAME=single_read_test
+--sv_seed 852707661
+--log sim.log

@@ -1,0 +1,46 @@
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe top --relax -L uvm -timescale 1ns/1ps -s sim_snapshot --log sim_out/compile/elaborate.log 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3597] non-void function 'capture_pins' called as a task without void casting [tb/agents/ahb/ahb_monitor.sv:27]
+WARNING: [VRFC 10-2649] an enum variable may only be assigned the same enum typed variable or one of its values [tb/agents/ahb/ahb_driver.sv:76]
+WARNING: [VRFC 10-2649] an enum variable may only be assigned the same enum typed variable or one of its values [tb/agents/ahb/ahb_driver.sv:102]
+WARNING: [VRFC 10-3597] non-void function 'get' called as a task without void casting [tb/seq/bridge_seq_lib.sv:40]
+WARNING: [VRFC 10-3597] non-void function 'predict' called as a task without void casting [tb/env/bridge_reference_model_rewrite.sv:435]
+WARNING: [VRFC 10-3597] non-void function 'predict' called as a task without void casting [tb/env/bridge_reference_model_rewrite.sv:436]
+WARNING: [VRFC 10-3597] non-void function 'predict' called as a task without void casting [tb/env/bridge_reference_model_rewrite.sv:437]
+WARNING: [VRFC 10-3597] non-void function 'predict' called as a task without void casting [tb/env/bridge_reference_model_rewrite.sv:438]
+WARNING: [VRFC 10-3597] non-void function 'predict' called as a task without void casting [tb/env/bridge_reference_model_rewrite.sv:439]
+WARNING: [VRFC 10-3597] non-void function 'predict' called as a task without void casting [tb/env/bridge_reference_model_rewrite.sv:230]
+WARNING: [VRFC 10-3597] non-void function 'predict' called as a task without void casting [tb/env/bridge_reference_model_rewrite.sv:231]
+WARNING: [VRFC 10-3597] non-void function 'predict' called as a task without void casting [tb/env/bridge_reference_model_rewrite.sv:333]
+WARNING: [VRFC 10-3597] non-void function 'predict' called as a task without void casting [tb/env/bridge_reference_model_rewrite.sv:334]
+WARNING: [VRFC 10-3597] non-void function 'predict' called as a task without void casting [tb/env/bridge_reference_model_rewrite.sv:335]
+WARNING: [VRFC 10-3597] non-void function 'predict' called as a task without void casting [tb/env/bridge_reference_model_rewrite.sv:336]
+WARNING: [VRFC 10-3597] non-void function 'predict' called as a task without void casting [tb/env/bridge_reference_model_rewrite.sv:337]
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : /proj/primebuilds/9999.0_PRIME_0428_0031/installs/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv, Line : 25561, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package work.seq_pkg
+Compiling package work.apb_pkg
+Compiling package work.test_pkg
+Compiling package work.ahb_pkg
+Compiling package work.env_pkg
+Compiling package work.ral_pkg
+Compiling module work.monitor_cb
+Compiling module work.ahb_if_default
+Compiling module work.responder_cb
+Compiling module work.monitor_cb
+Compiling module work.apb_if_default
+Compiling module work.bridge_reg_if_default
+Compiling module work.ahb_apb_bridge
+Compiling module work.assertions_default
+Compiling module work.top
+Built simulation snapshot sim_snapshot
