@@ -8,6 +8,7 @@ class multi_transfer_seq extends base_seq;
 	int rand_count;
 	int write_cntl;
 	int num_items;
+	int temp = 0;
 	
 //	int hburst_quant[bit[2:0]];
 //	hburst_quant[3'b000] = 1;
@@ -52,6 +53,7 @@ class multi_transfer_seq extends base_seq;
 			endcase
 			
 			repeat(num_items - 1) begin 
+			    temp++;
 				req = ahb_seq_item::type_id::create("req");
 				start_item(req);
 				if(!req.randomize() with {HADDR < 32'hEFF; })
@@ -62,7 +64,7 @@ class multi_transfer_seq extends base_seq;
 				req.HSIZE		<= 3'b010;
 				req.HBURST		<= hburst_num;
 				req.CURRENT_TEST 		<= 15;
-				req.multi_trans         <= 1;
+				req.multi_trans         <= temp == num_items - 1 ? 0 : 1;
 				finish_item(req);
 				if (req.HRESP) break;		
 			end

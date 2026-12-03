@@ -19,12 +19,12 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="14,313.313 ns"></ZoomStartTime>
-      <ZoomEndTime time="14,592.118 ns"></ZoomEndTime>
-      <Cursor1Time time="14,525.000 ns"></Cursor1Time>
+      <ZoomStartTime time="15,337.389 ns"></ZoomStartTime>
+      <ZoomEndTime time="15,551.724 ns"></ZoomEndTime>
+      <Cursor1Time time="16,255.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="184"></NameColumnWidth>
+      <NameColumnWidth column_width="180"></NameColumnWidth>
       <ValueColumnWidth column_width="61"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="8" />
@@ -33,6 +33,9 @@
       <marker time="15995000" label="" />
       <marker time="16015000" label="" />
       <marker time="14525000" label="" />
+      <marker time="16285000" label="" />
+      <marker time="16315000" label="" />
+      <marker time="16255000" label="" />
    </wave_markers>
    <wvobject fp_name="/top/ahb_vif/CURRENT_TEST" type="array">
       <obj_property name="ElementShortName">CURRENT_TEST[5:0]</obj_property>
@@ -107,9 +110,17 @@
          <obj_property name="ElementShortName">HWDATA[31:0]</obj_property>
          <obj_property name="ObjectShortName">HWDATA[31:0]</obj_property>
       </wvobject>
+      <wvobject fp_name="/top/dut/PWDATA" type="array">
+         <obj_property name="ElementShortName">PWDATA[31:0]</obj_property>
+         <obj_property name="ObjectShortName">PWDATA[31:0]</obj_property>
+      </wvobject>
       <wvobject fp_name="/top/dut/HADDR" type="array">
          <obj_property name="ElementShortName">HADDR[31:0]</obj_property>
          <obj_property name="ObjectShortName">HADDR[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top/dut/PADDR" type="array">
+         <obj_property name="ElementShortName">PADDR[31:0]</obj_property>
+         <obj_property name="ObjectShortName">PADDR[31:0]</obj_property>
       </wvobject>
       <wvobject type="divider" fp_name="divider16">
          <obj_property name="label">OUT</obj_property>
@@ -151,14 +162,6 @@
       <wvobject fp_name="/top/dut/PWRITE" type="logic">
          <obj_property name="ElementShortName">PWRITE</obj_property>
          <obj_property name="ObjectShortName">PWRITE</obj_property>
-      </wvobject>
-      <wvobject fp_name="/top/dut/PADDR" type="array">
-         <obj_property name="ElementShortName">PADDR[31:0]</obj_property>
-         <obj_property name="ObjectShortName">PADDR[31:0]</obj_property>
-      </wvobject>
-      <wvobject fp_name="/top/dut/PWDATA" type="array">
-         <obj_property name="ElementShortName">PWDATA[31:0]</obj_property>
-         <obj_property name="ObjectShortName">PWDATA[31:0]</obj_property>
       </wvobject>
       <wvobject type="divider" fp_name="divider27">
          <obj_property name="label">OUT</obj_property>

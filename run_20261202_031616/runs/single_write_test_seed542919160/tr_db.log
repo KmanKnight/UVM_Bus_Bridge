@@ -1,2 +1,0 @@
-  CREATE_STREAM @0 {NAME:r_seq T:Transactions SCOPE:uvm_test_top.env.m_a_agent.sequencer STREAM:1114}
-  CREATE_STREAM @15000 {NAME:seq T:Transactions SCOPE:uvm_test_top.env.m_a_agent.sequencer STREAM:1169}

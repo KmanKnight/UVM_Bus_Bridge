@@ -3,7 +3,7 @@ class ahb_seq_item extends uvm_sequence_item;
 	rand bit [31:0] HADDR; 		// HADDR
 	rand bit 		HWRITE;		// HWRITE
 	rand bit [31:0]	HWDATA;		// HWDATA
-	rand bit [2:0]  HBURST;
+	randc bit [2:0]  HBURST;
 		 bit [31:0] HRDATA;		// HRDATA
 		 bit [2:0]	HSIZE; // HSIZE, HBURST
 		 bit 		HRESP, HRESETn;		// HRESP

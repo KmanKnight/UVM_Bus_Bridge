@@ -324,10 +324,7 @@ module assertions(
    property err_int_en_behavior; // ERR_INT sets when ERR_INT_EN and any error occurs, otherwise only the individual  STATUS class flags are set
             @(posedge ahb.HCLK) disable iff(!ahb.HRESETn)
              (ral.CTRL[3] && ahb.HRESP) |-> 
-             ((ral.STATUS[7]|ral.STATUS[6]) || 
-             (ral.STATUS[7]|ral.STATUS[5]) ||
-             (ral.STATUS[7]|ral.STATUS[4])
-             );
+             (ral.STATUS[7:4]);
    endproperty
    
    assert_err_int_en_behavior: assert property(err_int_en_behavior)

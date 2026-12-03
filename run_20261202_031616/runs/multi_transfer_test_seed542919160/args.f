@@ -1,3 +1,0 @@
--testplusarg UVM_TESTNAME=multi_transfer_test
---sv_seed 542919160
---log sim.log

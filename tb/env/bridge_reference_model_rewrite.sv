@@ -102,17 +102,17 @@ class bridge_reference_model extends uvm_component;
     
     virtual function void write_ahb(ahb_seq_item tr);
     
-        `uvm_info("AHB_INPUT",
-        $sformatf("time=%0t RESET=%b SOFT_RESET=%b HSEL=%b HREADY_IN=%b HTRANS=%b HADDR=%h STATE=%s",
-            $time,
-            tr.HRESETn,
-            soft_reset,
-            tr.HSEL,
-            tr.HREADY_IN,
-            tr.HTRANS,
-            tr.HADDR,
-            current_state.name()),
-        UVM_NONE)
+//        `uvm_info("AHB_INPUT",
+//        $sformatf("time=%0t RESET=%b SOFT_RESET=%b HSEL=%b HREADY_IN=%b HTRANS=%b HADDR=%h STATE=%s",
+//            $time,
+//            tr.HRESETn,
+//            soft_reset,
+//            tr.HSEL,
+//            tr.HREADY_IN,
+//            tr.HTRANS,
+//            tr.HADDR,
+//            current_state.name()),
+//        UVM_NONE)
     
 //    if(tr.HTRANS == HTRANS_IDLE || tr.HTRANS == HTRANS_IDLE_2 || tr.HTRANS == HTRANS_NONSEQ)
 //        beat = 4'b0;
@@ -124,7 +124,7 @@ class bridge_reference_model extends uvm_component;
         beat = 5'd0;
     
     if (!tr.HRESETn)begin
-        `uvm_info("hard_reset","hard_reset",UVM_LOW)
+//        `uvm_info("hard_reset","hard_reset",UVM_LOW)
         predict_reset(tr);
         ral_model.CTRL.reset();
         soft_reset = 0;
@@ -133,7 +133,7 @@ class bridge_reference_model extends uvm_component;
     
     if (soft_reset)begin
 //        ral_model.CTRL.predict(1'b1);
-        `uvm_info("soft","soft",UVM_LOW)
+//        `uvm_info("soft","soft",UVM_LOW)
         predict_reset(tr);
         soft_reset = 0;
         return;
