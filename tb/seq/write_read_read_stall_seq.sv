@@ -10,6 +10,7 @@ class write_read_read_stall_seq extends uvm_sequence #(ahb_seq_item);
 	
 	task body();
 	
+	    `uvm_info("XTP_LINK", "XTP_LINK: write_read_read_stall", UVM_NONE)
 	    // enable bridge
 		req = ahb_seq_item::type_id::create("enable_req");		
 		

@@ -99,8 +99,8 @@ module top;
 //          run_test("soft_reset_mid_transfer_test");
 //          run_test("soft_reset_test");
 //        run_test("stall_transfer_test"); // PASSED
-//        run_test("target_error_init_test"); // FAILED, doesn't seem to flag the PSLVERR flag
-        run_test("timeout_error_init_test"); // cannot run
+        run_test("target_error_init_test"); // FAILED, doesn't seem to flag the PSLVERR flag
+//        run_test("timeout_error_init_test"); // cannot run
 //        run_test("timeout_stall_test"); // PASSED, only when CTRL[7] == 0, might need to be added
 //        run_test("write_read_read_stall_test"); // FAILED, test appears null when running
 //        run_test("mid_beat_en_test"); // FAILED, test appears to not clear enable CTRL[0] must also end in finished transfer to display UVM report

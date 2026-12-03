@@ -36,20 +36,33 @@ class ahb_monitor extends uvm_monitor;
 	endtask
 	
 	function capture_pins(ahb_seq_item tr);
-		tr.HRESETn		= vif.HRESETn;
-		tr.HWRITE		= vif.HWRITE;
-		tr.HTRANS		= vif.HTRANS;
-		tr.HSIZE		= vif.HSIZE;
-		tr.HBURST		= vif.HBURST;
-		tr.HADDR		= vif.HADDR;
-		tr.HWDATA		= vif.HWDATA;
-		tr.HRESP 		= vif.HRESP;
-		tr.HRDATA		= vif.HRDATA;
+//		tr.HRESETn		= vif.HRESETn;
+//		tr.HWRITE		= vif.HWRITE;
+//		tr.HTRANS		= vif.HTRANS;
+//		tr.HSIZE		= vif.HSIZE;
+//		tr.HBURST		= vif.HBURST;
+//		tr.HADDR		= vif.HADDR;
+//		tr.HWDATA		= vif.HWDATA;
+//		tr.HRESP 		= vif.HRESP;
+//		tr.HRDATA		= vif.HRDATA;
 		
-		// add these signals
-		tr.HSEL       = vif.HSEL;
-        tr.HREADY_IN  = vif.HREADY_IN;
-        tr.HREADY_OUT = vif.HREADY_OUT;
+//		// add these signals
+//		tr.HSEL       = vif.HSEL;
+//        tr.HREADY_IN  = vif.HREADY_IN;
+//        tr.HREADY_OUT = vif.HREADY_OUT;
+
+        tr.HRESETn   = vif.monitor_cb.HRESETn;
+        tr.HWRITE    = vif.monitor_cb.HWRITE;
+        tr.HTRANS    = vif.monitor_cb.HTRANS;
+        tr.HSIZE     = vif.monitor_cb.HSIZE;
+        tr.HBURST    = vif.monitor_cb.HBURST;
+        tr.HADDR     = vif.monitor_cb.HADDR;
+        tr.HWDATA    = vif.monitor_cb.HWDATA;
+        tr.HRESP     = vif.monitor_cb.HRESP;
+        tr.HRDATA    = vif.monitor_cb.HRDATA;
+        tr.HSEL      = vif.monitor_cb.HSEL;
+        tr.HREADY_IN = vif.monitor_cb.HREADY_IN;
+        tr.HREADY_OUT = vif.monitor_cb.HREADY_OUT;
 		
 	endfunction
 	

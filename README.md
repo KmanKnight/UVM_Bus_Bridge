@@ -110,14 +110,26 @@ Registers are accessed directly through the AHB port (they don't generate APB tr
 
 ### DUT Variants
 
-The `design/` folder holds several versions of the bridge, each with a different set of **mutations** (bugs injected on purpose). The testbench has to catch them. **The one that gets compiled is set in `filelist.f`** (currently `design/DUT_111_2.sv`). To verify a different version, change that one line.
+There are two folders of DUT versions. **The one that gets compiled is set in `filelist.f`** (currently `design/DUT_111_2.sv`, the clean version). To verify a different version, change that one line.
+
+**`design/`**: the versions used in the Vivado project.
 
 | File | Mutations |
 |---|---|
-| `DUT_111_2.sv` | **None.** Clean reference DUT |
-| `DUT_001.sv` | Some of the 3 mutations |
-| `DUT_001_1.sv` | Some of the 3 mutations |
-| `DUT_Bridge.sv` | **All 3 mutations** (fully mutated) |
+| `DUT_111_2.sv` | **None.** Clean reference DUT (all fixes applied) |
+| `DUT_001.sv` | Mix of mutations (M3 fixed) |
+| `DUT_001_1.sv` | Mix of mutations (M3 and one discovered bug fixed) |
+| `DUT_Bridge.sv` | **Fully mutated** (M1, M2, M3 and the timeout-threshold bug) |
+
+**`Mutated DUTs/`**: one file for every combination of the three mutations. Each digit in `DUT_xyz` says whether that fix is in the file (`1` = fixed, `0` = mutation still there).
+
+| Digit | Mutation | Fixed code |
+|---|---|---|
+| 1st (`1xx`) | **M1: Reset request gating** | `request_valid` includes `HRESETn` |
+| 2nd (`x1x`) | **M2: Long sequential transfer** | FSM transition checks `!long_seq` |
+| 3rd (`xx1`) | **M3: Soft reset during active transfer** | `soft_reset` no longer requires the FSM to be in IDLE |
+
+So `DUT_000.sv` has all three mutations and `DUT_111.sv` has none. The details for each bug (symptom, root cause, fix, and which test found it) are in [`Mutated DUTs/Bug Log.xlsx`](Mutated%20DUTs/Bug%20Log.xlsx) and summarized under [Results](#results).
 
 See [`design/Mirco-arch.md`](design/Mirco-arch.md) for the micro-architecture write-up.
 
@@ -153,18 +165,28 @@ UVM_Design/
 ├── filelist.f                    # Source list for xvlog (selects which DUT is compiled)
 ├── README.md
 ├── Mirco-arch.md                 # Bridge micro-architecture notes
-├── T_DUT.sv                      # Early directed (non-UVM) testbench for the bridge
 ├── .gitignore
 │
 ├── img/
 │   └── TLD.png                   # Top-level block diagram
 │
 ├── design/                       # DUT RTL
-│   ├── DUT_Bridge.sv             # All 3 mutations
+│   ├── DUT_Bridge.sv             # Fully mutated
 │   ├── DUT_001.sv                # Mix of mutations
 │   ├── DUT_001_1.sv              # Mix of mutations
-│   ├── DUT_111_2.sv              # No mutations
+│   ├── DUT_111_2.sv              # No mutations (active in filelist.f)
 │   └── Mirco-arch.md
+│
+├── Mutated DUTs/                 # Every combination of the 3 mutations (see DUT Variants)
+│   ├── DUT_000.sv                # All 3 mutations
+│   ├── DUT_001.sv
+│   ├── DUT_010.sv
+│   ├── DUT_011.sv
+│   ├── DUT_100.sv
+│   ├── DUT_101.sv
+│   ├── DUT_110.sv
+│   ├── DUT_111.sv                # No mutations
+│   └── Bug Log.xlsx              # Symptom, root cause, fix and detecting test for each bug
 │
 ├── tb/                           # UVM testbench
 │   ├── top/
@@ -312,10 +334,10 @@ Packages have to be compiled before anything that imports them, so the order mat
 
 ### 2. Pick a test
 
-`tb_top.sv` currently calls `run_test("lib_test")`, which runs the sequence library with sequences picked at random. To run a different test, either:
+`tb_top.sv` has one commented-out `run_test("<test_name>")` line per test, and ends with a plain `run_test();`. Keep **only one** `run_test` call active:
 
-- uncomment the `run_test("<test_name>")` line you want in `tb/top/tb_top.sv`, **or**
-- change it to `run_test();` and pass the name at runtime:
+- **By name in the code:** uncomment the line for the test you want (and comment out the plain `run_test();`).
+- **At runtime (recommended):** leave only `run_test();` active and pass the test name as a plusarg. This is also how the Makefile picks tests.
   ```tcl
   set_property -name {xsim.simulate.xsim.more_options} -value {-testplusarg UVM_TESTNAME=single_write_test} -objects [get_filesets sim_1]
   ```
@@ -413,14 +435,14 @@ sim_out/
 
 ## Test List
 
-All tests below are in the Makefile regression list.
+All 16 tests below are in the Makefile regression list (`TESTS`).
 
 | Test | Scenario |
 |---|---|
 | `init_reset_test` | Reset during idle sets the reset values; a following transfer completes normally |
 | `register_transfer_test` | AHB reads/writes to CTRL/STATUS/ERROR_ADDR/ERROR_INFO (`0xF00`–`0xF0C`) |
 | `soft_reset_test` | `CTRL.SOFT_RST` clears STATUS/error registers and returns the FSM to IDLE |
-| `soft_reset_mid_transfer_test` | `CTRL.SOFT_RST` during a transfer; in-flight beats are abandoned and the FSM returns to IDLE |
+| `soft_reset_mid_transfer_test` | `CTRL.SOFT_RST` during a transfer; in-flight beats are abandoned and the FSM returns to IDLE (caught M3) |
 | `single_write_test` | One AHB write becomes one APB write |
 | `single_read_test` | One AHB read becomes one APB read; `HRDATA` = `PRDATA` |
 | `multi_transfer_test` | Multi-beat NONSEQ → SEQ bursts and back-to-back transfers |
@@ -471,21 +493,45 @@ After `make regress`, open the merged report:
 
 ## Results
 
-> 📌 **Placeholder:** add final regression and coverage numbers / screenshots here.
+### Regression
 
-Archived regression from **12/2/2026** (`Regression Output/12-2-2026.txt`): 15 tests × 30 seeds = **450 runs, 300 PASS / 150 FAIL**.
-
-| Result | Tests |
-|---|---|
-| ✅ Pass (all seeds) | `init_reset`, `register_transfer`, `single_write`, `single_read`, `stall_transfer`, `multi_reset`, `mid_reset`, `timeout_stall`, `mid_beat_en`, `write_read_read_stall` |
-| ❌ Fail (all seeds) | `address_error`, `soft_reset`, `multi_transfer`, `target_error_init`, `timeout_error_init` |
+Latest **completed** regression: `sim_out/run_20261203_080157`, run on the clean DUT (`DUT_111_2.sv`), 15 tests × 2 seeds.
 
 | Metric | Value |
 |---|---|
-| Merged functional coverage | *TBD* |
-| Bugs found in DUT | *TBD* |
+| Total runs | 30 |
+| Pass / Fail | **24 / 6** |
+| Merged functional coverage | **98.72%** |
 
----
+| Result | Tests |
+|---|---|
+| ✅ Pass (all seeds) | `init_reset`, `register_transfer`, `single_write`, `single_read`, `multi_transfer`, `stall_transfer`, `multi_reset`, `mid_reset`, `address_error`, `timeout_stall`, `mid_beat_en`, `write_read_read_stall` |
+| ❌ Fail (all seeds) | `soft_reset`, `target_error_init`, `timeout_error_init` |
+
+Coverage by covergroup (same run):
+
+| Covergroup | Score |
+|---|---|
+| `ahb_cg` | 100% |
+| `apb_cg` | 100% |
+| `reg_cg` | 96.36% |
+| `ahb_reg_cross_cg` | 97.22% |
+| `apb_reg_cross_cg` | 100% |
+
+> A full 50-seed regression (`sim_out/run_20261203_085158`) has been started but has no summary yet. Run `make summary` and `make coverage` once it finishes, then update the tables above.
+
+### Bugs Found
+
+From [`Mutated DUTs/Bug Log.xlsx`](Mutated%20DUTs/Bug%20Log.xlsx):
+
+| Bug | Symptom | Root cause | Found by |
+|---|---|---|---|
+| **M1: Reset request gating** | `HRESP` asserts during hardware reset when an invalid active AHB request is present | `request_valid` did not include `HRESETn` | Not detected by the current UVM tests (targeted by XTP-27) |
+| **M2: Long sequential transfer** | A 17th SEQ beat can start an APB transfer using previously captured data | FSM transition did not check `long_seq` | Not detected by the current UVM tests (targeted by XTP-40) |
+| **M3: Soft reset during active transfer** | Soft reset ignored while an APB transfer is in progress | Soft-reset detection required the FSM to be in IDLE | ✅ `soft_reset_mid_transfer` (XTP-8) |
+| **Unintentional: Timeout threshold** | Timeout fires two counts later than specified | `timeout_last` used `2'b11` instead of `2'b01` | ✅ RTL/specification review |
+
+**Mutations detected by tests: 1 of 3.** One extra, unintended bug was found by review.
 
 ## Team
 
@@ -503,5 +549,6 @@ Archived regression from **12/2/2026** (`Regression Output/12-2-2026.txt`): 15 t
 ### Additional Docs
 
 - [`Mirco-arch.md`](Mirco-arch.md): bridge micro-architecture
+- [`Mutated DUTs/Bug Log.xlsx`](Mutated%20DUTs/Bug%20Log.xlsx): bug log for the mutations
 - [`smoke_tests/spec/spec_supplement--stevenm.md`](smoke_tests/spec/spec_supplement--stevenm.md): open spec questions and sponsor decisions
 - [`AI_use_logs/`](AI_use_logs/): AI usage disclosure logs

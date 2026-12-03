@@ -5,6 +5,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 	virtual ahb_if vif;
 	uvm_event T_DONE;
 	bit multi_trans;
+	bit no_interrupt;
 	
 	function new(string name = "ahb_driver", uvm_component parent = null);
 		super.new(name,parent);
@@ -18,13 +19,14 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 	
 	task run_phase(uvm_phase phase);
 	    T_DONE = uvm_event_pool::get_global("T_DONE");
-//		reset_dut();
+		reset_dut();
 		forever begin
 		  @(posedge vif.HCLK);
 		  if (vif.HREADY_OUT && !vif.HRESP) begin
 		  seq_item_port.try_next_item(req);
 		  	if (req) begin
 		  	    multi_trans = req.multi_trans;
+		  	    no_interrupt = req.no_interrupt;
 				
 				fork
 				    begin : drive_thread
@@ -45,7 +47,7 @@ class ahb_driver extends uvm_driver #(ahb_seq_item);
 				seq_item_port.item_done();
 				T_DONE.trigger();
 			end
-	      end else if(vif.HREADY_OUT && vif.HRESP) begin
+	      end else if(vif.HREADY_OUT && vif.HRESP && !no_interrupt) begin
                         clear_stickys();
                         repeat(1) @(posedge vif.HCLK);
                    end

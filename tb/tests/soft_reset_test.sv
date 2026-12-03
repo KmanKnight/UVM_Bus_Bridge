@@ -52,6 +52,7 @@ class soft_reset_test extends reg_base_test;
                 end
                 
                 write_register(env.reg_model.CTRL, 32'h0000002B);
+                write_register(env.reg_model.STATUS, 32'h000000F0);
                 
                 repeat (2) @(negedge vif.HCLK);
                 

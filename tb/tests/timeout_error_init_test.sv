@@ -31,7 +31,7 @@ class timeout_error_init_test extends reg_base_test;
 		reset = reset_seq::type_id::create("initial_reset");
         reset.start(env.m_a_agent.sequencer);
         
-        repeat(100) begin
+        repeat(5000) begin
         
             // enable timeout with TIMEOUT_VAL = 0
             write_register(env.reg_model.CTRL, 32'h00000089);
