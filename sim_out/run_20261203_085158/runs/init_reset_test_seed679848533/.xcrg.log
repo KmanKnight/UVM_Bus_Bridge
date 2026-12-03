@@ -1,0 +1,7 @@
+
+ Options Set are : 
+
+   Command Line               : xcrg -report_format html -cov_db_dir ../../coverage/db -cov_db_name init_reset_test_679848533 -report_dir cov_report -nolog
+   Report Format              : html
+   Log File                   : 
+

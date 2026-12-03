@@ -1,0 +1,3 @@
+-testplusarg UVM_TESTNAME=stall_transfer_test
+--sv_seed 1073685798
+--log sim.log

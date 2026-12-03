@@ -1,0 +1,3 @@
+-testplusarg UVM_TESTNAME=timeout_stall_test
+--sv_seed 843091877
+--log sim.log

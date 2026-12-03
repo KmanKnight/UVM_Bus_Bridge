@@ -1,0 +1,68 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Nov 26 01:36:29 2026
+# Process ID         : 35568
+# Current directory  : C:/Users/karst/Documents/Projects/UVM_Design/sim_out/runs/init_reset_test_seed293998183
+# Command line       : xsim.exe -log sim.log -mode tcl -source {xsim.dir/sim_snapshot/xsim_script.tcl}
+# Log file           : C:/Users/karst/Documents/Projects/UVM_Design/sim_out/runs/init_reset_test_seed293998183/sim.log
+# Journal file       : C:/Users/karst/Documents/Projects/UVM_Design/sim_out/runs/init_reset_test_seed293998183\xsim.jou
+# Running On         : KmanFrame
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 9 7940HS w/ Radeon 780M Graphics     
+# CPU Frequency      : 3992 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 33492 MB
+# Swap memory        : 22548 MB
+# Total Virtual      : 56041 MB
+# Available Virtual  : 28567 MB
+#-----------------------------------------------------------
+source xsim.dir/sim_snapshot/xsim_script.tcl
+# xsim {sim_snapshot} -testplusarg UVM_TESTNAME=init_reset_test -autoloadwcfg -runall -sv_seed 293998183
+Time resolution is 1 ps
+run -all
+UVM_INFO C:AMDDesignToÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO C:AMDDesignToÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_WARNING @ 0: reporter [BDTYP] Cannot create a component of type 'init_reset_test' because it is not registered with the factory.
+UVM_FATAL @ 0: reporter [INVTST] Requested test from command line +UVM_TESTNAME=init_reset_test not found.
+UVM_INFO C:AMDDesignToÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    2
+UVM_WARNING :    1
+UVM_ERROR :    0
+UVM_FATAL :    1
+** Report counts by id
+[BDTYP]     1
+[INVTST]     1
+[NO_DPI_TSTNAME]     1
+[UVM/RELNOTES]     1
+
+WARNING: The Functional Coverage Database has not been updated during simulation. Please recheck testbench to confirm that covergroups are being instantiated correctly and rerun simulation.
+$finish called at time : 0 fs : File "C:\AMDDesignTools\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18538
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Nov 26 01:36:31 2026...

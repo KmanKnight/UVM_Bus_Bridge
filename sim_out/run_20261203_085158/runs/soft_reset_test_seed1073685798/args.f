@@ -1,0 +1,3 @@
+-testplusarg UVM_TESTNAME=soft_reset_test
+--sv_seed 1073685798
+--log sim.log

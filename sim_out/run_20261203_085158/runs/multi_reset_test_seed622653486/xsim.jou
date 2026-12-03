@@ -1,0 +1,25 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Dec  3 09:19:45 2026
+# Process ID         : 14224
+# Current directory  : C:/Users/karst/Documents/Projects/UVM_Design/sim_out/run_20261203_085158/runs/multi_reset_test_seed622653486
+# Command line       : xsim.exe -log sim.log -mode tcl -source {xsim.dir/sim_snapshot/xsim_script.tcl}
+# Log file           : C:/Users/karst/Documents/Projects/UVM_Design/sim_out/run_20261203_085158/runs/multi_reset_test_seed622653486/sim.log
+# Journal file       : C:/Users/karst/Documents/Projects/UVM_Design/sim_out/run_20261203_085158/runs/multi_reset_test_seed622653486\xsim.jou
+# Running On         : KmanFrame
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 9 7940HS w/ Radeon 780M Graphics     
+# CPU Frequency      : 3992 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 33492 MB
+# Swap memory        : 19327 MB
+# Total Virtual      : 52819 MB
+# Available Virtual  : 22540 MB
+#-----------------------------------------------------------
+source xsim.dir/sim_snapshot/xsim_script.tcl
+run -all

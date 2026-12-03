@@ -1,0 +1,5 @@
+  CREATE_STREAM @0 {NAME:initial_reset T:Transactions SCOPE:uvm_test_top.env.m_a_agent.sequencer STREAM:1124}
+  CREATE_STREAM @65000 {NAME:write_error T:Transactions SCOPE:uvm_test_top.env.m_a_agent.sequencer STREAM:1221}
+  CREATE_STREAM @230000 {NAME:read_error T:Transactions SCOPE:uvm_test_top.env.m_a_agent.sequencer STREAM:1505}
+  CREATE_STREAM @515000 {NAME:before_hard_reset T:Transactions SCOPE:uvm_test_top.env.m_a_agent.sequencer STREAM:1901}
+  CREATE_STREAM @680000 {NAME:final_reset T:Transactions SCOPE:uvm_test_top.env.m_a_agent.sequencer STREAM:2173}

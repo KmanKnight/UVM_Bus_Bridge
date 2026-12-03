@@ -1,0 +1,97 @@
+
+ Options Set are : 
+
+   Command Line               : xcrg -report_format html -cov_db_dir db -cov_db_name address_error_test_21369544 -cov_db_name address_error_test_793566190 -cov_db_name init_reset_test_21369544 -cov_db_name init_reset_test_793566190 -cov_db_name mid_beat_en_test_21369544 -cov_db_name mid_beat_en_test_793566190 -cov_db_name mid_reset_test_21369544 -cov_db_name mid_reset_test_793566190 -cov_db_name multi_reset_test_21369544 -cov_db_name multi_reset_test_793566190 -cov_db_name multi_transfer_test_21369544 -cov_db_name multi_transfer_test_793566190 -cov_db_name register_transfer_test_21369544 -cov_db_name register_transfer_test_793566190 -cov_db_name single_read_test_21369544 -cov_db_name single_read_test_793566190 -cov_db_name single_write_test_21369544 -cov_db_name single_write_test_793566190 -cov_db_name soft_reset_test_21369544 -cov_db_name soft_reset_test_793566190 -cov_db_name stall_transfer_test_21369544 -cov_db_name stall_transfer_test_793566190 -cov_db_name target_error_init_test_21369544 -cov_db_name target_error_init_test_793566190 -cov_db_name timeout_error_init_test_21369544 -cov_db_name timeout_error_init_test_793566190 -cov_db_name timeout_stall_test_21369544 -cov_db_name timeout_stall_test_793566190 -cov_db_name write_read_read_stall_test_21369544 -cov_db_name write_read_read_stall_test_793566190 -merge_dir merged -merge_db_name merged -report_dir report -nolog
+   Report Format              : html
+   Log File                   : 
+   Functional Coverage Dir[s] : db
+   Functional Coverage DB[s]  : address_error_test_21369544
+                                address_error_test_793566190
+                                init_reset_test_21369544
+                                init_reset_test_793566190
+                                mid_beat_en_test_21369544
+                                mid_beat_en_test_793566190
+                                mid_reset_test_21369544
+                                mid_reset_test_793566190
+                                multi_reset_test_21369544
+                                multi_reset_test_793566190
+                                multi_transfer_test_21369544
+                                multi_transfer_test_793566190
+                                register_transfer_test_21369544
+                                register_transfer_test_793566190
+                                single_read_test_21369544
+                                single_read_test_793566190
+                                single_write_test_21369544
+                                single_write_test_793566190
+                                soft_reset_test_21369544
+                                soft_reset_test_793566190
+                                stall_transfer_test_21369544
+                                stall_transfer_test_793566190
+                                target_error_init_test_21369544
+                                target_error_init_test_793566190
+                                timeout_error_init_test_21369544
+                                timeout_error_init_test_793566190
+                                timeout_stall_test_21369544
+                                timeout_stall_test_793566190
+                                write_read_read_stall_test_21369544
+                                write_read_read_stall_test_793566190
+
+
+
+********************************************************
+                  Functional Coverage Report 
+********************************************************
+
+ Restoring Functional Coverage DB[s] from : 
+  1	db/xsim.covdb/address_error_test_21369544/xsim.covinfo
+  2	db/xsim.covdb/address_error_test_793566190/xsim.covinfo
+  3	db/xsim.covdb/init_reset_test_21369544/xsim.covinfo
+  4	db/xsim.covdb/init_reset_test_793566190/xsim.covinfo
+  5	db/xsim.covdb/mid_beat_en_test_21369544/xsim.covinfo
+  6	db/xsim.covdb/mid_beat_en_test_793566190/xsim.covinfo
+  7	db/xsim.covdb/mid_reset_test_21369544/xsim.covinfo
+  8	db/xsim.covdb/mid_reset_test_793566190/xsim.covinfo
+  9	db/xsim.covdb/multi_reset_test_21369544/xsim.covinfo
+  10	db/xsim.covdb/multi_reset_test_793566190/xsim.covinfo
+  11	db/xsim.covdb/multi_transfer_test_21369544/xsim.covinfo
+  12	db/xsim.covdb/multi_transfer_test_793566190/xsim.covinfo
+  13	db/xsim.covdb/register_transfer_test_21369544/xsim.covinfo
+  14	db/xsim.covdb/register_transfer_test_793566190/xsim.covinfo
+  15	db/xsim.covdb/single_read_test_21369544/xsim.covinfo
+  16	db/xsim.covdb/single_read_test_793566190/xsim.covinfo
+  17	db/xsim.covdb/single_write_test_21369544/xsim.covinfo
+  18	db/xsim.covdb/single_write_test_793566190/xsim.covinfo
+  19	db/xsim.covdb/soft_reset_test_21369544/xsim.covinfo
+  20	db/xsim.covdb/soft_reset_test_793566190/xsim.covinfo
+  21	db/xsim.covdb/stall_transfer_test_21369544/xsim.covinfo
+  22	db/xsim.covdb/stall_transfer_test_793566190/xsim.covinfo
+  23	db/xsim.covdb/target_error_init_test_21369544/xsim.covinfo
+  24	db/xsim.covdb/target_error_init_test_793566190/xsim.covinfo
+  25	db/xsim.covdb/timeout_error_init_test_21369544/xsim.covinfo
+  26	db/xsim.covdb/timeout_error_init_test_793566190/xsim.covinfo
+  27	db/xsim.covdb/timeout_stall_test_21369544/xsim.covinfo
+  28	db/xsim.covdb/timeout_stall_test_793566190/xsim.covinfo
+  29	db/xsim.covdb/write_read_read_stall_test_21369544/xsim.covinfo
+  30	db/xsim.covdb/write_read_read_stall_test_793566190/xsim.covinfo
+
+ Functional Coverage Merge Directory              : merged
+ Functional Coverage Merge DB                     : merged
+ Saving the Merged Functional Coverage Info at    : merged/xsim.covdb/merged/xsim.covinfo
+ Created Coverage Report Directory    : report/functionalCoverageReport
+
+ Functional Coverage HTML Report directory        : report/functionalCoverageReport
+
+ Creating dashboard.html 
+
+ Creating groups.html 
+
+ Creating grp0.html 
+
+ Creating grp1.html 
+
+ Creating grp2.html 
+
+ Creating grp3.html 
+
+ Creating grp4.html 
+

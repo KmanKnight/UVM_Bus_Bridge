@@ -1,0 +1,37 @@
+=========================================
+           REGRESSION SUMMARY            
+  Run: 20261202_144203
+=========================================
+[FAIL] address_error_test_seed172464799
+[FAIL] address_error_test_seed953899182
+[PASS] init_reset_test_seed172464799
+[PASS] init_reset_test_seed953899182
+[PASS] mid_beat_en_test_seed172464799
+[PASS] mid_beat_en_test_seed953899182
+[PASS] mid_reset_test_seed172464799
+[PASS] mid_reset_test_seed953899182
+[PASS] multi_reset_test_seed172464799
+[PASS] multi_reset_test_seed953899182
+[FAIL] multi_transfer_test_seed172464799
+[FAIL] multi_transfer_test_seed953899182
+[PASS] register_transfer_test_seed172464799
+[PASS] register_transfer_test_seed953899182
+[PASS] single_read_test_seed172464799
+[PASS] single_read_test_seed953899182
+[PASS] single_write_test_seed172464799
+[PASS] single_write_test_seed953899182
+[FAIL] soft_reset_test_seed172464799
+[FAIL] soft_reset_test_seed953899182
+[PASS] stall_transfer_test_seed172464799
+[PASS] stall_transfer_test_seed953899182
+[FAIL] target_error_init_test_seed172464799
+[FAIL] target_error_init_test_seed953899182
+[FAIL] timeout_error_init_test_seed172464799
+[FAIL] timeout_error_init_test_seed953899182
+[PASS] timeout_stall_test_seed172464799
+[PASS] timeout_stall_test_seed953899182
+[PASS] write_read_read_stall_test_seed172464799
+[PASS] write_read_read_stall_test_seed953899182
+=========================================
+  Passed: 20   Failed: 10   Total: 30
+=========================================
